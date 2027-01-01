@@ -6,7 +6,10 @@
   'use strict';
   const { hit, ap, heal, shield, buff, stun, taunt, summon, cdr, order, hide, charge, trap, on } = HM.FX;
   HM.RARITY = [
-    { id: 'common', name: 'Common', color: '#a89a8c', mult: 1, w: 50 }, { id: 'uncommon', name: 'Uncommon', color: '#8fae4e', mult: 1.45, w: 29 }, { id: 'rare', name: 'Rare', color: '#5fb6dc', mult: 1.45, w: 15 }, { id: 'epic', name: 'Epic', color: '#b57cf0', mult: 1.5, w: 5 }, { id: 'legendary', name: 'Legendary', color: '#f2a93b', mult: 1.7, w: 1.2 }];
+    { id: 'common', name: 'Common', color: '#a89a8c', mult: 1, w: 50 }, { id: 'uncommon', name: 'Uncommon', color: '#8fae4e', mult: 1.45, w: 29 }, { id: 'rare', name: 'Rare', color: '#5fb6dc', mult: 1.45, w: 15 }, { id: 'epic', name: 'Epic', color: '#b57cf0', mult: 1.5, w: 5 }, { id: 'legendary', name: 'Legendary', color: '#f2a93b', mult: 1.7, w: 1.2 },
+    { id: 'mythic', name: 'Mythic', color: '#ff5d5d', mult: 2.1, w: 0 }]; // only from the forge
+  /** every rarity an item is raised above the one it was made with */
+  HM.RAISED = .35; HM.rarityMult = it => { const f = HM.ITEMS[it.base].fixed, own = f === undefined ? 2 : f; return it.rar > own ? HM.RARITY[own].mult * (1 + HM.RAISED * (it.rar - own)) : HM.RARITY[it.rar].mult; };
   // one "helping" of each stat on a level 1 common item; second stats count 80%; weapons count Power x1.5
   HM.STAT_SIZE = { power: 3, hp: 18, arm: 6, ward: 6, as: 7, haste: 8, crit: 4, critD: 14, dodge: 3.5, ls: 3.5, thorns: 4, regen: 1.6, healP: 9, shieldP: 9, drP: 3, burnP: 13, poisonP: 13, bleedP: 13, frostP: 12, shockP: 13, holyP: 12, summonP: 10, totemP: 11, regrowP: 12, trapP: 14, reactP: 20, exec: 11, openP: 9, atkP: 7, abP: 7, goldP: 12, xpP: 8, restP: 4, emberP: 15, hpP: 4, powerP: 3, pierce: 9, threat: 20 };
   HM.ITEM_SCALE = { perLevel: .085, perUpgrade: .1, pctPerUpgrade: .07, maxUpgrade: 9, relic: .45 }; // relics help the whole party, so their stats are smaller

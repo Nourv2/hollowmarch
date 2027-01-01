@@ -11,10 +11,10 @@
   class Battle {
     constructor(run, foes, seed, skip) {
       this.rng = new HM.Rng(seed); this.t = 0; this.units = []; this.queue = []; this.events = []; this.over = null; this.n = 0; this.dotT = 0; this.traps = [[], []]; this.reacts = {}; this.skip = skip || null;
-      const P = HM.buildParty(run, skip); this.team = P.team; this.bonds = P.bonds; const Q = this.rules = run.rules || {}; this.boost = Q.boost || 1; this.solos = {}; this.falls = []; this.danceAt = Q.dance || 0;
+      const P = HM.buildParty(run, skip); this.team = P.team; this.bonds = P.bonds; const Q = this.rules = run.rules || {}; this.lad = HM.ladder(run.night); this.boost = Q.boost || 1; this.solos = {}; this.falls = []; this.danceAt = Q.dance || 0;
       for (const h of run.party) { const p = P.byId[h.id], c = HM.CLASSES[h.cls], sub = h.sub && HM.SUBS[h.sub]; this.add({ side: 0, kind: 'hero', heroId: h.id, name: h.name, title: HM.heroTitle(h), slot: h.slot, lvl: h.lvl, def: p.def, M: { ...p.M }, actives: Q.silent ? [] : p.actives, on: p.on, dtype: c.dtype, el: c.el, ranged: !(c.melee || (sub && sub.melee)), proj: c.el === 'holy' ? 'gold' : c.dtype === 'magic' ? (h.sub === 'cinderwright' ? 'fire' : h.sub === 'rimecaller' ? 'ice' : h.sub === 'gravecaller' || h.sub === 'starkeeper' ? 'arcane' : 'cyan') : h.sub === 'moorgunner' ? 'ball' : 'arrow', look: HM.heroLook(h), hero: h, hpFrac: h.hp }); }
       const mk = Q.mirror ? 1 + .05 * P.bonds.length : 1, mul = { hp: ((foes.mul || {}).hp || 1) * mk, dmg: ((foes.mul || {}).dmg || 1) * mk };
-      for (const f of foes.list) { const q = HM.foeUnit(f, mul); if (Q.foeMods) addMods(q.M, Q.foeMods); if (Q.foeThorns) q.def.base.thorns += q.def.base.power * Q.foeThorns; this.add(q); }
+      for (const f of foes.list) { const q = HM.foeUnit(f, mul); if (Q.foeMods) addMods(q.M, Q.foeMods); if (this.lad.foe) addMods(q.M, this.lad.foe); if (Q.foeThorns) q.def.base.thorns += q.def.base.power * Q.foeThorns; this.add(q); }
       for (const u of this.units.slice()) this.fire(u, 'start', {});
     }
     add(o) {
@@ -122,7 +122,7 @@
       } return mult;
     }
     summon(u, f, c = {}) {
-      if (u.dead || this.over) return; let d = HM.SUMMONS[f.unit], key = f.key || f.unit, h = u.hero; if (f.unit === 'pet') { d = HM.PETS[h && h.pet] || HM.PETS.wolf; } if (!d) return;
+      if (u.dead || this.over) return; let d = HM.SUMMONS[f.unit], key = f.key || f.unit, h = u.hero; if (f.unit === 'pet') { d = HM.PETS[h && (key === 'pet2' && h.pet2 || h.pet)] || HM.PETS.wolf; } if (!d) return;
       const mine = this.units.filter(x => x.owner === u && x.skey === key && !x.dead), cap = u.X.oneSummon && !d.totem && f.unit !== 'pet' ? 1 : Math.floor(f.cap + .01) + Math.floor((d.totem ? u.X.extraTotem : f.unit === 'pet' ? 0 : u.X.extraSummon) || 0); if (mine.length >= cap) { if (!d.totem) return; const old = mine.sort((a, b) => a.hp - b.hp)[0]; old.hp = 0; old.dead = true; this.emit({ k: 'gone', u: old }); }
       const used = new Set(this.alive(u.side).map(x => x.slot)), order = d.totem || d.role === 'back' ? [10, 9, 11, 4, 3, 5, 8, 6, 7] : [7, 6, 8, 1, 0, 2, 9, 11, 10], slot = order.find(s => !used.has(s)); if (slot === undefined) return;
       const k = f.pct / 100 * (1 + ((d.totem ? u.X.totemP : (u.X.summonP || 0) + (f.unit === 'pet' ? u.X.petP || 0 : 0)) || 0) / 100), pw = u.S.power * d.share.dmg * k, look = f.as === 'tgt' && c.tgt ? c.tgt.look : d.ownLook && u.look ? u.look : d.look, hpk = u.S.hp * d.share.hp * (d.totem ? (f.unit === 'wardtotem' ? k : .55 + k * .2) : k) * (1 + (u.X.summonTough || 0) / 100);
@@ -134,7 +134,7 @@
       if (over > 0) { if (X.overheal) this.giveShield(src, t, Math.min(t.S.hp * .4 - Math.min(t.shield, t.S.hp * .4), over * X.overheal / 100), ab); if (X.overHurt) { const e = this.targets(src, 'strong', {}, {})[0]; if (e) this.damage(src, e, over * X.overHurt / 100, 'magic', { depth: 3, sure: 1, noCrit: 1, flatDmg: 1, ab: 'Shared Fate' }); } }
       if (X.healShield && !o.leech) this.giveShield(src, t, v * X.healShield / 100, ab); const d = o.depth || 0; if (d < 1) { if (X.healSplash) for (const a of this.alive(src.side)) if (a !== t) this.heal(src, a, v * X.healSplash / 100 / (1 + src.S.healP / 100), { ab: 'The Great Lamp', depth: 2 }); if (X.healSelf && t !== src) this.heal(src, src, v * X.healSelf / 100 / (1 + src.S.healP / 100), { ab: 'Blood Bond', depth: 2 }); this.fire(src, 'healed', { tgt: t, depth: 1 }); this.react(src, t, 'heal', null, { depth: 1 }); } return got;
     }
-    fatigue() { const x = this.t - (this.rules.fatigueAt || B.fatigueAt); return x <= 0 ? 1 : 1 + x * B.fatigueRate + (x / 18) * (x / 18); }
+    fatigue() { const x = this.t - (this.rules.fatigueAt || this.lad.fatigue || B.fatigueAt); return x <= 0 ? 1 : 1 + x * B.fatigueRate + (x / 18) * (x / 18); }
     strike(u, t, f, c, mult = 1, sp = 0) {
       if (t.dead) return; let v = this.pow(u, f.pow) * f.pct / 100 * mult; if (f.perStatus) v *= Math.max(1, this.statuses(t)); if (f.to === 'random' && u.X.narrow) v *= 1 + u.X.narrow / 100; if (sp) v *= sp; const el = f.el || (u.kind === 'hero' && u.el) || null, type = el ? (PHYS[el] ? 'phys' : 'magic') : f.trap ? 'phys' : u.dtype, depth = (c.depth || 0) + 1, hp0 = t.hp;
       const r = this.damage(u, t, v, type, { crit: f.crit || 0, exec: f.exec || 0, pierce: f.pierce || 0, depth, ability: 1, sure: type === 'magic' || f.trap || f.pow === 'thorns', el: f.trap ? 'trap' : el, ab: c.ab, col: f.col, heavy: f.pct * mult >= B.heavyHit && f.pow !== 'thorns', trap: f.trap, spent: !!sp });
@@ -232,7 +232,7 @@
     }
     finishNow(max = 300) { while (!this.over && this.t < max) { this.step(.05); this.events.length = 0; } return this.over; }
     /** what went wrong, for the defeat screen */
-    recap() { const foes = this.units.filter(u => u.side === 1 && u.kind === 'foe'), tk = { phys: 0, magic: 0, dot: 0 }; for (const u of this.units) if (u.kind === 'hero') for (const k in tk) tk[k] += Math.round(u.tk[k]); return { time: this.t, tired: this.t > (this.rules.fatigueAt || B.fatigueAt), falls: this.falls.slice(0, 8), tk, bonds: this.bonds.slice(), reacts: { ...this.reacts }, left: foes.filter(u => !u.dead).slice(0, 12).map(u => ({ id: u.foeId, name: u.name, hp: Math.max(.01, u.hp / u.S.hp) })), total: foes.length }; }
+    recap() { const foes = this.units.filter(u => u.side === 1 && u.kind === 'foe'), tk = { phys: 0, magic: 0, dot: 0 }; for (const u of this.units) if (u.kind === 'hero') for (const k in tk) tk[k] += Math.round(u.tk[k]); return { time: this.t, tired: this.t > (this.rules.fatigueAt || this.lad.fatigue || B.fatigueAt), falls: this.falls.slice(0, 8), tk, bonds: this.bonds.slice(), reacts: { ...this.reacts }, left: foes.filter(u => !u.dead).slice(0, 12).map(u => ({ id: u.foeId, name: u.name, hp: Math.max(.01, u.hp / u.S.hp) })), total: foes.length }; }
     /** chart rows per hero: {id, phys, magic, dot, heal, shield, taken, log} */
     report() { return this.units.filter(u => u.kind === 'hero').map(u => { const r = { id: u.heroId, phys: 0, magic: 0, dot: 0, heal: 0, shield: 0, taken: Math.round(u.taken), fell: u.dead, log: {} }; for (const k in u.log) { const e = u.log[k]; for (const q of ['phys', 'magic', 'dot', 'heal', 'shield']) r[q] += e[q]; r.log[k] = [Math.round(e.phys), Math.round(e.magic), Math.round(e.dot), Math.round(e.heal), Math.round(e.shield), e.n]; } for (const q of ['phys', 'magic', 'dot', 'heal', 'shield']) r[q] = Math.round(r[q]); return r; }); }
   }

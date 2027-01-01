@@ -103,7 +103,7 @@
   HM.pathTo = (own, id) => { const best = {}, L = Object.keys(T), has = new Set(own); for (const k of L) best[k] = has.has(k) ? 0 : Infinity; const ok = k => !(T[k].fork && has.has(T[k].fork)), prev = {}; for (let go = true; go;) { go = false; for (const k of L) { if (has.has(k) || !ok(k)) continue; const c = T[k].from.length ? Math.min(...T[k].from.map(f => best[f])) : 0, v = c + T[k].cost; if (v < best[k]) { best[k] = v; prev[k] = T[k].from.find(f => best[f] === c); go = true; } } } if (!isFinite(best[id]) || has.has(id)) return []; const out = []; for (let k = id; k && !has.has(k); k = prev[k]) out.unshift(k); return out; };
   /** is an owned node still joined to the centre? Roads of earlier layouts count, so nothing bought before is lost. */
   HM.joined = ids => { const has = new Set(ids), seen = new Set(), todo = ids.filter(k => !T[k].from.length); while (todo.length) { const k = todo.pop(); if (seen.has(k)) continue; seen.add(k); for (const q of has) if (!seen.has(q) && (T[q].from.includes(k) || (T[q].was || []).includes(k))) todo.push(q); } return seen; };
-  /* NIGHTS: harder runs, opened one at a time by winning. Each step multiplies enemy health and damage and the Marks earned. */
-  HM.NIGHTS = { max: 10, hp: .1, dmg: .07, marks: .12 };
+  /* What every difficulty adds on top of its own rule (data/ladder.js): enemy health and damage, Marks, and a Crown every few steps. ease: softer in the first regions. solo: a lone hero scales better, so the enemies do too. */
+  HM.NIGHTS = { max: 20, hp: .03, dmg: .02, marks: .08, crown: 3, ease: [.975, .99, 1, 1], solo: 1.022 };
   void [hit, taunt, summon, charge, trap];
 })(globalThis.HM = globalThis.HM || {});

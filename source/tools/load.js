@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),G=__dirname.replace(/tools$/,'game/js/');
 const html=fs.readFileSync(G+'../index.html','utf8');// same files and order as the page
-const list=[...html.matchAll(/src="js\/([^"]+)"/g)].map(m=>m[1]).filter(f=>f.startsWith('data/')||['rules.js','combat.js','run.js','save.js'].includes(f));
+const list=[...html.matchAll(/src="js\/([^"]+)"/g)].map(m=>m[1]).filter(f=>f.startsWith('data/')||['rules.js','combat.js','run.js','save.js','record.js'].includes(f));
 for(const f of list)vm.runInThisContext(fs.readFileSync(G+f,'utf8'),f);
 if(process.env.B)Object.assign(HM.BALANCE,JSON.parse(process.env.B));
 module.exports={G,fs};

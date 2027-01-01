@@ -1,0 +1,13 @@
+# reforge up to Mythic, second beast, skills screen without the card
+from playwright.sync_api import sync_playwright
+SET=open('/home/claude/tools/stage.py').read().split("SETUP='''")[1].split("'''")[0]
+with sync_playwright() as p:
+    b=p.chromium.launch(); pg=b.new_page(viewport={'width':440,'height':956},has_touch=True); E=[]; pg.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[:300])); ev=pg.evaluate; w=pg.wait_for_timeout
+    pg.goto('http://localhost:8123/game/'); pg.wait_for_selector('.menu'); w(300)
+    print(ev("""()=>{const R=HM.Run,r=R.create('archer',[],5,0);HM.state.run=r;r.embers=999;const it=r.party[0].gear.weapon,o=[];for(const base of [it.base,Object.keys(HM.ITEMS).find(k=>HM.ITEMS[k].fixed===4),Object.keys(HM.ITEMS).find(k=>HM.ITEMS[k].fixed===3)]){const x={uid:HM.uid(),base,rar:HM.ITEMS[base].fixed||0,lvl:30,up:3};r.bag.push(x);let l=[];for(;;){l.push(HM.RARITY[x.rar].name+' '+Object.values(HM.itemMods(x)).join('/')+' cost '+R.reforgeCost(r,x));r.room={type:'forge'};if(!R.forge(r,x.uid,'raise'))break}o.push(l)}return o}"""))
+    ev("""()=>{const r=HM.state.run,a=r.party[0];a.lvl=38;HM.chooseSub(a,'wildkeeper');HM.chooseSub2(a,'longeye');a.pet='hawk' in HM.PETS?'hawk':Object.keys(HM.PETS)[1];a.mast=HM.mastsOf(a)[0];a.pin='twobeasts';a.pts=4;r.room={type:'forge'};r.bag[0].rar=4;r.room.sel=r.bag[0].uid;r.phase='map';HM.state.meta.tips={asked:1,welcome:1};HM.UI.show('room')}"""); w(500); pg.screenshot(path='/tmp/f1.png'); pg.locator('.opt',has_text='Reforge').tap(); w(400); pg.screenshot(path='/tmp/f2.png')
+    ev("()=>{HM.state.run.room=null;HM.UI.show('map');HM.UI.party('abilities')}"); w(500); print('card closed',pg.locator('.sheet .detail').count()==0); pg.screenshot(path='/tmp/f3.png')
+    pg.locator('.perk',has_text='2nd beast').tap(); w(300); pg.locator('.petc').nth(3).tap(); w(200); pg.screenshot(path='/tmp/f4.png'); pg.locator('.modal .pri').tap(); w(400); print('pets',ev("[HM.state.run.party[0].pet,HM.state.run.party[0].pet2]"))
+    pg.locator('.perk').nth(1).tap(); w(300); print(pg.locator('.modal').inner_text()); pg.mouse.click(5,5); w(300); print('modal gone',pg.locator('.modal').count()==0); pg.locator('.sheet .ab').nth(1).tap(); w(300); print('card open',pg.locator('.sheet .detail').count()==1); pg.screenshot(path='/tmp/f5.png')
+    print(ev("""()=>{const r=HM.Run.clean(JSON.parse(JSON.stringify(HM.state.run))),b=new HM.Battle(r,{list:[{id:Object.keys(HM.ENEMIES)[0],slot:1,threat:1}]},3);b.run?0:0;for(let i=0;i<40;i++)b.step(.05);return b.units.filter(u=>u.owner).map(u=>[u.skey,u.name,Math.round(u.S.hp)])}"""))
+    print('errors',E)

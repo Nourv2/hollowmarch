@@ -11,7 +11,7 @@
     ['elite', () => before() && type() === 'elite', [[null, 'Elite fight', 'One enemy here is much stronger and has a special trait. Tap it to read what it does. Better loot if you win.']]],
     ['boss', () => before() && type() === 'boss', [[null, 'Boss fight', 'Tap the boss to read its abilities before you start. Winning gives 2 team points.']]],
     ['reward', () => room('reward'), [['.rbody', 'Rewards', 'You gain gold, embers and XP, and sometimes an item. Heroes also recover some HP.'], ['.party', 'Level up', 'Heroes get 1 ability point every 2 levels. Tap a hero to spend it.']]],
-    ['skills', () => sheet('.abs'), [['.sheet .abs', 'Learning skills', 'Each skill has 3 ranks and each rank costs 1 point. You cannot max everything, so focus on a few.'], ['.sheet .detail', 'Details', 'Shows what the selected skill does and what the next rank adds. Tap bold words to see what they mean.'], [null, 'Awakening', 'A skill at max rank can be awakened for 2 points. You choose 1 of 2 bonus effects.']]],
+    ['skills', () => sheet('.abs'), [['.sheet .abs', 'Learning skills', 'Each skill has 3 ranks and each rank costs 1 point. You cannot max everything, so focus on a few.'], ['.sheet .ab', 'Details', 'Tap a skill to see what it does and what the next rank adds. Tap bold words to see what they mean.'], [null, 'Awakening', 'A skill at max rank can be awakened for 2 points. You choose 1 of 2 bonus effects.']]],
     ['gear', () => sheet('.inv') || sheet('.doll'), [[null, 'Gear', 'Drag items onto a hero, or tap one to compare it. "Equip best for all" does it for you.'], [null, 'Spare items', 'Sell items at a shop for gold, or dismantle them for embers. Embers upgrade your gear.']]],
     ['team', () => run() && run().docPts > 0 && at('map') && !q('.sheet'), [['.party .col', 'Team points', 'You have a team point. Open Team to spend it on a buff for the whole party.']]],
     ['sub', () => !!q('.modal .subl'), [[null, 'Subclass', 'A big choice. A subclass adds 4 skills and a passive, and decides how this hero plays. At level 15 you add a second one.']], 1],
@@ -26,6 +26,7 @@
     ['event', () => room('event'), [[null, 'Encounter', 'Each choice says what it can give or cost. Risky ones can go wrong.']]],
     ['end', () => at('victory') || at('defeat'), [[null, 'End of the run', 'Win or lose, every run gives Marks. Spend them in the tree on permanent upgrades.']]],
     ['tree', () => at('meta'), [[null, 'The tree', 'Marks are spent here and the upgrades are permanent. Drag to move, pinch to zoom, tap a node to read it.'], [null, 'What to buy', 'The big octagons unlock new subclasses. Deeper nodes are stronger. You can refund everything for free, so try things out.']]],
+    ['goals', () => at('title') && HM.state.meta.runs > 0, [['.gls', 'Goals', 'Long-term objectives that pay Marks and Crowns. The next ones are shown at the bottom.']]],
     ['oaths', () => at('pick') && HM.state.meta.runs > 0, [['.oathp', 'Oaths', 'Oaths change the rules of a run. They make it harder or stranger, and give more Marks.']]],
     ['throne', () => at('throne'), [[null, 'The throne', 'You earn 1 Crown for every full run you win. Spend them here on big permanent unlocks.']]],
   ].map(([id, when, steps, over]) => ({ id, when, steps, over }));

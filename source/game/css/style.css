@@ -193,3 +193,11 @@ textarea { width: 100%; height: 92px; background: #120a12; color: var(--bone); b
 
 /* tutorial: everything but one place goes dark */
 .coach { background: none !important; display: flex; flex-direction: column; justify-content: center; } .coach .spot { position: absolute; border: 3px solid var(--cyan); box-shadow: 0 0 0 9999px #08040acc; pointer-events: none; transition: left .2s, top .2s, width .2s, height .2s; } .coach .panel { position: relative; z-index: 1; } .coach.down { justify-content: flex-start; } .coach.up { justify-content: flex-end; } .coach { overflow: hidden; }
+
+.goal, .strow, .lrow { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 2px solid #3a2a31; } .goal .hd, .strow .hd { font-size: 20px; } .goal.paid { opacity: .5; } .goal.ready { background: #3a2a1a; padding: 9px 8px; } .goal .bar { min-height: 8px; }
+.cnt { background: #a5302a; color: #fff0d8; padding: 0 8px; min-width: 24px; text-align: center; } .pip { display: inline-block; width: 8px; height: 8px; background: #e35a1c; margin-left: 4px; }
+.nextg { background: #120c14cc; border: 2px solid #3a2a31; padding: 7px 10px; text-align: left; font-size: 15px; color: inherit; display: flex; flex-direction: column; gap: 4px; width: 100%; } .nextg .row { gap: 8px; }
+.wall { margin-top: 10px; } .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .wchip { background: #1c141d; border: 2px solid #3a2a31; color: #a8978c; padding: 5px 8px; font-size: 14.5px; min-height: 36px; } .wchip b { margin-left: 6px; } .wchip.on { border-color: #c98a34; color: #f0dcb8; }
+.scells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .scells > div { display: flex; flex-direction: column; } .scells b { font-size: 24px; }
+.perks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 4px 8px; } .perk { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 3px 9px 3px 6px; background: #2a1f26; border: 0; box-shadow: inset 2px 0 0 var(--gold), 0 0 0 2px var(--ink); color: var(--bone); font: 17px/1 var(--head); } .perk.pin { background: #2b2638; box-shadow: inset 2px 0 0 #b27cf0, 0 0 0 2px var(--ink); }
+.item.leg.myth { background: linear-gradient(90deg, #55202a, #2c1d26 70%); box-shadow: 0 0 0 3px #ff5d5d, inset 0 2px 0 #ffffff26; }

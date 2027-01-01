@@ -6,7 +6,7 @@
   const idle = () => window.HM?.UI?.screen === 'title' && !document.querySelector('.sheet, .modal');
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } had = true; });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
-    setInterval(() => { if (r.waiting && had && idle()) r.waiting.postMessage('use-new-version'); }, 1500);
+    let told = false; setInterval(() => { if (!r.waiting || !had) return; if (idle()) r.waiting.postMessage('use-new-version'); else if (!told && window.HM?.UI?.screen === 'map') { told = true; HM.UI.toast('Update ready. Go to the title to get it.'); } }, 1500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
   }).catch(() => {});
 })();

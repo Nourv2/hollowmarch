@@ -26,7 +26,7 @@
   t('gilded', 1, 'Gilded', 'crown:gold', 'Unlocks gold skins (Settings > Graphics).', { look: 1 });
   t('moonlit', 1, 'Moonlit', 'moon:ice', 'Unlocks moonlight skins (Settings > Graphics).', { look: 1 });
   HM.PALETTES = { none: null, gilded: { iron: 'gold', rust: 'gold', leather: 'wood', moss: 'gold', dark: 'coal' }, moonlit: { iron: 'ice', rust: 'indigo', gold: 'ice', moss: 'cyan', leather: 'dark', blood: 'indigo', linen: 'ice', plum: 'indigo' } };
-  /** Crowns a won run pays: one, one more for every three Nights, whatever its oaths add, and two for the hidden boss */
-  HM.crownLines = run => { if (!run.won) return []; const l = [['Run won', 1]]; if (run.headstart || run.short) return []; if (run.night >= 3) l.push(['Night ' + run.night, Math.floor(run.night / 3)]); for (const k of run.oaths || []) if (HM.OATHS[k] && HM.OATHS[k].crown) l.push([HM.OATHS[k].name, HM.OATHS[k].crown]); if (run.below === 2) l.push(['The Mill Below', 2]); return l.filter(x => x[1] > 0); };
+  /** Crowns a won run pays: one, one more for every few steps of difficulty, whatever its oaths add, and two for the hidden boss */
+  HM.crownLines = run => { if (!run.won) return []; const l = [['Run won', 1]]; if (run.headstart || run.short) return []; if (run.night >= HM.NIGHTS.crown) l.push(['Difficulty ' + run.night, Math.floor(run.night / HM.NIGHTS.crown)]); for (const k of run.oaths || []) if (HM.OATHS[k] && HM.OATHS[k].crown) l.push([HM.OATHS[k].name, HM.OATHS[k].crown]); if (run.below === 2) l.push(['The Mill Below', 2]); return l.filter(x => x[1] > 0); };
   HM.crowns = run => HM.crownLines(run).reduce((a, x) => a + x[1], 0);
 })(globalThis.HM = globalThis.HM || {});

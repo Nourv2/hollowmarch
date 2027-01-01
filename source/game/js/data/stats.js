@@ -77,7 +77,7 @@
     subAt: [10, 20, 30], hordeChance: 50, sub2At: 15, // a second subclass of the same class: its skills and its signature, no outfit and no bonds
     maxParty: 5, maxRank: 3, rankStep: 3.5, // three ranks, each worth rankStep old ones
      frontWeight: 3.2,
-    sellGold: [6, 11, 20, 36, 60], dismantle: [2, 4, 8, 15, 28], price: [26, 42, 70, 115, 180],
+    sellGold: [6, 11, 20, 36, 60, 100], dismantle: [2, 4, 8, 15, 28, 45], price: [26, 42, 70, 115, 180, 280], reforge: [8, 14, 28, 50, 85],
   };
   // Which enemy traits exist and what beats them (shown when inspecting).
   HM.TRAITS = {
