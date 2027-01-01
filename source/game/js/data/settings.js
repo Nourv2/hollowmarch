@@ -4,7 +4,7 @@
   'use strict';
   const on = [true, false], T = HM.SETTINGS = {
     // play
-    speed: [1, [1, 1.5, 2, 3, 4]], autoStart: [false, on], autoNext: [false, on], slowBoss: [false, on], pausePhase: [false, on], confirmLeave: [true, on], autoChart: [false, on], left: [false, on], awake: [true, on],
+    speed: [1, [1, 1.5, 2, 3, 4]], autoStart: [false, on], autoNext: [false, on], slowBoss: [false, on], pausePhase: [false, on], confirmLeave: [true, on], autoChart: [false, on], left: [false, on], awake: [true, on], tutorial: [false, on],
     // graphics
     gfx: ['full', ['saver', 'balanced', 'full', 'custom']], fps: [60, [30, 60]], particles: [3, [0, 1, 2, 3]], weather: [true, on], fog: [true, on], motes: [true, on], detail: [2, [0, 1, 2]], motionBg: [true, on], light: [true, on], shake: [true, on], flash: [true, on], numbers: ['all', ['all', 'big', 'crits', 'off']], numSize: [1, [.8, 1, 1.3]], callouts: [true, on], icons: [true, on], bars: ['bar', ['bar', 'number', 'none']],
     outline: [false, on], shadows: [true, on], glow: [true, on], crt: [false, on], sight: ['none', ['none', 'green', 'blue']], bright: [100, [80, 90, 100, 115, 130]], dress: ['none', ['none', 'gilded', 'moonlit']],
