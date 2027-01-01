@@ -184,3 +184,6 @@ textarea { width: 100%; height: 92px; background: #120a12; color: var(--bone); b
 /* five to a row, the signature last */
 .abs.five { grid-template-columns: repeat(5, 1fr); gap: 7px; } .abs.five .ab { padding: 5px 1px 6px; min-height: 92px; } .abs.five .ab span { font-size: 13px; letter-spacing: -.2px; } .ab.inb { background: #3a2c1a; } .ab.inb b { font: 400 14px/1 var(--head); color: var(--gold); } .ab.inb.sel { background: #4a3a24; } .glance { grid-template-columns: repeat(5, 1fr); gap: 5px; } .glance button { font-size: 13px; }
 @media (max-width: 400px) { .abs.five { gap: 5px; } .abs.five .ab span { letter-spacing: -.5px; } }
+
+/* words that explain themselves. The line shows only where a tap would answer. */
+.kw { text-decoration: underline dotted 1.5px; text-underline-offset: 3px; text-decoration-color: #7fe6e6aa; cursor: help; position: relative; } .kw::after { content: ''; position: absolute; inset: -7px -3px; } button:not(.sel):not(.on) .kw, .tags .kw { text-decoration: none; cursor: inherit; } button:not(.sel):not(.on) .kw::after { content: none; }

@@ -28,7 +28,7 @@
   };
   UI.synergies = () => UI.sheet(el => el.append(UI.sheetTop('Synergies', 'Bonds and reactions'), h('div.body.scroll', { 'data-keep': 'syn' }, UI.synergyBody())));
   // ---------- ability and subclass cards
-  const tagEls = UI.tagEls = tags => h('span.tags', null, tags.map(t => h('i', { style: '--tc:' + (HM.TAGS[t] || '#8f8078') }, t)));
+  const tagEls = UI.tagEls = tags => h('span.tags', null, tags.map(t => h('i.kw', { 'data-w': HM.TAG_WORDS[t], style: '--tc:' + (HM.TAGS[t] || '#8f8078') }, t)));
   const text = UI.parts = parts => parts.map(x => x.cls ? h('span.' + x.cls, null, x.t) : x.t);
   UI.abilityRow = id => { const d = HM.ABILITIES[id]; return h('div.item', { style: 'cursor:default' }, icon(d.icon, 1.6), h('div.grow', null, h('div.hd', null, d.name), tagEls(d.tags), h('div.d', { style: 'color:var(--bone)' }, text(HM.describe(id, 1))))); };
   /** full description of a subclass; onPick adds a choose button */

@@ -4,7 +4,7 @@ W,H=int(sys.argv[1]),int(sys.argv[2])
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H},has_touch=True,is_mobile=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));n=[0]
     def shot():n[0]+=1;g.screenshot(path=f'/tmp/a{n[0]}.png')
-    g.goto('http://localhost:8123/game/');g.wait_for_timeout(1200);g.evaluate("HM.state.meta.tips={welcome:1,tree:1,oaths:1,throne:1,points:1,formation:1}")
+    g.goto('http://localhost:8123/game/');g.wait_for_timeout(1200);g.evaluate("HM.state.meta.tips={words:1,welcome:1,tree:1,oaths:1,throne:1,points:1,formation:1}")
     g.get_by_role('button',name='New run').tap();g.wait_for_timeout(600);g.get_by_role('button',name='The long road').tap();g.wait_for_timeout(400);g.get_by_role('button',name='Alone',exact=True).tap();g.wait_for_timeout(400);shot()
     g.get_by_role('button',name='In company').tap();g.wait_for_timeout(400);g.locator('.rfoot .pri').tap();g.wait_for_timeout(900)
     g.evaluate("(()=>{const r=HM.state.run;r.phase='room';r.pos=null;r.room=HM.Run.makeRoom(new HM.Rng(4),r,'recruit');HM.UI.resume()})()");g.wait_for_timeout(600);shot()
