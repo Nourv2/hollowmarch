@@ -2,14 +2,15 @@
 (function (HM) {
   'use strict';
   /* The Short Road: one region, one boss. rows = how far along the long road each row feels (0 is the first row of the second region). */
-  HM.SHORT = { rows: [-6, -5, -4, -3, -3, -2, -1, 0, 1, 2, 3, 4], stage: 1, lvl: 9, xp: 1.8, gear: 10, gold: 80, embers: 16, docPts: 2, marksWin: 15, marksCut: 40 /* % fewer Marks, as it takes a third of the time */ };
+  HM.SHORT = { rows: [-6, -5, -4, -3, -3, -2, -1, 0, 1, 2, 3, 4], stage: 1, lvl: 9, xp: 1.8, gear: 10, gold: 80, embers: 16, docPts: 2, marksWin: 11, marksCut: 40 /* % fewer Marks, as it takes a third of the time */ };
   HM.RUSH = [0, 3, 6, 9, 12, 13]; // the rows that are left with the oath Straight to the Gate
   HM.ROWS = 14;       // rows per region; the last one is the boss
   HM.REGIONS = {
-    moor: { name: 'The Ashen Moor', bg: 'moor', foes: ['hound', 'husk', 'crow', 'tarback', 'ashwife', 'cinderling', 'rustknight'], elites: ['rustknight', 'tarback', 'ashwife'], boss: ['grist', 'chaff'], bossName: 'Grist and Chaff', text: 'Burnt fields under a broken moon.' },
-    chapel: { name: 'The Drowned Chapel', bg: 'chapel', foes: ['tallow', 'acolyte', 'bellcrab', 'eel', 'choir', 'waxsaint', 'anchor'], elites: ['anchor', 'bellcrab', 'choir'], boss: ['abbess'], bossName: 'Abbess Undertow', text: 'A sunken chapel full of the drowned.' },
-    orchard: { name: 'The White Orchard', bg: 'orchard', foes: ['grafted', 'petalwing', 'heron', 'hivekeeper', 'sapwitch', 'glassstag'], elites: ['glassstag', 'grafted', 'sapwitch'], boss: ['rootking'], bossName: 'The Rootbound King', text: 'A dead orchard in full bloom.' },
+    moor: { name: 'The Ashen Moor', bg: 'moor', foes: ['hound', 'husk', 'crow', 'tarback', 'ashwife', 'cinderling', 'rustknight', 'drummer', 'digger', 'powder'], elites: ['rustknight', 'tarback', 'ashwife', 'digger'], boss: ['grist', 'chaff'], lairs: [['grist', 'chaff'], ['houndmother']], lairNames: ['Grist and Chaff', 'The Hound Mother'], bossName: 'Grist and Chaff', text: 'Burnt fields under a broken moon.' },
+    chapel: { name: 'The Drowned Chapel', bg: 'chapel', foes: ['tallow', 'acolyte', 'bellcrab', 'eel', 'choir', 'waxsaint', 'anchor', 'siren', 'mound', 'spinecrab'], elites: ['anchor', 'bellcrab', 'choir', 'spinecrab', 'siren'], boss: ['abbess'], lairs: [['abbess'], ['choirmaster']], lairNames: ['Abbess Undertow', 'The Choirmaster'], bossName: 'Abbess Undertow', text: 'A sunken chapel full of the drowned.' },
+    orchard: { name: 'The White Orchard', bg: 'orchard', foes: ['grafted', 'petalwing', 'heron', 'hivekeeper', 'sapwitch', 'glassstag', 'stalker', 'warden', 'rotpod'], elites: ['glassstag', 'grafted', 'sapwitch', 'stalker', 'warden'], boss: ['rootking'], lairs: [['rootking'], ['palestag']], lairNames: ['The Rootbound King', 'The Pale Stag'], bossName: 'The Rootbound King', text: 'A dead orchard in full bloom.' },
   };
+  HM.DEEP_FOES = ['reaper', 'emptysaint', 'colossus']; // join every region after a win
   /* After a boss the region map offers routes. mods: enemy multipliers and map changes. */
   HM.ROUTES = {
     low: { name: 'Low Tide', icon: 'wave', text: 'No modifiers.', mods: {} },
@@ -31,5 +32,5 @@
     combat: 'Fight. Gives gold, XP and a chance for an item.', elite: 'Harder fight with better loot. Every 3rd Elite gives a team point.', heal: 'Heal the party or train a hero.', point: '+1 ability point for a hero.', event: 'Random encounter with choices.', shop: 'Buy and sell items.',
     recruit: 'Recruit 1 of 3 heroes or power up one of yours.', solitude: 'Choose 1 of 3 lessons and gain a level.', forge: 'Upgrade an item for free or spend embers to raise its rarity.', treasure: 'Choose 1 of 4 items.', keepsake: 'Choose 1 of 3 party-wide buffs.', shrine: 'A strong boon with a curse.', boss: 'The region boss. Gives 2 team points.',
   };
-  HM.REWARD = { xp: 58, xpT: 7.2, roadXp: 14, roadXpT: 2.2, /* rooms without a fight teach a little too */ eliteXp: 1.6, bossXp: 2.4, gold: 13, goldT: 2.2, eliteGold: 1.8, bossGold: 3, dropChance: 55, ember: 2, marksPerRow: 2, marksBoss: 25, marksElite: 3, marksWin: 60, marksBond: 1 };
+  HM.REWARD = { xp: 58, xpT: 7.2, roadXp: 14, roadXpT: 2.2, /* rooms without a fight teach a little too */ eliteXp: 1.6, bossXp: 2.4, gold: 13, goldT: 2.2, eliteGold: 1.8, bossGold: 3, dropChance: 55, ember: 2, marksPerRow: 1.5, marksBoss: 19, marksElite: 2.25, marksWin: 45, marksBond: .75, marksLesson: .75 };
 })(globalThis.HM = globalThis.HM || {});

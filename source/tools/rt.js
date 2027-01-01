@@ -1,0 +1,8 @@
+// plays whole runs and compares the run before and after a save at every step
+require('./load.js');const R=HM.Run,{play}=require('./bot.js');const seen={};let n=0;const C=Object.keys(HM.CLASSES);
+const d=(a,b,p='')=>{if(a===b)return;if(!a||!b||typeof a!=='object'||typeof b!=='object'){const k=p.replace(/\.\d+/g,'.#');(seen[k]=seen[k]||[0,JSON.stringify(a),JSON.stringify(b)])[0]++;return}for(const k of new Set([...Object.keys(a),...Object.keys(b)]))d(a[k],b[k],p+'.'+k)};
+let busy=0;const chk=run=>{if(busy||!run||!run.party)return;busy=1;n++;try{const j=JSON.parse(JSON.stringify(run)),z=R.clean(JSON.parse(JSON.stringify(run)));d(j,z&&JSON.parse(JSON.stringify(z)),z?'':'NULL')}catch(e){seen[e.stack.slice(0,300)]=[1]}busy=0};
+for(const k of Object.keys(R)){const f=R[k];if(typeof f!=='function'||['clean','create'].includes(k))continue;if(['enter','endBattle','choose','leave','leaveEvent','buy','camp','takeTreasure','takeShrine','recruit','forge','upgrade','equip','learnDoctrine','respec','learnLesson','chooseRegion','goBelow','toRegion','train','buyHour','buyMeal','dismantle','sell','reroll','recast'].includes(k))R[k]=function(...a){const r=f.apply(R,a);for(const x of a)if(x&&x.party&&x.stats){chk(x)}return r}}
+const tree=Object.keys(HM.META).filter(k=>!HM.META[k].fork||k.endsWith('_fa'));
+for(let i=0;i<+process.argv[2];i++)play({cls:C[i%5],tree:i%3?tree:[],seed:i+900,maxStage:5,opts:[{},{alone:true},{short:true},{oaths:Object.keys(HM.OATHS).slice(i%8,i%8+3)}][i%4]});
+console.log(HM.SIDE,'saves compared',n);for(const k in seen)console.log(seen[k][0]+'x',k,seen[k].slice(1).join(' -> ').slice(0,300));

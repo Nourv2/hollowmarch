@@ -65,7 +65,7 @@
     enemyHp: 1.76, enemyDmg: 1,             // overall multipliers; raise to make everything harder
     hpPerThreat: 0.17, hpQuad: 0.0135,       // enemy health growth: 1 + a*T + b*T*T
     dmgPerThreat: 0.1, dmgQuad: 0.0068,       // enemy damage growth
-    regionHp: [1, 2.45, 7.7, 10.5], regionDmg: [1, 2.65, 6.6, 9],   // step up per region (4th value: everything deeper)
+    regionHp: [1.06, 2.7, 8.6, 12.5], regionDmg: [1.05, 2.85, 7, 10], soloFoe: [[1.05, 1.03], [1.2, 1.12], [1.45, 1.22], [1.55, 1.28]] /* a lone hero scales better: enemy HP and damage, by region */,   // step up per region (4th value: everything deeper)
     bossHp: .7, bossDmg: 1.03, deepGrow: 1.045, eliteHp: 1.7, eliteDmg: 1.22, earlyElite: .78, // elites met in the first rows (encounters) are softened by this
     critBase: 160, dodgeCap: 60, leechCap: 40, drCap: 60, thornsCap: 2,
     fatigueAt: 45, fatigueRate: 0.10,        // after 45s damage climbs and healing weakens, so every fight ends
@@ -73,14 +73,14 @@
     reactCd: 1.5,                            // the same reaction can fire on one target once per this many seconds
     heavyHit: 150,                           // a hit of at least this % of Power (or any crit) counts as heavy
     restAfterFight: 12, reviveAt: 30,        // % health
-    xpBase: 20, xpPerLevel: 11, xpLate: [1, 1.35, 1.7, 1.8],              // experience needed for level L: base + per*L
-    subAt: [10, 20, 30], hordeChance: 50, sub2At: 15, // a second subclass of the same class: its skills and its signature, no outfit and no bonds
+    xpBase: 20, xpPerLevel: 11, xpLate: [1, 1.15, 1.25, 1.2],              // experience needed for level L: base + per*L
+    subAt: [10, 20, 30], squadChance: 30, hordeChance: 50, sub2At: 15, // a second subclass of the same class: its skills and its signature, no outfit and no bonds
     maxParty: 5, maxRank: 3, rankStep: 3.5, // three ranks, each worth rankStep old ones
      frontWeight: 3.2,
     sellGold: [6, 11, 20, 36, 60, 100], dismantle: [2, 4, 8, 15, 28, 45], price: [26, 42, 70, 115, 180, 280], reforge: [8, 14, 28, 50, 85],
   };
   // Which enemy traits exist and what beats them (shown when inspecting).
   HM.TRAITS = {
-    armoured: { name: 'Armoured', icon: 'armour', text: 'High Armor. Use Magic damage, Poison or Sunder.' }, swarm: { name: 'Swarm', icon: 'arrows', text: 'Many weak enemies. Use AoE.' }, healer: { name: 'Healer', icon: 'plus:blood', text: 'Heals other enemies. Kill or stun it first.' }, evasive: { name: 'Evasive', icon: 'wing', text: 'Dodges attacks. Spells, traps and damage over time never miss.' }, warded: { name: 'Warded', icon: 'robe', text: 'Shrugs off magic. Steel and Sunder work better.' }, brute: { name: 'Brute', icon: 'fist', text: 'Slow, huge blows. Stun it, dodge it or Weaken it.' },
+    armoured: { name: 'Armoured', icon: 'armour', text: 'High Armor. Use Magic damage, Poison or Sunder.' }, leader: { name: 'Leader', icon: 'banner', text: 'Strengthens all other enemies. Kill it first.' }, bomber: { name: 'Bomber', icon: 'flame', text: 'Explodes. Read how, and choose when.' }, splitter: { name: 'Splitter', icon: 'web', text: 'Falls into smaller enemies when it dies. Use AoE.' }, spiked: { name: 'Spiked', icon: 'armour:rust', text: 'Reflects attacks. Use spells, traps or damage over time.' }, ambusher: { name: 'Ambusher', icon: 'eye:ash', text: 'Goes for your weakest hero. Shields and heals ruin its plan.' }, swarm: { name: 'Swarm', icon: 'arrows', text: 'Many weak enemies. Use AoE.' }, healer: { name: 'Healer', icon: 'plus:blood', text: 'Heals other enemies. Kill or stun it first.' }, evasive: { name: 'Evasive', icon: 'wing', text: 'Dodges attacks. Spells, traps and damage over time never miss.' }, warded: { name: 'Warded', icon: 'robe', text: 'Shrugs off magic. Steel and Sunder work better.' }, brute: { name: 'Brute', icon: 'fist', text: 'Slow, huge blows. Stun it, dodge it or Weaken it.' },
   };
 })(globalThis.HM = globalThis.HM || {});

@@ -1,7 +1,7 @@
 // node sheet.js out.png scale look,look.. pose,pose
 const fs=require('fs'),vm=require('vm'),zlib=require('zlib');
 const G='/home/claude/game/js/';
-for(const f of ['paint.js','art.js','art-heroes.js','art-foes.js','art-beasts.js','icons.js'])if(fs.existsSync(G+f))vm.runInThisContext(fs.readFileSync(G+f,'utf8'),f);
+for(const f of ['paint.js','art.js','art-heroes.js','art-foes.js','art-beasts.js','art-elder.js','icons.js'])if(fs.existsSync(G+f))vm.runInThisContext(fs.readFileSync(G+f,'utf8'),f);
 const [,,out,sc,looks,poses,cols]=process.argv;const S=+sc;
 const cells=[];
 if(looks==='icons'){const names=Object.keys(HM.GLYPHS).slice(+(poses||0));names.forEach(n=>cells.push(HM.paintIcon(n,{})));}

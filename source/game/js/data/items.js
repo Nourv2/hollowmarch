@@ -101,7 +101,7 @@
   E('e_fuse', 'Spare Fuse', 'trinket', null, 'flame:gold', ['burnP', 'haste'], ['Burn'], 'When an enemy dies, apply 2 Burn to all other enemies.', ons(on('foedown', ap('burn', 2, 'all'))), 'assassin');
   E('e_collar', 'Spiked Collar', 'trinket', null, 'ring:leather:iron', ['summonP', 'hp'], ['Summon'], 'Your summons\' attacks apply 1 Bleed.', ons(on('summonhit', ap('bleed', 1, 'tgt'))));
   E('e_lamp', 'Pocket Lamp', 'trinket', null, 'lantern', ['healP', 'haste'], ['Heal'], 'When an ally drops below 35% HP, heal them for 70% Power.', ons(on('allylow', heal('tgt', 70))));
-  E('e_prism', 'Chipped Prism', 'trinket', null, 'gem:arcane', ['reactP', 'haste'], ['Reaction'], 'On reaction: reduce cooldowns by 1s.', ons(on('react', cdr(1))));
+  E('e_prism', 'Chipped Prism', 'trinket', null, 'gem:arcane', ['reactP', 'haste'], ['Reaction'], 'On reaction: reduce cooldowns by 0.5s (max 1 per second).', ons(on('react', cdr(.5), { cd: 1 })));
   E('e_nail', 'Coffin Nail', 'trinket', null, 'spear:iron', ['exec', P], ['Finisher'], 'On kill: +8% Power for the rest of combat (max 4 stacks).', ons(on('kill', buff('self', 'powerP', 8, 99, { max: 4 }))));
   E('e_tick', 'Fat Tick', 'trinket', null, 'drop:plum', ['ls', 'hp'], ['Bleed', 'Leech'], '+15% damage to bleeding enemies.', mods({ vsBleed: 15 }));
   E('e_standard', 'Regimental Colours', 'relic', null, 'banner:indigo', ['powerP', 'hpP'], ['Aura'], 'Allies gain +25% Attack Speed for the first 6s.', ons(on('start', buff('self', 'as', 25, 6))), 'fighter');

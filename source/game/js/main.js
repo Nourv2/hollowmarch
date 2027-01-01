@@ -1,6 +1,7 @@
 /* Start-up: load the save, hand the page its state, show the title. */
 (function (HM) {
   'use strict';
+  if (HM.DARK) document.documentElement.classList.add('dark-side');
   const start = async data => {
     HM.state = await HM.Save.load(); if (data && data.meta) { HM.state = HM.Save.clean(data); HM.Save.save(HM.state); } // state handed over by a live reload of the page
     HM.UI.mount(document.getElementById('app')); HM.applySettings(); HM.UI.backdrop();

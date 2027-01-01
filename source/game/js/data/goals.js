@@ -18,15 +18,19 @@
   // ---- heroes
   const C = ['fighter', 'mage', 'assassin', 'archer', 'healer'], N = { fighter: 'a Fighter', mage: 'a Mage', assassin: 'an Assassin', archer: 'an Archer', healer: 'a Healer' }, ic = { fighter: 'shield', mage: 'orb', assassin: 'daggers', archer: 'bow', healer: 'plus' };
   for (const c of C) { const nm = c[0].toUpperCase() + c.slice(1); g('Heroes', 'c1_' + c, nm + ' Main', ic[c], 'Win a full run starting with ' + N[c] + '.', 1, m => rec(m)[c] ? 1 : 0, { marks: 80 }); g('Heroes', 'c2_' + c, nm + ' Veteran', ic[c] + ':gold', 'Win on difficulty 5 or higher starting with ' + N[c] + '.', 5, m => Math.max(0, (rec(m)[c] || 0) - 1), { marks: 250 }); g('Heroes', 'c3_' + c, nm + ' Legend', ic[c] + ':cyan', 'Win on difficulty 10 or higher starting with ' + N[c] + '.', 10, m => Math.max(0, (rec(m)[c] || 0) - 1), { crowns: 1 }); }
-  const subs = m => Object.keys(HM.SUBS).filter(s => rec(m)[s]).length; row('Heroes', 'subs', 'Collector', 'person:gold', 'Win with # different subclasses.', subs, [[5, 80], [12, 160], [20, 300], [28, -1], [35, -2]]);
+  const subs = m => Object.keys(HM.SUBS).filter(s => rec(m)[s]).length; row('Heroes', 'subs', 'Collector', 'person:gold', 'Win with # different subclasses.', subs, HM.DARK ? [[3, 80], [7, 160], [12, 300], [16, -1], [20, -2]] : [[5, 80], [12, 160], [20, 300], [28, -1], [35, -2]]);
   // ---- collection
   row('Collection', 'tree', 'Gardener', 'leaf:gold', 'Own # tree nodes.', m => m.tree.filter(k => HM.META[k] && !HM.META[k].rankOf).length, [[20, 40], [75, 100], [150, 200], [250, 250], [330, -1]]);
   row('Collection', 'bond', 'Team Player', 'bond', 'Discover # bonds.', m => m.bonds.length, [[10, 40], [30, 100], [55, 200], [75, -1]]);
   row('Collection', 'react', 'Alchemist', 'spark:gold', 'Discover # reactions.', m => m.reacts.length, [[4, 40], [10, 100], [16, 250]]);
   row('Collection', 'set', 'Dressed to Kill', 'armour:gold', 'Complete # item sets.', m => (m.sets || []).length, [[1, 40], [5, 120], [12, 250]]);
   row('Collection', 'story', 'Storyteller', 'scroll', 'Discover # encounters.', m => m.events.length, [[10, 40], [25, 100], [40, 250]]);
-  row('Collection', 'foe', 'Bestiary', 'eye', 'Meet # kinds of enemies.', m => m.seen.length, [[10, 30], [20, 80]]);
+  row('Collection', 'foe', 'Bestiary', 'eye', 'Meet # kinds of enemies.', m => m.seen.length, [[10, 30], [20, 80], [32, 200], [40, 250]]);
   row('Collection', 'throne', 'Royalty', 'crown', 'Claim # throne upgrades.', m => m.throne.length, [[3, 80], [10, 200], [20, 400]]);
+  row('Runs', 'curse', 'Cursed Blood', 'eye:ash', 'Carry # curses in one run.', tot('curses'), [[1, 60], [3, 200], [5, -4], [8, -6]]);
+  row('Runs', 'job', 'Reliable', 'scroll', 'Finish # contracts.', m => m.jobsDone || 0, [[3, 60], [15, 200], [40, -3], [100, -6]]);
+  row('Heroes', 'rank', 'Trained', 'star:gold', 'Reach mastery rank 5 with # classes or subclasses.', m => Object.keys(m.skill || {}).filter(k => HM.rankOf(m, k).rank >= 5).length, [[1, 80], [6, 250], [15, -4], [40, -8]]);
+  row('Collection', 'legacy', 'Old Money', 'crown:gold', 'Buy # Legacy levels.', m => Object.values(m.legacy || {}).reduce((a, x) => a + x, 0), [[4, 100], [20, 300], [50, -4]]);
   // ---- feats: single runs that go a certain way. Checked by HM.featsOf when a full run is won.
   const F = HM.FEATS = {}, f = (id, name, icon, text, ok, pay) => { F[id] = ok; g('Feats', 'f_' + id, name, icon, text, 1, feat(id), pay); }, subsIn = r => r.party.flatMap(HM.subsOf);
   f('solo', 'One Hero Army', 'person:gold', 'Win a full run solo.', r => !!r.alone, { marks: 200 });
@@ -37,7 +41,8 @@
   f('nohealer', 'Who Needs Healing?', 'plus:blood', 'Win a party run without a Healer.', r => !r.alone && !r.party.some(h => h.cls === 'healer'), { marks: 150 });
   f('nofighter', 'Glass Cannons', 'gem:cyan', 'Win a party run without a Fighter.', r => !r.alone && !r.party.some(h => h.cls === 'fighter'), { marks: 150 });
   f('legend', 'Legendary', 'star:gold', 'Win with 4 Legendary or Mythic items equipped.', r => r.relics.filter(i => i && i.rar >= 4).length + r.party.reduce((a, h) => a + Object.values(h.gear).filter(i => i && i.rar >= 4).length, 0) >= 4, { marks: 250 });
-  f('swarm', 'Necropolis', 'skull:arcane', 'Win with Gravecaller, Gloamtwin and Wildkeeper in one party.', r => ['gravecaller', 'gloamtwin', 'wildkeeper'].every(s => subsIn(r).includes(s)), { marks: 250 });
+  f('mythic', 'Masterpiece', 'anvil', 'Win with a Mythic item equipped.', r => r.relics.concat(r.party.flatMap(h => Object.values(h.gear))).some(i => i && i.rar >= 5), { marks: 200 });
+  f('swarm', 'Necropolis', 'skull:arcane', HM.DARK ? 'Win with Necromancer, Rat King and Broodmother in one party.' : 'Win with Gravecaller, Gloamtwin and Wildkeeper in one party.', r => (HM.DARK ? ['necromancer', 'ratking', 'broodmother'] : ['gravecaller', 'gloamtwin', 'wildkeeper']).every(s => subsIn(r).includes(s)), { marks: 250 });
   f('oath3', 'Oathbound', 'hand:ice', 'Win with 2 oaths active.', r => (r.oaths || []).length >= 2, { marks: 250 });
   f('bare', 'Back to Basics', 'boot:dark', 'Win with the Bare Road oath (no tree).', r => (r.oaths || []).includes('bareroad'), { crowns: 1 });
   f('miller', 'The Mill Stops', 'skull:gold', 'Defeat the hidden boss.', r => r.below === 2, { crowns: 1 });
@@ -51,7 +56,7 @@
   HM.claimGoal = (m, id) => { const s = HM.goalOf(m, id); if (!s.done || s.paid) return null; (m.goals = m.goals || []).push(id); const p = G[id].pay; m.marks += p.marks || 0; m.crowns += p.crowns || 0; return p; };
   /** what a finished run adds to the long record */
   HM.recordRun = (m, r) => {
-    const t = m.tot = m.tot || {}; for (const k of ['kills', 'elites', 'bosses', 'fights']) t[k] = (t[k] || 0) + (r.stats[k] || 0);
+    const t = m.tot = m.tot || {}; for (const k of ['kills', 'elites', 'bosses', 'fights']) t[k] = (t[k] || 0) + (r.stats[k] || 0); t.curses = Math.max(t.curses || 0, r.stats.best >= 42 ? (r.curses || []).length : 0);
     if (!r.won || r.short || r.headstart) return; const q = m.rec = m.rec || {}, v = r.night + 1, up = k => { if (k) q[k] = Math.max(q[k] || 0, v); }; up(r.first || r.party[0].cls); for (const h of r.party) HM.subsOf(h).forEach(up); m.topped = Math.max(m.topped || 0, r.night); m.feats = m.feats || []; for (const k in F) if (!m.feats.includes(k) && F[k](r)) m.feats.push(k);
   };
 })(globalThis.HM = globalThis.HM || {});

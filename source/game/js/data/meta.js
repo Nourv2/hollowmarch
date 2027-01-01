@@ -39,13 +39,15 @@
   const branch = (cls, q) => {
     const A = ANGLE[cls] * Math.PI / 180, pre = (cls[0] === 'a' ? cls.slice(0, 2) : cls[0]) + '_', ring = R => (R - 3.3) / 1.02, S = HM.CLASSES[cls].subs, subOf = k => S[k[0] === 's' ? +k[1] - 1 : +k[1] + 1];
     const at = (R, lane, side = 0) => { const a = A + lane * HALF, t = side / R; return [Math.cos(a + t) * R, Math.sin(a + t) * R]; };
+    /* the dark side has four subclasses a class: lanes without one are left out, and what hung on them moves one step in */
+    const HERE = k => { const m = k.match(/^([us]\d)/); return !m || subOf(m[1]); }, BACK = { c6: 'c4', c7: 'c5', keep: 'items' }, road = k => { const l = FROM[k].filter(f => f === 'root' || HERE(f)); return l.length ? l : [BACK[k]]; };
     for (const k in PLAN) {
-      const e = q[k]; if (!e) continue; const [R, lane, side] = PLAN[k], [x, y] = at(R, lane, side), id = pre + k, from = FROM[k].map(f => f === 'root' ? f : pre + f), own = k.match(/^([us]\d)[ab]$/), sid = own ? subOf(own[1]) : null, was = WAS[k] ? { was: WAS[k].map(f => pre + f) } : {};
+      if (!HERE(k)) continue; const ownK = HM.DARK && k.match(/^([us]\d)([ab])$/), e = ownK ? HM.PATHS[subOf(ownK[1])].own[ownK[2] === 'a' ? 0 : 1] : q[k]; if (!e) continue; const [R, lane, side] = PLAN[k], [x, y] = at(R, lane, side), id = pre + k, from = road(k).map(f => f === 'root' ? f : pre + f), own = k.match(/^([us]\d)[ab]$/), sid = own ? subOf(own[1]) : null, was = WAS[k] ? { was: WAS[k].map(f => pre + f) } : {};
       if (/^u\d$/.test(k)) { const d = HM.SUBS[subOf(k)]; add(id, cls, 'sub', x, y, ring(R), d.name, d.icon, 'Unlocks the ' + d.name + ': ' + d.blurb, from, { sub: subOf(k), ...was }); continue; }
       const [name, icon, text, eff] = e, lim = eff.fx || eff.lock ? {} : sid ? { onlySub: sid } : { cls }; add(id, cls, KIND[k] || 'minor', x, y, ring(R), name, icon, text, from, { ...lim, ...eff, ...was });
     }
     for (const k in LANE) { // the path of each subclass
-      const s = subOf(k), d = HM.PATHS[s], A5 = HM.ABILITIES[HM.SUBS[s].fifth], M3 = HM.MASTERIES[HM.SUBS[s].third], put = (i, n, kind, side, [name, icon, text, eff], from, more) => { const R = FIRST[k] + STEPS[i], [x, y] = at(R, LANE[k], side); add(s + '_' + n, cls, kind, x, y, ring(R) * .8, name, icon, text, from, { onlySub: s, ...eff, ...more }); };
+      const s = subOf(k); if (!s) continue; const d = HM.PATHS[s], A5 = HM.ABILITIES[HM.SUBS[s].fifth], M3 = HM.MASTERIES[HM.SUBS[s].third], put = (i, n, kind, side, [name, icon, text, eff], from, more) => { const R = FIRST[k] + STEPS[i], [x, y] = at(R, LANE[k], side); add(s + '_' + n, cls, kind, x, y, ring(R) * .8, name, icon, text, from, { onlySub: s, ...eff, ...more }); };
       put(0, 'p1', 'path', 0, d.r, k[0] === 's' ? [pre + k + 'b'] : [pre + k + 'a', pre + k + 'b']); ranked(s + '_p1'); put(1, 'fa', 'fork', -.52, d.a, [s + '_p1'], { fork: s + '_fb' }); put(1, 'fb', 'fork', .52, d.b, [s + '_p1'], { fork: s + '_fa' });
       put(2, 'sk', 'skill', 0, ['New skill: ' + A5.name, A5.icon, 'A fifth subclass ability. ' + A5.text.replace('{a}', A5.v[0]), { five: s }], [s + '_fa', s + '_fb']); put(3, 'ms', 'mast', 0, ['Third mastery: ' + M3.name, M3.icon, 'One more choice at level 20. ' + M3.text, { third: s }], [s + '_sk']);
     }

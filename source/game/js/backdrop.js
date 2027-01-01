@@ -98,9 +98,18 @@
     return { layers: [sky.done(), far.done(), mid.done(), gr.done()], motes: 'petal', fog: P === deepOr ? '#6a2a34' : '#8d7c80', tint: P.sky[3] };
   };
   SC.orchard = paintOrchard(orPal); SC.orchardDeep = paintOrchard(deepOr);
+  /* the dark side: the same places seen from the other end, at night and in other colours */
+  const C2 = (p, o) => ({ ...p, ...o });
+  SC.village = paintMoor(C2(moorPal, { sky: ['#05070c', '#0a0f18', '#101a26', '#182736', '#223848', '#30505a', '#4a7068'], moon: ['#3d5a4a', '#6a8f5e', '#a3c878', '#d6efa0', '#f6ffd8'], hill: ['#14211f', '#0e1817', '#090f10'], ground: ['#08090f', '#0e1119', '#151a25', '#1d2532', '#2a3544', '#3e4e5c'], grass: ['#3f5a5c', '#5d8078', '#10151d'], crack: '#b27cf0' }));
+  SC.villageDeep = paintMoor(C2(moorPal, { sky: ['#0a0308', '#160610', '#260a18', '#3f0f20', '#611626', '#8c2430', '#bb4a42'], moon: ['#20060e', '#3c0a16', '#5c1020', '#7f1a2a', '#a82c38'], hill: ['#240a14', '#18060e', '#0e0409'], ground: ['#0a0407', '#14070c', '#200b12', '#33101a', '#4d1822', '#6e2630'], grass: ['#8a2434', '#bd3c48', '#1c0810'], crack: '#b8f060' }));
+  SC.keep = paintChapel(C2(chPal, { wall: ['#0a090c', '#121015', '#1c1920', '#29242e', '#393340', '#504858'], glass: ['#4a1a12', '#8c3a1a', '#cf7428', '#f2b44a', '#fff0b0'], water: ['#09080b', '#110f14', '#1b1820', '#28232e', '#393241', '#51475a'], gold: ['#6b1c1c', '#b8362a', '#ee7549', '#ffd0a8'], stone: '#0c0a0f', lit: '#4a3040' }));
+  SC.keepDeep = paintChapel(C2(chPal, { wall: ['#050a08', '#09120f', '#0f1e18', '#172e24', '#224234', '#315c48'], glass: ['#1a4a20', '#2f8038', '#62bd4a', '#a8e86a', '#f0ffc0'], water: ['#050a08', '#0a1410', '#10211a', '#193327', '#264c3a', '#386b50'], gold: ['#3c1c5c', '#7843a4', '#b27cf0', '#ecd1ff'], stone: '#06100c', lit: '#1f4a38' }));
+  SC.sunhall = paintOrchard(C2(orPal, { sky: ['#0d0a18', '#171128', '#251a3c', '#382754', '#523a70', '#7a5890', '#b088b0'], aur: ['#8a5ac0', '#c9a0f0', '#f0e0ff'], bark: ['#5a4a2a', '#8f763c', '#c9a850', '#ecd890', '#fffbe0'], bloom: ['#4a2a70', '#7a48b0', '#b07ae8', '#e4c8ff'], hill: ['#2a2040', '#1d162e', '#130e20'], ground: ['#0c0914', '#151022', '#211934', '#30254a', '#463664', '#645085'], petal: '#e4c8ff' }));
+  SC.sunhallDeep = paintOrchard(C2(orPal, { sky: ['#030608', '#060d10', '#0b181a', '#122827', '#1c3e38', '#2c5c4c', '#4a8868'], aur: ['#2f9070', '#7fe0b0', '#e0fff0'], bark: ['#1c1210', '#33201c', '#52342c', '#785044', '#a07464'], bloom: ['#2a4a1a', '#4f8028', '#90c040', '#dcf58a'], hill: ['#10241f', '#0a1815', '#060f0d'], ground: ['#050a09', '#0a1311', '#11201c', '#1a322b', '#284a3e', '#3c6a58'], petal: '#b8f060' }));
+  HM.HOME = HM.DARK ? 'village' : 'moor';
   const cache = new Map();
   HM.scene = (id, w, h, hz) => { const k = [id, w, h, hz].join(); let s = cache.get(k); if (!s) { if (cache.size > 7) cache.delete(cache.keys().next().value); s = (SC[id] || SC.moor)(w, h, Math.round(hz)); s.w = w; s.h = h; s.hz = Math.round(hz); s.deep = /Deep$/.test(id); s.fogY = Math.round(hz) - 4; cache.set(k, s); } return s; };
-  HM.sceneFor = run => { if (run.below === 1) return 'moorDeep'; const b = HM.REGIONS[run.region].bg; return run.stage > HM.WIN_STAGE ? b + 'Deep' : b; };
+  HM.sceneFor = run => { if (run.below === 1) return HM.HOME + 'Deep'; const b = HM.REGIONS[run.region].bg; return run.stage > HM.WIN_STAGE ? b + 'Deep' : b; };
   // ---- moving air. Each piece is painted once per scene and size, then only slid about.
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   /** a soft light in chunky steps, for additive drawing */

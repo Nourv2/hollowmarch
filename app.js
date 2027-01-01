@@ -6,7 +6,16 @@
   const idle = () => window.HM?.UI?.screen === 'title' && !document.querySelector('.sheet, .modal');
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } had = true; });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
-    let told = false; setInterval(() => { if (!r.waiting || !had) return; if (idle()) r.waiting.postMessage('use-new-version'); else if (!told && window.HM?.UI?.screen === 'map') { told = true; HM.UI.toast('Update ready. Go to the title to get it.'); } }, 1500);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+    if (!r) return; let told = false, last = Date.now(); const look = () => { last = Date.now(); return r.update().catch(() => {}); };
+    setInterval(() => {
+      if (!document.hidden && !r.waiting && !r.installing && window.HM?.UI?.screen === 'title' && Date.now() - last > 30000) look();
+      if (!r.waiting || !had) return; if (idle()) r.waiting.postMessage('use-new-version'); else if (!told && window.HM?.UI?.screen === 'map') { told = true; HM.UI.toast('Update ready. Go to the title to get it.'); }
+    }, 500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+    /** the button in Settings: looks for a new version and switches to it at once. The save is written first. Answers 'new', 'none' or 'offline' */
+    HM.checkUpdate = async () => {
+      try { await r.update(); } catch (e) { return 'offline'; } const w = r.waiting || r.installing; if (!w) return 'none';
+      if (w.state !== 'installed') await new Promise(ok => { w.addEventListener('statechange', ok, { once: true }); setTimeout(ok, 30000); }); HM.UI.save(); (r.waiting || w).postMessage('use-new-version'); return 'new';
+    };
   }).catch(() => {});
 })();

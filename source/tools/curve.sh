@@ -1,0 +1,1 @@
+cd /home/claude; for d in "" 1; do export DARK=$d; echo "== ${d:+dark }"; node tools/sim.js 100 fresh | head -2 | cut -c1-190; node tools/sim.js 60 full | head -2 | cut -c1-190; node tools/ladder.js 50 0,5,10,20; done
