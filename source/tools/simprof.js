@@ -1,0 +1,1 @@
+require('./load.js');const {play}=require('./bot.js');const tree=Object.keys(HM.META).filter(k=>!HM.META[k].fork||(k.endsWith('_fa')===(k.length%2===0)));const t=Date.now();const C=Object.keys(HM.CLASSES);let f=0;for(let i=0;i<40;i++){const q=play({cls:C[i%5],tree,seed:i,maxStage:5,opts:{}});f+=q.cleared}console.log('ms',Date.now()-t,'cleared',f)
