@@ -65,7 +65,7 @@
     enemyHp: 1.76, enemyDmg: 1,             // overall multipliers; raise to make everything harder
     hpPerThreat: 0.17, hpQuad: 0.0135,       // enemy health growth: 1 + a*T + b*T*T
     dmgPerThreat: 0.1, dmgQuad: 0.0068,       // enemy damage growth
-    regionHp: [1, 1.9, 3.85, 5.2], regionDmg: [1, 2.2, 3.95, 5.3],   // step up per region (4th value: everything deeper)
+    regionHp: [1, 2.45, 7.7, 10.5], regionDmg: [1, 2.65, 6.6, 9],   // step up per region (4th value: everything deeper)
     bossHp: .7, bossDmg: 1.03, deepGrow: 1.045, eliteHp: 1.7, eliteDmg: 1.22, earlyElite: .78, // elites met in the first rows (encounters) are softened by this
     critBase: 160, dodgeCap: 60, leechCap: 40, drCap: 60, thornsCap: 2,
     fatigueAt: 45, fatigueRate: 0.10,        // after 45s damage climbs and healing weakens, so every fight ends
@@ -73,8 +73,9 @@
     reactCd: 1.5,                            // the same reaction can fire on one target once per this many seconds
     heavyHit: 150,                           // a hit of at least this % of Power (or any crit) counts as heavy
     restAfterFight: 12, reviveAt: 30,        // % health
-    xpBase: 20, xpPerLevel: 11,              // experience needed for level L: base + per*L
-    subAt: [10, 20, 30], maxParty: 5, maxRank: 3, rankStep: 3.5, // three ranks, each worth rankStep old ones
+    xpBase: 20, xpPerLevel: 11, xpLate: [1, 1.35, 1.7, 1.8],              // experience needed for level L: base + per*L
+    subAt: [10, 20, 30], hordeChance: 50, sub2At: 15, // a second subclass of the same class: its skills and its signature, no outfit and no bonds
+    maxParty: 5, maxRank: 3, rankStep: 3.5, // three ranks, each worth rankStep old ones
      frontWeight: 3.2,
     sellGold: [6, 11, 20, 36, 60], dismantle: [2, 4, 8, 15, 28], price: [26, 42, 70, 115, 180],
   };

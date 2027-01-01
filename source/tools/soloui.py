@@ -11,7 +11,7 @@ with sync_playwright() as p:
     g.get_by_role('button',name='Power up').tap();g.wait_for_timeout(500);shot()
     a=g.evaluate("JSON.stringify(HM.state.run)");g.reload();g.wait_for_timeout(1400);print('reload same',a==g.evaluate("JSON.stringify(HM.state.run)"));g.get_by_role('button',name='Continue').tap();g.wait_for_timeout(700)
     b0=g.evaluate('HM.state.run.party[0].les.length');q=g.locator('.rfoot .pri').bounding_box();[g.touchscreen.tap(q['x']+30,q['y']+20) for _ in range(3)];g.wait_for_timeout(900);print('lessons',b0,'after 3 taps',g.evaluate("(r=>[r.party[0].les,r.phase,r.party[0].lvl,r.party.length])(HM.state.run)"))
-    g.evaluate("(()=>{const r=HM.state.run,R=HM.Run,h=r.party[0];R.levelUp(r,h,30-h.lvl);h.sub='gatewarden';h.ranks[HM.SUBS.gatewarden.row[0]]=1;h.mast=HM.SUBS.gatewarden.paths[0];h.pin=HM.SUBS.gatewarden.pins[0];for(const k of['calling:bellbreaker','trade:mage','truth','bothways','kit','thick','thick'])R.teach(r,k);HM.UI.show('map')})()");g.wait_for_timeout(500);shot()
+    g.evaluate("(()=>{const r=HM.state.run,R=HM.Run,h=r.party[0];R.levelUp(r,h,30-h.lvl);h.sub='gatewarden';h.sub2='swordhand';h.ranks[HM.SUBS.gatewarden.row[0]]=1;h.mast=HM.SUBS.gatewarden.paths[0];h.pin=HM.SUBS.gatewarden.pins[0];for(const k of['calling:bellbreaker','trade:mage','truth','bothways','kit','thick','thick'])R.teach(r,k);HM.UI.show('map')})()");g.wait_for_timeout(500);shot()
     g.locator('.pcard').first.tap();g.wait_for_timeout(700);shot();
     for t in('Gear','Team','Bonds'):
         g.locator('.tabs button, .sheet button').filter(has_text=t).first.tap();g.wait_for_timeout(500);shot()

@@ -2,7 +2,7 @@
 (function (HM) {
   'use strict';
   /* The Short Road: one region, one boss. rows = how far along the long road each row feels (0 is the first row of the second region). */
-  HM.SHORT = { rows: [-6, -5, -4, -3, -3, -2, -1, 0, 1, 2, 3, 4], stage: 1, lvl: 9, xp: 1.8, gear: 10, gold: 80, embers: 16, docPts: 1, marksWin: 15, marksCut: 40 /* % fewer Marks, as it takes a third of the time */ };
+  HM.SHORT = { rows: [-6, -5, -4, -3, -3, -2, -1, 0, 1, 2, 3, 4], stage: 1, lvl: 9, xp: 1.8, gear: 10, gold: 80, embers: 16, docPts: 2, marksWin: 15, marksCut: 40 /* % fewer Marks, as it takes a third of the time */ };
   HM.RUSH = [0, 3, 6, 9, 12, 13]; // the rows that are left with the oath Straight to the Gate
   HM.ROWS = 14;       // rows per region; the last one is the boss
   HM.REGIONS = {
@@ -29,7 +29,7 @@
   };
   HM.ROOM_HELP = {
     combat: 'Fight. Gives gold, XP and a chance for an item.', elite: 'Harder fight with better loot. Every 3rd Elite gives a team point.', heal: 'Heal the party or train a hero.', point: '+1 ability point for a hero.', event: 'Random encounter with choices.', shop: 'Buy and sell items.',
-    recruit: 'Recruit 1 of 3 heroes or power up one of yours.', solitude: 'Choose 1 of 3 lessons and gain a level.', forge: 'Upgrade an item for free or spend embers to raise its rarity.', treasure: 'Choose 1 of 4 items.', keepsake: 'Choose 1 of 3 party-wide buffs.', shrine: 'A strong boon with a curse.', boss: 'The region boss.',
+    recruit: 'Recruit 1 of 3 heroes or power up one of yours.', solitude: 'Choose 1 of 3 lessons and gain a level.', forge: 'Upgrade an item for free or spend embers to raise its rarity.', treasure: 'Choose 1 of 4 items.', keepsake: 'Choose 1 of 3 party-wide buffs.', shrine: 'A strong boon with a curse.', boss: 'The region boss. Gives 2 team points.',
   };
   HM.REWARD = { xp: 58, xpT: 7.2, roadXp: 14, roadXpT: 2.2, /* rooms without a fight teach a little too */ eliteXp: 1.6, bossXp: 2.4, gold: 13, goldT: 2.2, eliteGold: 1.8, bossGold: 3, dropChance: 55, ember: 2, marksPerRow: 2, marksBoss: 25, marksElite: 3, marksWin: 60, marksBond: 1 };
 })(globalThis.HM = globalThis.HM || {});

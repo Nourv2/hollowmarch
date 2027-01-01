@@ -32,7 +32,7 @@
   n('rainmaker', 'Arrow Storm', 'arrows:gold', 'Every 10th attack deals 90% Power damage to all enemies.', ons(on('hit', hit('all', 90, { shot: 1 }), { nth: 10 })));
   n('needler', 'Armor Piercing', 'spear:cyan', 'Ignores 30% of Armor.', mods({ pierce: 30 }));
   n('wildkeeper', 'Pack Instinct', 'wolf:gold', 'On crit: your beast attacks instantly.', ons(on('crit', order('summons', 80), { cd: 1 })));
-  n('moorgunner', 'Heavy Artillery', 'cannon:gold', '+165% Attack Damage, -50% Attack Speed.', {});
+  n('moorgunner', 'Heavy Artillery', 'cannon:gold', '+165% Attack Damage, -50% Attack Speed.', mods({ as: -50, atkP: 165 }));
   n('snarewright', 'Prepared Trap', 'web:gold', 'Combat start: set a trap (260% Power).', ons(on('start', trap([hit('tgt', 260, { trap: 1 })], 1))));
   n('longeye', 'Held Breath', 'eye:cyan', 'On cast: gain +16% Crit Chance for 4s.', ons(on('cast', buff('self', 'crit', 16, 4))));
   n('runeshot', 'Elemental Surge', 'spark:gold', 'On reaction: +6% Power for the rest of combat (max 6 stacks).', ons(on('react', buff('self', 'powerP', 6, 99, { max: 6 }), { cd: .5 })));
@@ -43,5 +43,5 @@
   n('stonespeaker', 'Totem Mastery', 'totem:gold', '+1 max of each totem.', mods({ extraTotem: 1 }));
   n('greenhand', 'Evergreen', 'leaf:gold', 'Your heals also apply 1 Regrowth.', ons(on('healed', ap('regrow', 1, 'tgt'), { cd: .4 })));
   n('veinpriest', 'Battle Scars', 'drop:rust', 'On spending HP: +9% Power for 8s (max 4 stacks).', ons(on('pay', buff('self', 'powerP', 9, 8, { max: 4 }))));
-  n('fateseer', 'Cheat Fate', 'eye:gold', 'Once per combat, revive the first ally that dies with 35% HP.', ons(on('allydown', revive(35), { once: 1 })));
+  n('fateseer', 'Cheat Fate', 'eye:gold', 'Once per combat, revive the first ally that dies with 20% HP.', ons(on('allydown', revive(20), { once: 1 })));
 })(globalThis.HM = globalThis.HM || {});
