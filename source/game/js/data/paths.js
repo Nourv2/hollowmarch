@@ -1,6 +1,6 @@
 /* SUBCLASS PATHS. Each subclass has its own small path in the tree, and a last choice at level 30.
    P(subclass, {
-     r:    [name, icon, text, effect]           a small node with three ranks; every rank gives the same again
+     r:    [name, icon, text, effect]           a small node with three ranks; every rank gives more than the last (DEPTH in meta.js)
      a, b: [name, icon, text, effect]           a fork: only one of the two can be held (switching is free)
      skill:[id, name, icon, tags, cooldown, [rank 1, per rank], text, effect, awakening A, awakening B]   a fifth ability
      mast: [id, name, icon, text, effect, accent]   a third mastery to choose from at level 20
