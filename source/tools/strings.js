@@ -1,0 +1,2 @@
+// every text literal of the given files, one per line: file:line <tab> text
+const fs=require('fs');for(const f of process.argv.slice(2)){const s=fs.readFileSync(f,'utf8').replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/(^|[\s;,])\/\/[^\n]*/g,'$1');const re=/'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g;let m;while(m=re.exec(s)){const t=m[1]!==undefined?m[1]:m[2];if(t.includes(' ')&&/[a-z]{2}/.test(t))console.log(s.slice(0,m.index).split('\n').length+'\t'+t)}}

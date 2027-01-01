@@ -5,7 +5,7 @@ W,H=int(sys.argv[1]),int(sys.argv[2])
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,has_touch=True,is_mobile=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)))
     g.goto('http://localhost:8123/game/');g.wait_for_timeout(1200);g.evaluate("HM.state.meta.tips={welcome:1,tree:1,oaths:1,throne:1};HM.state.meta.wins=0")
-    g.get_by_role('button',name='New run').tap();g.wait_for_timeout(600);g.get_by_role('button',name='The short road').tap();g.wait_for_timeout(500);g.screenshot(path='/tmp/s1.png')
+    g.get_by_role('button',name='New run').tap();g.wait_for_timeout(600);g.get_by_role('button',name='Short run').tap();g.wait_for_timeout(500);g.screenshot(path='/tmp/s1.png')
     g.locator('.rfoot .pri').tap();g.wait_for_timeout(900);g.evaluate("document.querySelectorAll('.modal').forEach(m=>m.remove())");g.screenshot(path='/tmp/s2.png')
     print('start',g.evaluate("(r=>[r.short,r.region,r.party.map(h=>h.lvl),HM.UI.stage(),Object.values(r.map.nodes).length])(HM.state.run)"))
     a=g.evaluate("JSON.stringify(HM.state.run)");g.reload();g.wait_for_timeout(1500);print('reload same',a==g.evaluate("JSON.stringify(HM.state.run)"),'|',g.get_by_role('button',name='Continue').inner_text());g.get_by_role('button',name='Continue').tap();g.wait_for_timeout(700)

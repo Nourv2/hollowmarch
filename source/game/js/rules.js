@@ -37,10 +37,10 @@
   HM.loans = h => HM.CLASSES[h.cls].subs.filter(s => s !== h.sub).map(s => HM.SUBS[s].row[0]);
   HM.heroLook = h => h.sub ? h.sub : HM.CLASSES[h.cls].look; HM.heroTitle = h => h.sub ? HM.SUBS[h.sub].name : HM.CLASSES[h.cls].name;
   HM.heroTags = h => { const t = new Set(h.sub ? HM.SUBS[h.sub].tags : []); for (const id in h.ranks) if (h.ranks[id]) for (const x of HM.ABILITIES[id].tags) if (x !== 'Passive' && x !== 'Attack' && x !== 'Spell' && x !== 'Aura') t.add(x); return t; };
-  HM.canLearn = (h, id) => (h.ranks[id] || 0) < B.maxRank && h.pts >= 1 && HM.heroRows(h).some(x => x.ids.includes(id)); HM.canAwaken = (h, id) => (h.ranks[id] || 0) >= B.maxRank && h.awake[id] === undefined && h.pts >= 2 && HM.awakeLeft(h) > 0;
+  HM.canLearn = (h, id) => (h.ranks[id] || 0) < B.maxRank && h.pts >= 1 && HM.heroRows(h).some(x => x.ids.includes(id)); HM.canAwaken = (h, id) => (h.ranks[id] || 0) >= B.maxRank && h.awake[id] === undefined && h.pts >= HM.awakeCost(h);
   /** a point comes with every second level */
-  HM.pointAt = (lvl, every) => every || lvl % 2 === 0 ? 1 : 0; HM.awakeMax = h => B.maxAwake + (h.deeper || 0); HM.awakeLeft = h => HM.awakeMax(h) - Object.keys(h.awake).length;
-  HM.learn = (h, id) => { if (!HM.canLearn(h, id)) return false; h.pts--; h.ranks[id] = (h.ranks[id] || 0) + 1; return true; }; HM.awaken = (h, id, i) => { if (!HM.canAwaken(h, id)) return false; h.pts -= 2; h.awake[id] = i; return true; };
+  HM.pointAt = (lvl, every) => every || lvl % 2 === 0 ? 1 : 0; HM.awakeCost = h => h.deeper ? 1 : 2;
+  HM.learn = (h, id) => { if (!HM.canLearn(h, id)) return false; h.pts--; h.ranks[id] = (h.ranks[id] || 0) + 1; return true; }; HM.awaken = (h, id, i) => { if (!HM.canAwaken(h, id)) return false; h.pts -= HM.awakeCost(h); h.awake[id] = i; return true; };
   HM.chooseSub = (h, id) => { if (h.lvl < B.subAt[0] || h.sub || !HM.CLASSES[h.cls].subs.includes(id)) return false; h.sub = id; h.ranks[HM.SUBS[id].row[0]] = 1; if (HM.SUBS[id].pet) h.pet = h.pet || 'wolf'; return true; };
   HM.chooseMastery = (h, id) => { if (h.lvl < B.subAt[1] || !h.sub || h.mast || !HM.mastsOf(h).includes(id)) return false; h.mast = id; return true; };
   HM.mastsOf = h => h.third ? HM.SUBS[h.sub].paths.concat(HM.SUBS[h.sub].third) : HM.SUBS[h.sub].paths;

@@ -8,7 +8,7 @@ with sync_playwright() as p:
     def shot(n,ms=600):
         g.wait_for_timeout(ms);g.screenshot(path=f'/tmp/s_{n}.png');N.append(n)
     cl="document.querySelectorAll('.modal').forEach(m=>m.remove())"
-    def go(o):g.evaluate(SET,o);g.evaluate("HM.state.meta.tips={welcome:1,points:1,formation:1}");g.wait_for_timeout(300);g.evaluate(cl)
+    def go(o):g.evaluate(SET,o);g.evaluate("HM.state.meta.tips={words:1,welcome:1,points:1,formation:1}");g.wait_for_timeout(300);g.evaluate(cl)
     top=lambda:g.evaluate("(m=>m?[...m.querySelectorAll('h3,p')].map(x=>x.textContent).join(' | '):null)([...document.querySelectorAll('.modal')].pop())")
     X=['lampwarden','veilstep','greenhand']
     go({'xp':2700,'cls':X});g.evaluate("HM.state.run.room=null;HM.state.run.phase='map';HM.UI.show('map')");g.wait_for_timeout(600)
@@ -18,7 +18,7 @@ with sync_playwright() as p:
         g.locator('.detail .kw').nth(i).tap();g.wait_for_timeout(450);print(' ',top());
         if i==1:shot('word')
         g.evaluate(cl);g.wait_for_timeout(350)
-    go({'xp':2700,'room':'recruit','cls':X[:2]});g.get_by_role('button',name='Grow stronger').tap();g.wait_for_timeout(500)
+    go({'xp':2700,'room':'recruit','cls':X[:2]});g.get_by_role('button',name='Power up').tap();g.wait_for_timeout(500)
     it=g.locator('.rbody .item .kw');n=it.count();print('words in lessons',n)
     sel=lambda:g.evaluate("[...document.querySelectorAll('.rbody .item')].findIndex(x=>x.classList.contains('sel'))")
     for i in range(n):

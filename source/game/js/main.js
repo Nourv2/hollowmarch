@@ -5,7 +5,7 @@
     HM.state = await HM.Save.load(); if (data && data.meta) { HM.state = HM.Save.clean(data); HM.Save.save(HM.state); } // state handed over by a live reload of the page
     HM.UI.mount(document.getElementById('app')); HM.applySettings(); HM.UI.backdrop();
     try { await Promise.race([document.fonts.load('20px "Jersey 10"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* fallback fonts are fine */ }
-    HM.UI.startLoop(); HM.UI.show('title'); HM.Save.connect();
+    HM.UI.startLoop(); HM.UI.show('title'); HM.Save.connect(); HM.stayAwake();
   };
   for (const k of ['pointerdown', 'touchend', 'click']) addEventListener(k, () => HM.Sound.unlock(), { capture: true }); addEventListener('contextmenu', e => { if (e.target.tagName === 'CANVAS') e.preventDefault(); });
   // phones: no pinch or double-tap zoom, no rubber band; only lists marked .scroll may scroll
