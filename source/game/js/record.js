@@ -3,8 +3,8 @@
    sent there, but only after the player said yes, and everyone's runs are read from it. Entries carry a random player number and nothing personal. */
 (function (HM) {
   'use strict';
-  /** address of the shared database, like https://name-default-rtdb.europe-west1.firebasedatabase.app ; empty = no database */
-  HM.DB = '';
+  /** address of the shared database, used by the website only (the claude.ai page cannot reach other sites); empty = no database */
+  HM.DB = typeof location !== 'undefined' && /\.github\.io$/.test(location.hostname) ? 'https://hollowmarch-b8c5a-default-rtdb.europe-west1.firebasedatabase.app' : '';
   const KEY = 'hollowmarch.log', KEEP = 400, O = x => x && typeof x === 'object' && !Array.isArray(x), A = x => Array.isArray(x) ? x : [], N = (x, a, b) => typeof x === 'number' && isFinite(x) ? Math.max(a, Math.min(b, x)) : a, has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), id = x => typeof x === 'string' && /^[a-z0-9-]{1,24}$/i.test(x) ? x : '';
   let mem = null;
   /** a run as an entry. h: [class, subclass, second, level, damage share %, {skill: damage share of the hero %}, [items]] */
