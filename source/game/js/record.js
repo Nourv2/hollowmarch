@@ -29,7 +29,7 @@
     /** everyone's runs, at most once every ten minutes; true if something new came */
     async pull() { if (!HM.DB || Date.now() - pulled < 6e5) return false; try { const q = await fetch(url('.json?orderBy=%22%24key%22&limitToLast=1500')); if (!q.ok) return false; const j = await q.json(), me = load().me; pulled = Date.now(); net = Object.values(O(j) ? j : {}).map(t => { try { return clean(JSON.parse(t)); } catch (e) { return null; } }).filter(e => e && e.p && e.p !== me); return true; } catch (e) { return false; } },
     entry, clean,
-    add(r) { try { if (!r.party.length || r.stats.fights < 2) return; const e = clean(entry(r)), d = load(); if (e && !d.runs.some(x => x.i === e.i && !x.p)) { d.runs.push(e); store(); Log.send(); } } catch (x) { /* the log must never stop a run from being paid out */ } },
+    add(r) { try { if (!r.party.length || r.stats.fights < 2) return; const e = clean(entry(r)), d = load(); if (e && !d.runs.some(x => x.i === e.i && !x.p)) { if (d.ok === 0) e.u = 1; /* sharing is off: this run stays here, also if it is switched on later */ d.runs.push(e); store(); Log.send(); } } catch (x) { /* the log must never stop a run from being paid out */ } },
     runs(who) { const L = load().runs; if (who !== 'all') return L.filter(e => !e.p); const k = new Set(L.map(e => e.p + e.i)); return L.concat(net.filter(e => !k.has(e.p + e.i))); },
     friends() { return new Set(load().runs.concat(net).map(e => e.p).filter(Boolean)).size; },
     /** my own runs as text */
