@@ -43,8 +43,9 @@
   for (const k in HM.REACTIONS) { const d = HM.REACTIONS[k]; W['re_' + k] = { find: d.name, name: d.name, icon: d.icon, help: 'Reaction. ' + d.text, cs: 1 }; }
   // only the words that are this game's own are marked in texts; the plain ones (Power, cooldown, back row ...) stand in the Codex alone
   const LINK = new Set(['marksgold', 'execute', 'heavy', 'react', 'cleanse', 'overheal', 'interrupt', 'detonate', 'burn', 'poison', 'bleed', 'chill', 'freeze', 'shock', 'sunder', 'mark', 'weak', 'taunt', 'stealth', 'regrow', 'charge', 'rage', 'awaken', 'mastery', 'pinnacle', 'signature', 'resolve', 'lesson', 'keepsake', 'threat']);
-  const keys = Object.keys(W).filter(k => W[k].find), any = new RegExp('(?<![\\w-])(?:' + keys.map(k => '(?<' + k + '>' + W[k].find + ')').join('|') + ')(?![\\w-])', 'gi');
-  const memo = new Map();
+  let any; const memo = new Map();
+  /** builds the matcher; called again when the dark side has added its words */
+  HM.linkWords = (more = []) => { for (const k of more) LINK.add(k); memo.clear(); any = new RegExp('(?<![\\w-])(?:' + Object.keys(W).filter(k => W[k].find).map(k => '(?<' + k + '>' + W[k].find + ')').join('|') + ')(?![\\w-])', 'gi'); }; HM.linkWords();
   /** 'Heals for 70% Power' -> ['Heals for 70% ', {w: 'power', t: 'Power'}]. Each word is marked once. */
   HM.wordsIn = s => { let r = memo.get(s); if (r) return r; r = []; let at = 0; const had = new Set(); for (const m of s.matchAll(any)) { const k = Object.keys(m.groups).find(q => m.groups[q] !== undefined); if (had.has(k) || !(LINK.has(k) || k.startsWith('re_')) || (W[k].cs && !/^[A-Z]|[\d%] |Marks/.test(m[0]))) continue; had.add(k); if (m.index > at) r.push(s.slice(at, m.index)); r.push({ w: k, t: m[0] }); at = m.index + m[0].length; } if (at < s.length) r.push(s.slice(at)); if (memo.size > 3000) memo.clear(); memo.set(s, r); return r; };
   /** the same word with one hero's own numbers; u = {name, S, X} */
