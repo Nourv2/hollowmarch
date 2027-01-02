@@ -14,3 +14,5 @@ Everything is painted by code (js/paint.js). One file per family: art-heroes, ar
 **Icons** 20x20, one object, seen from the front or at 45 degrees, filling the square. Skills get their tile by themselves from tags and effects.
 
 **Check**: `bash tools/dz.sh look1,look2 9 idle0,idle2,blink,pre,wind,swing,hit,back`, `python3 tools/field.py`, `python3 tools/icons.py light`.
+
+**A new place** needs: a region in js/data/places.js (foes, boss, law, turn), looks in js/art-places.js or js/dark/folk.js, a scene with two palettes in js/scenes-places.js, a tune in js/sound.js and a map mark in js/ui.js. Check with `python3 tools/lands.py light`, `python3 tools/scenes.py light out.png 6,7,8` and `node tools/lands.js 200 fresh`.

@@ -25,10 +25,18 @@
     orchard: { root: 123.5, scale: MAJ, bpm: 80, lead: 'triangle', chords: [0, 4, 5, 3, 0, 2, 3, 4], tune: '4 - 2 - 0 - 2 -|1 - - - 4 - . .|2 - 0 - 5 - 4 -|3 - - - 0 - . .|7 - 4 - 2 - 4 -|6 - 4 - 2 - . .|5 - 3 - 0 - 3 -|4 - - - 1 - . .' },
     throne: { root: 82.4, scale: MAJ, bpm: 64, lead: 'bell', chords: [0, 3, 0, 4, 5, 3, 4, 0], tune: '0 - - 2 4 - - -|5 - - 4 3 - - -|2 - - 4 7 - - -|6 - - 5 4 - - -|5 - - 7 9 - - -|7 - - 5 3 - - -|4 - - 3 1 - - -|0 - - - - - . .' },
   };
+  Object.assign(PLACE, { // the other roads
+    salt: { root: 103.8, scale: DOR, bpm: 72, lead: 'reed', chords: [0, 3, 0, 6, 0, 3, 4, 0], tune: '0 - - - 4 - 5 4|3 - - - - - . .|0 - - 2 4 - 7 -|6 - 4 - 3 - . .|7 - - - 5 - 4 -|3 - 5 - 2 - - -|1 - - 2 4 - 3 -|0 - - - . . . .' },
+    undermill: { root: 73.4, scale: PHR, bpm: 104, lead: 'pick', march: 1, chords: [0, 0, 1, 0, 3, 3, 1, 0], tune: '0 . 4 . 0 . 5 .|0 . 4 . 3 . 1 .|1 . 5 . 1 . 6 .|0 . 4 . 7 - . .|3 . 7 . 3 . 8 .|3 . 7 . 5 . 4 .|1 . 5 . 4 . 1 .|0 - - - . . . .' },
+    fallen: { root: 92.5, scale: [0, 2, 4, 6, 7, 9, 11], bpm: 60, lead: 'bell', chords: [0, 1, 0, 4, 2, 1, 4, 0], tune: '4 - - - 8 - - -|7 - - - 3 - - -|2 - - 4 6 - - -|4 - - - . . . .|9 - - - 6 - - -|8 - - 5 3 - - -|1 - - 4 6 - 8 -|7 - - - - - . .' },
+  });
   if (HM.DARK) { // the other side: lower, slower to forgive, and three tunes of its own
     Object.assign(PLACE.title, { root: 92.5, scale: HAR, bpm: 62, lead: 'reed' }); Object.assign(PLACE.throne, { root: 73.4, scale: HAR });
     PLACE.moor = { root: 82.4, scale: PHR, bpm: 92, lead: 'pick', chords: [0, 1, 0, 6, 0, 1, 4, 0], tune: '0 . 0 . 2 . 4 .|3 . 1 . 5 . 3 .|4 . 2 . 0 - . .|1 . -1 . -1 - . .|7 . 4 . 2 . 4 .|5 . 3 . 1 . 3 .|4 . 6 . 1 . -1 .|0 - - - . . . .' };
     PLACE.chapel = { root: 73.4, scale: HAR, bpm: 84, lead: 'reed', march: 1, chords: [0, 0, 3, 4, 5, 3, 4, 0], tune: '0 - . 0 2 - 4 -|7 - - 4 2 - - -|5 - . 5 3 - 0 -|1 - - 3 4 - - -|7 - . 5 2 - 5 -|5 - - 3 0 - - -|4 - . 6 8 - 6 -|7 - - - . . . .' };
+    PLACE.salt = { root: 98, scale: HAR, bpm: 126, lead: 'reed', chords: [0, 4, 0, 4, 3, 0, 4, 0], tune: '0 2 4 . 4 . 7 .|6 5 4 . 1 . 4 .|0 2 4 . 7 . 9 .|8 6 4 . . . . .|3 5 7 . 7 . 5 .|4 2 0 . 2 . 4 .|1 4 6 . 8 . 6 .|7 - - . 0 . . .' };
+    PLACE.undermill = { root: 87.3, scale: DOR, bpm: 96, lead: 'reed', march: 1, chords: [0, 6, 0, 4, 2, 6, 4, 0], tune: '0 - 0 2 4 - 4 -|3 - 1 - -1 - . .|0 - 0 2 4 - 7 -|8 - 6 - 4 - . .|9 - 9 7 6 - 4 -|3 - 5 - 1 - 3 -|4 - 2 - 1 - -1 -|0 - - - . . . .' };
+    PLACE.fallen = { root: 110, scale: HAR, bpm: 108, lead: 'bell', waltz: 1, chords: [0, 3, 4, 0, 5, 3, 4, 0], tune: '0 - 4 - 7 - 4 -|5 - 3 - 7 - 5 -|4 - 1 - 6 - 4 -|2 - 0 - . - . .|9 - 7 - 5 - 7 -|8 - 5 - 3 - 5 -|6 - 4 - 1 - 4 -|0 - - - . . . .' };
     PLACE.orchard = { root: 65.4, scale: HAR, bpm: 60, lead: 'organ', chords: [0, 5, 3, 4, 0, 5, 4, 0], tune: '4 - - - 2 - - -|2 - - - 0 - 5 -|3 - - - 5 - - 4|4 - - - 6 - - -|7 - - - 4 - - -|5 - - - 2 - - -|4 - - 6 8 - 6 -|7 - - - . . . .' };
   }
   const hz = (p, i) => p.root * Math.pow(2, (p.scale[((i % 7) + 7) % 7] + 12 * Math.floor(i / 7)) / 12);

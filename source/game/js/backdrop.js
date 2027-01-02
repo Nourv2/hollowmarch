@@ -133,6 +133,7 @@
   };
   /* LIFE: something small that lives here and does not care about the fight. kind, colours, how many, how often a group passes (s), speed */
   const LIFE = { moor: ['bird', ['#140c12', '#2a1a1e'], 6, 21, 21], moorDeep: ['bird', ['#0a0c12', '#1c2230'], 8, 17, 24], orchard: ['moth', ['#fff2e4', '#e0a8b0'], 5], orchardDeep: ['moth', ['#ffc08a', '#c05a3a'], 6], chapel: ['wisp', ['#a8f0ff', '#3a90c0'], 4], chapelDeep: ['wisp', ['#ffb0a0', '#c04050'], 5], village: ['bat', ['#07060c', '#1c1830'], 7, 16, 30], villageDeep: ['bat', ['#1a0808', '#3a1410'], 9, 12, 34], keep: ['storm', ['#cfe0ff'], 0], keepDeep: ['storm', ['#b0ffd8'], 0], sunhall: ['bird', ['#fff6dc', '#d8c090'], 4, 24, 18], sunhallDeep: ['wisp', ['#d0b0ff', '#6a48b0'], 6] };
+  HM.SceneKit.LIFE = LIFE;
   const P2 = (g, c, x, y, w = 1, hh = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, hh); };
   HM.drawLife = (g, sc, t, flash) => {
     const L = LIFE[sc.id]; if (!L) return; const { w, hz } = sc, [kind, col, n, every, speed] = L;
@@ -143,6 +144,7 @@
   };
   /** grass at the very front, dark against the light; it gives the field a near edge */
   const TUFT = { moor: ['#0e070b', '#2c1414'], moorDeep: ['#06090e', '#141e28'], orchard: ['#110d12', '#2e262c'], orchardDeep: ['#0e060a', '#30141a'], village: ['#07070c', '#15202a'], villageDeep: ['#0c0507', '#32130e'] };
+  HM.SceneKit.TUFT = TUFT;
   HM.drawFront = (g, sc, t, still) => { const c = TUFT[sc.id]; if (!c) return; const { w, h } = sc; for (let i = 0; i < w * .34; i++) { const a = hash(i, 61), s = a < .5 ? a * .5 : 1 - (1 - a) * .5, x = s * w, e = Math.min(1, Math.abs(s - .5) * 2.4), H = 3 + hash(i, 62) * 9 * e, k = (still ? 0 : Math.sin(t * 1.3 + x * .05)) * (1 + H * .12) + (hash(i, 63) - .5) * 4; for (let y = 0; y < H; y++) { const q = y / H; P2(g, c[q > .6 && i % 3 === 0 ? 1 : 0], x + k * q * q, h - 1 - y, q < .35 ? 2 : 1, 1); } } };
   /** what falls: ash on the moor, drips and rings in the chapel, petals on a wind in the orchard */
   HM.drawWeather = (g, sc, t) => {

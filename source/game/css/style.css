@@ -218,3 +218,4 @@ html::after { content: ''; position: fixed; inset: 0; background: #050307; opaci
 .title .menu.again { bottom: calc(4px + var(--sab)); gap: 6px; }
 .modal .it.reg { width: 62px; height: 62px; flex: none; }
 .opt.poor { opacity: .7; }
+.lords.haslaw { left: 52px; } .lords.left.haslaw { left: auto; right: 52px; } .bic.law canvas { box-shadow: 0 0 0 2px #6bdfe0; background: #16101a; }

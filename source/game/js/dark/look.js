@@ -368,4 +368,5 @@
     const s = B.sky; if (!s || v.pre) return; const W = v.W, H = v.H; if (s.kind === 'rain') { g.fillStyle = '#8fc8e8'; for (let i = 0; i < 44; i++) { const a = H1(i, 1), b = H1(i, 2), y = (b * H * 2 + t * (170 + a * 90)) % (H + 20) - 10, x = ((a * W * 1.2 - y * .18) % W + W) % W; g.globalAlpha = .2 + b * .3; g.fillRect(Math.round(x), Math.round(y), 1, 5); } } else if (s.kind === 'hail') { g.fillStyle = '#effcff'; for (let i = 0; i < 30; i++) { const a = H1(i, 4), b = H1(i, 5), y = (b * H * 2 + t * (210 + a * 80)) % (H + 20) - 10, x = ((a * W * 1.2 - y * .1) % W + W) % W, q = b > .6 ? 2 : 1; g.globalAlpha = .45 + b * .4; g.fillRect(Math.round(x), Math.round(y), q, q + 1); } } else { g.globalAlpha = .16; g.fillStyle = '#1c1030'; g.fillRect(0, 0, W, v.hz || H * .43); const f = t % 1.7; if (f < .07) { g.globalAlpha = .22; g.fillStyle = '#cfd8ff'; g.fillRect(0, 0, W, H); } } g.globalAlpha = 1;
   };
   void [anchors, W, face];
+  HM.FolkKit = { H3, D, mug, rod, emblem, plates, pads, wear, skirt, big, S1 };
 })(globalThis.HM = globalThis.HM || {});

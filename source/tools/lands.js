@@ -1,0 +1,7 @@
+// node lands.js N fresh|full : how runs fare in every region. Regions are taken as the dice fall
+require('./load.js');const {play}=require('./bot.js');const N=+process.argv[2]||100,full=process.argv[3]==='full';const tree=full?Object.keys(HM.META).filter(k=>!HM.META[k].fork||(k.endsWith('_fa')===(k.length%2===0))):[];const R=HM.Run,C=Object.keys(HM.CLASSES),T={};let cur=null;
+const sB=R.startBattle;R.startBattle=(run,...a)=>{const b=sB(run,...a);cur={run,b,type:run.room.type,rg:run.region,st:run.stage};const fin=b.finishNow.bind(b);b.__c=cur;return b};const end=R.endBattle||R.finish;
+const seen=new Set();const rec=(b)=>{if(seen.has(b))return;seen.add(b);const c=b.__c;if(!c||!b.over)return;const k=c.st+':'+c.rg;const q=T[k]=T[k]||{n:0,lose:0,t:0,bn:0,bl:0,bt:0};if(c.type==='boss'){q.bn++;q.bl+=b.over!=='win';q.bt+=b.t}else{q.n++;q.lose+=b.over!=='win';q.t+=b.t}};
+const st=HM.Battle.prototype.step;HM.Battle.prototype.step=function(d){st.call(this,d);if(this.over)rec(this);for(const u of this.units)if(!isFinite(u.hp)||!isFinite(u.S.hp))throw Error('nan '+u.name)};
+for(let i=0;i<N;i++)play({cls:C[i%5],tree,seed:i+(+process.env.SEED||0),prof:{},reacts:{},maxStage:4,opts:{}});
+for(const k of Object.keys(T).sort()){const q=T[k];console.log(k.padEnd(14),(HM.REGIONS[k.slice(2)].name).padEnd(20),'fights',q.n,'lost',(100*q.lose/q.n).toFixed(1)+'%',(q.t/q.n).toFixed(1)+'s | boss',q.bn,'lost',(100*q.bl/Math.max(1,q.bn)).toFixed(0)+'%',(q.bt/Math.max(1,q.bn)).toFixed(0)+'s')}

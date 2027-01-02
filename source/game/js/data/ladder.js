@@ -16,7 +16,7 @@
   s('Thicker Skin', 'heart:blood', 'Enemies have another +10% HP.', { hp: 10 });
   s('Sharper Teeth', 'fang', 'Enemies deal another +8% damage.', { dmg: 8 });
   s('Hardened', 'armour:blood', 'Enemies take 6% less damage.', { foe: { drP: 6 } });
-  s('Cold Camps', 'fire', 'Resting at a campfire heals 30% instead of 45%.', { camp: 15 });
+  s('Cold Camps', 'fire2', 'Resting at a campfire heals 30% instead of 45%.', { camp: 15 });
   s('Frenzy', 'daggers', 'Enemies have +12% Attack Speed and Haste.', { foe: { as: 12, haste: 12 } });
   s('Slim Pickings', 'chest:dark', 'Fights drop items less often.', { drop: 20 });
   s('Exhaustion', 'hourglass:blood', 'Fatigue starts after 30s instead of 45s.', { fatigue: 30 });

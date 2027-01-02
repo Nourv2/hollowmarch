@@ -31,7 +31,7 @@
   row('Collection', 'react', 'Alchemist', 'spark:gold', 'Discover # reactions.', m => m.reacts.length, [[4, 40], [10, 100], [16, 250]]);
   row('Collection', 'set', 'Dressed to Kill', 'armour:gold', 'Complete # item sets.', m => (m.sets || []).length, [[1, 40], [5, 120], [12, 250]]);
   row('Collection', 'story', 'Storyteller', 'scroll', 'Discover # encounters.', m => m.events.length, [[10, 40], [25, 100], [40, 250]]);
-  row('Collection', 'foe', 'Bestiary', 'eye', 'Meet # kinds of enemies.', m => m.seen.length, [[10, 30], [20, 80], [32, 200], [40, 250]]);
+  row('Collection', 'foe', 'Bestiary', 'eye', 'Meet # kinds of enemies.', m => m.seen.length, [[10, 30], [20, 80], [32, 200], [40, 250], [52, -2]]);
   row('Runs', 'curse', 'Cursed Blood', 'eye:ash', 'Carry # curses in one run.', tot('curses'), [[1, 60], [3, 200], [5, -4], [8, -6]]);
   row('Runs', 'job', 'Reliable', 'scroll', 'Finish # contracts.', m => m.jobsDone || 0, [[3, 60], [15, 200], [40, -3], [100, -6]]);
   row('Heroes', 'rank', 'Trained', 'star:gold', 'Reach mastery rank 5 with # classes or subclasses.', m => Object.keys(m.skill || {}).filter(k => HM.rankOf(m, k).rank >= 5).length, [[1, 80], [6, 250], [15, -4], [40, -8]]);
@@ -48,6 +48,7 @@
   f('legend', 'Legendary', 'star:gold', 'Win with 4 Legendary or Mythic items equipped.', r => r.relics.filter(i => i && i.rar >= 4).length + r.party.reduce((a, h) => a + Object.values(h.gear).filter(i => i && i.rar >= 4).length, 0) >= 4, { marks: 250 });
   f('mythic', 'Masterpiece', 'anvil', 'Win with a Mythic item equipped.', r => r.relics.concat(r.party.flatMap(h => Object.values(h.gear))).some(i => i && i.rar >= 5), { marks: 200 });
   f('swarm', 'Necropolis', 'skull:arcane', HM.DARK ? 'Win with Necromancer, Rat King and Broodmother in one party.' : 'Win with Gravecaller, Gloamtwin and Wildkeeper in one party.', r => (HM.DARK ? ['necromancer', 'ratking', 'broodmother'] : ['gravecaller', 'gloamtwin', 'wildkeeper']).every(s => subsIn(r).includes(s)), { marks: 250 });
+  f('roads', 'The Other Roads', 'boot:gold', HM.DARK ? 'Win a run through the Harvest Fair, Gull Harbor and the Winter Palace.' : 'Win a run through the Salt Flats, the Undermill and the Fallen Moon.', r => ['salt', 'undermill', 'fallen'].every(k => (r.lands || []).includes(k)), { crowns: 2 });
   f('oath3', 'Oathbound', 'hand:ice', 'Win with 2 oaths active.', r => (r.oaths || []).length >= 2, { marks: 250 });
   f('bare', 'Back to Basics', 'boot:dark', 'Win with the Bare Road oath (no tree).', r => (r.oaths || []).includes('bareroad'), { crowns: 1 });
   f('miller', 'The Mill Stops', 'skull:gold', 'Defeat the hidden boss.', r => r.below === 2, { crowns: 1 });
