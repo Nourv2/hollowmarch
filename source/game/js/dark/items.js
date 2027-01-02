@@ -1,0 +1,32 @@
+/* THE DARK SIDE: cursed things. Ordinary stats, a much bigger effect than anything of its rarity, and a price you read twice. */
+(function (HM) {
+  'use strict';
+  if (!HM.DARK) return;
+  const { hit, ap, heal, buff, stun, summon, cdr, order, pay, on } = HM.FX, I = HM.ITEMS, P = 'power', HPX = { pow: 'hp' };
+  const c = (fixed, id, name, slot, fam, icon, stats, tags, text, price, eff) => { I['x_' + id] = { name, slot, fam, icon, stats, tags, text, price, ...eff, fixed, cursed: 1 }; }, m = mods => ({ mods }), o = (...l) => ({ on: l });
+  c(3, 'glass', 'Glass Heart', 'trinket', null, 'heart:cyan', [P, 'hp'], ['Attack', 'Spell'], '+40% Power.', 'All healing on you is halved.', m({ powerP: 40, healTaken: -50 }));
+  c(3, 'claws', 'Her Mother\'s Claws', 'weapon', 'claw', 'claw:blood:dark', [P, 'ls'], ['Attack', 'Bleed'], '+75% Attack Damage.', 'Every attack costs you 1.5% Max HP.', { mods: { atkX: 75 }, on: [on('hit', pay(1.5))] });
+  c(3, 'knife', 'The Knife That Asks', 'weapon', 'dagger', 'dagger:blood', [P, 'crit'], ['Crit'], '+110% Crit Damage.', '-25% damage, crits included.', m({ critD: 110, dmgP: -25 }));
+  c(3, 'scream', 'Screaming Staff', 'weapon', 'staff', 'staff:blood:bone', [P, 'haste'], ['Spell'], 'Abilities have a 40% chance to cast twice.', 'Every ability costs you 3% Max HP.', { mods: { echo: 40 }, on: [on('cast', pay(3))] });
+  c(3, 'eyeorb', 'It Blinked', 'weapon', 'orb', 'eye:blood', [P, 'abP'], ['Spell'], '+55% Ability Damage.', 'Your attacks deal 60% less damage.', m({ abP: 55, atkP: -60 }));
+  c(3, 'bow', 'Bow of the Impatient', 'weapon', 'bow', 'bow:blood', [P, 'as'], ['Attack'], '+80% Attack Speed.', 'Your abilities recharge 40% slower.', m({ as: 80, haste: -40 }));
+  c(3, 'cross', 'Last Word', 'weapon', 'crossbow', 'crossbow:dark', [P, 'pierce'], ['Finisher'], '+110% damage to enemies below 35% HP.', '-30% damage to enemies above 80% HP.', m({ exec: 110, openP: -30 }));
+  c(3, 'maul', 'Hammer of Regret', 'weapon', 'mace', 'mace:blood', [P, 'hp'], ['Stun', 'Attack'], 'Every 3rd attack stuns for 1s and deals 120% Power bonus damage.', '-35% Attack Speed.', { mods: { asX: -35 }, on: [on('hit', [hit('tgt', 120), stun('tgt', 1)], { nth: 3 })] });
+  c(3, 'censer', 'Censer of Borrowed Breath', 'weapon', 'censer', 'censer:blood', [P, 'healP'], ['Heal'], '+55% healing.', 'Every heal costs you 2% Max HP.', { mods: { healP: 55 }, on: [on('heal', pay(2))] });
+  c(3, 'rod', 'Crowded Rod', 'weapon', 'totemrod', 'totemrod:blood', [P, 'summonP'], ['Summon', 'Totem'], '+1 max of every summon and idol. They deal 30% more damage.', '-30% Max HP.', m({ extraSummon: 1, extraTotem: 1, summonP: 30, totemP: 30, hpP: -30 }));
+  c(3, 'veil', 'Widow\'s Veil', 'armour', null, 'hood:dark', ['dodge', 'hp'], ['Crit'], '+30% Crit Chance.', 'Take 20% more damage.', m({ crit: 30, drP: -20 }));
+  c(3, 'plate', 'Plate Without a Key', 'armour', null, 'armour:dark:blood', ['arm', 'hp'], ['Shield'], 'Take 25% less damage.', 'You cannot dodge, and your cooldowns are 25% slower.', m({ drP: 25, dodge: -60, haste: -25 }));
+  c(3, 'skin', 'Somebody\'s Skin', 'armour', null, 'cloak:skinA', ['hp', 'regen'], ['Heal'], 'Heal 2% Max HP every second.', 'Healing from others does nothing for you.', { mods: { healTaken: -100 }, on: [on('tick', { do: 'mend', pct: 2 }, { every: 1 })] });
+  c(3, 'nail', 'Coffin Nail', 'trinket', null, 'dagger:rust', ['hp', P], ['Finisher'], 'Once per combat, survive lethal damage with 100% HP.', 'You start every combat by losing 45% of your HP.', { mods: { cheat: 100 }, on: [on('start', pay(45))] });
+  c(3, 'ring', 'Hungry Ring', 'trinket', null, 'ring:blood', [P, 'ls'], ['Finisher'], 'When an enemy dies: +9% Power for the rest of combat (max 8 stacks).', 'It eats too: lose 1% Max HP every second.', o(on('foedown', buff('self', 'powerP', 9, 99, { max: 8 })), on('tick', pay(1), { every: 1 })));
+  c(3, 'bell', 'Sleeping Bell', 'trinket', null, 'bell:dark', ['haste', P], ['Attack', 'Spell'], '+65% Power.', 'You sleep through the first 4s of every combat.', { mods: { powerP: 65 }, on: [on('start', stun('self', 4))] });
+  c(3, 'book', 'The Starved Book', 'off', null, 'book:blood', ['abP', 'haste'], ['Haste'], '+60% Haste.', '-25% Power.', m({ haste: 60, powerP: -25 }));
+  c(3, 'purse', 'Purse With Teeth', 'relic', null, 'bag:blood', ['goldP'], [], 'You find 60% more gold.', 'All allies take 8% more damage.', m({ goldP: 60, drP: -8 }));
+  c(3, 'drum', 'The Loud Drum', 'relic', null, 'coin:blood', ['as'], ['Aura'], 'All allies gain +25% Attack Speed.', 'So do all enemies: +15% Attack Speed for 20s.', { mods: { as: 25 }, on: [on('start', buff('all', 'as', 15, 20))] });
+  c(4, 'bargain', 'The Bargain', 'trinket', null, 'scroll:blood', [P], ['Attack', 'Spell'], '+85% Power.', 'Nothing can heal you.', m({ powerP: 85, healTaken: -100 }));
+  c(4, 'flies', 'Crown of Flies', 'armour', null, 'crown:dark', ['hp', 'summonP'], ['Summon'], 'Every 3s, call a Rat (max 5).', '-25% Max HP.', { mods: { hpP: -25 }, on: [on('tick', summon('rat', 110, 5), { every: 3 })] });
+  c(4, 'mirror', 'The Mirror That Kept Her', 'off', null, 'gem:dark', [P, 'crit'], ['Attack'], 'Every attack hits twice.', 'You deal 30% less damage and take 15% more.', { mods: { dmgP: -30, drP: -15 }, on: [on('hit', order('self'))] });
+  c(4, 'hour', 'Hour of the Wolf', 'trinket', null, 'hourglass:blood', ['haste', P], ['Spell'], 'When an enemy dies: reset all your cooldowns.', 'Your abilities start every combat on full cooldown, 50% slower.', { mods: { haste: -50 }, on: [on('foedown', cdr(99))] });
+  c(4, 'grave', 'The Open Grave', 'relic', null, 'bone:dark', ['summonP'], ['Summon'], 'On kill: the corpse rises as a Thrall (max 2 each).', 'On kill: the killer loses 5% Max HP.', o(on('kill', [summon('thrall', 80, 2), pay(5)])));
+  void [ap, heal, HPX];
+})(globalThis.HM = globalThis.HM || {});

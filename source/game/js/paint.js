@@ -49,7 +49,7 @@
     constructor(w, h, flipLight) {
       this.w = w; this.h = h; const n = w * h;
       this.m = new Array(n).fill(null);           // ramp array, or '#hex' for raw colour
-      this.t = new Int8Array(n);
+      this.t = new Int8Array(n); this.k = new Uint8Array(n); // k: 1 = a pixel placed by hand, 2 = part of a smear
       this.lx = flipLight ? 0.5 : -0.5; this.ly = -0.72; this.lz = 0.5;
       this.remap = null;                          // ramp substitution (accent recolours)
     }
@@ -77,7 +77,7 @@
           const gx = (Z[i - 1] - Z[i + 1]) / 2, gy = (Z[i - mw] - Z[i + mw]) / 2; let lum = (gx * lx + gy * ly + lz) / Math.hypot(gx, gy, 1); if (grad) lum -= grad * ((y - 1) / (mh - 2) - .35);
           t = lum > .93 ? 4 : lum > .66 ? 3 : lum > .3 ? 2 : lum > -.12 ? 1 : 0; if (tex) { const n = ((px * 73856093) ^ (py * 19349663)) >>> 0; if (n % tex === 0) t += (n >> 8) & 1 ? 1 : -1; } t += tone; if (max !== undefined && t > max) t = max;
         }
-        m[j] = mat; tt[j] = t < 0 ? 0 : t > 4 ? 4 : t;
+        m[j] = mat; tt[j] = t < 0 ? 0 : t > 4 ? 4 : t; this.k[j] = 0;
       }
       return this;
     }
@@ -95,23 +95,30 @@ const n = pts.length, X = pts.map(p => p[0]), Y = pts.map(p => p[1]);
     // points in a rotated local frame: origin (x,y), +u along angle a (degrees, 0=right, -90=up), +v to its right
     rot(x, y, a, pts) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return pts.map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]); }
     rpoly(x, y, a, pts, ramp, o) { return this.poly(this.rot(x, y, a, pts), ramp, o); }
-    px(x, y, ramp, tone) { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return this; const j = y * this.w + x; if (ramp[0] === '#') { this.m[j] = ramp; } else { this.m[j] = this.ramp(ramp); this.t[j] = tone === undefined ? 2 : tone; } return this; }
+    px(x, y, ramp, tone) { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return this; const j = y * this.w + x; this.k[j] = 1; if (ramp[0] === '#') { this.m[j] = ramp; } else { this.m[j] = this.ramp(ramp); this.t[j] = tone === undefined ? 2 : tone; } return this; }
     line(x0, y0, x1, y1, ramp, tone) { this._walk(x0, y0, x1, y1, (x, y) => this.px(x, y, ramp, tone)); return this; }
     // shift tone of existing pixels (folds, scratches, highlights)
     crease(x0, y0, x1, y1, d) { this._walk(x0, y0, x1, y1, (x, y) => this.shift(x, y, d)); return this; }
-    shift(x, y, d) { x = Math.round(x); y = Math.round(y); const j = y * this.w + x; if (x >= 0 && x < this.w && this.m[j] && typeof this.m[j] !== 'string') this.t[j] = Math.max(0, Math.min(4, this.t[j] + d)); return this; }
+    shift(x, y, d) { x = Math.round(x); y = Math.round(y); const j = y * this.w + x; if (x >= 0 && x < this.w && this.m[j] && typeof this.m[j] !== 'string') { this.t[j] = Math.max(0, Math.min(4, this.t[j] + d)); this.k[j] = 1; } return this; }
+    ghost(j, mat, tone) { this.m[j] = mat; this.t[j] = tone; this.k[j] = 2; }
     _walk(x0, y0, x1, y1, f) { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) f(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n)); }
     // stamp string rows; key maps chars to [ramp,tone] or '#hex'
     stamp(x, y, rows, key) { rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const k = key[r[i]]; if (!k) continue; typeof k === 'string' ? this.px(x + i, y + j, k) : this.px(x + i, y + j, k[0], k[1]); } }); return this; }
     erase(x, y) { const j = Math.round(y) * this.w + Math.round(x); this.m[j] = null; return this; }
-    /** returns RGBA bytes; outline=false skips the outer line; rim adds a cold light on upper-right edges */
+    /* single stray tones read as dirt: a pixel that no neighbour of its own colour agrees with joins them. Hand-placed pixels stay. */
+    clean() { const { w, h, m, t, k } = this, n = t.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) { const q = m[i]; if (!q || k[i] || typeof q === 'string') continue; const c = [0, 0, 0, 0, 0]; let all = 0; for (const j of [i - 1, i + 1, i - w, i + w]) if (m[j] === q) { c[t[j]]++; all++; } if (all < 3 || c[t[i]]) continue; let b = t[i], v = 1; for (let z = 0; z < 5; z++) if (c[z] > v) { v = c[z]; b = z; } n[i] = b; } this.t = n; return this; }
+    /** returns RGBA bytes; outline=false skips the outer line; rim is the light of the place behind the figure, on its upper far edges.
+        The outline is not one black: it takes a little of the colour it borders, more on the lit side. */
     bytes(o = {}) {
-const { w, h, m, t } = this, out = new Uint8ClampedArray(w * h * 4), line = o.outline !== false, side = o.rimSide || 1; const oc = rgb(o.outlineColor || OUT), rim = o.rim && rgb(o.rim);
-      for (let y = 0, i = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, i++, k += 4) {
-        const q = m[i]; let c = null, lit = false;
-        if (q) { const raw = typeof q === 'string'; c = raw ? rgb(q) : rgb(q[t[i]]); lit = rim && !raw && !(x + side >= 0 && x + side < w && m[i + side]) && !(y > 0 && m[i - w]); }
-        else if (line && ((x > 0 && m[i - 1]) || (x < w - 1 && m[i + 1]) || (y > 0 && m[i - w]) || (y < h - 1 && m[i + w]))) c = oc;
-        if (!c) continue; if (lit) { out[k] = c[0] * .45 + rim[0] * .55; out[k + 1] = c[1] * .45 + rim[1] * .55; out[k + 2] = c[2] * .45 + rim[2] * .55; } else { out[k] = c[0]; out[k + 1] = c[1]; out[k + 2] = c[2]; } out[k + 3] = 255;
+      if (o.clean) this.clean(); const { w, h, m, t, k } = this, out = new Uint8ClampedArray(w * h * 4), line = o.outline !== false, side = o.rimSide || 1, oc = rgb(o.outlineColor || OUT), rim = o.rim && rgb(o.rim), solid = j => m[j] && k[j] !== 2, tint = !o.outlineColor;
+      for (let y = 0, i = 0, z = 0; y < h; y++) for (let x = 0; x < w; x++, i++, z += 4) {
+        const q = m[i]; let c = null, lit = 0, by = -1, mix = 0;
+        if (q) { const raw = typeof q === 'string'; c = raw ? rgb(q) : rgb(q[t[i]]); if (rim && !raw && k[i] !== 2) { const e = !(x + side >= 0 && x + side < w && solid(i + side)), up = !(y > 0 && solid(i - w)); lit = e && up ? .62 : e && t[i] > 0 ? .3 : 0; } }
+        if (!c && line) { if (y < h - 1 && solid(i + w)) { by = i + w; mix = .34; } else if (side > 0 ? x < w - 1 && solid(i + 1) : x > 0 && solid(i - 1)) { by = side > 0 ? i + 1 : i - 1; mix = .28; } else if (x > 0 && solid(i - 1)) { by = i - 1; mix = .16; } else if (x < w - 1 && solid(i + 1)) { by = i + 1; mix = .16; } else if (y > 0 && solid(i - w)) { by = i - w; mix = .08; } if (by >= 0) { c = oc; } }
+        if (!c) continue; let R0 = c[0], G0 = c[1], B0 = c[2];
+        if (by >= 0 && tint && typeof m[by] !== 'string') { const d = rgb(m[by][0]); R0 += (d[0] - R0) * mix * 1.6; G0 += (d[1] - G0) * mix * 1.6; B0 += (d[2] - B0) * mix * 1.6; }
+        if (lit) { R0 += (rim[0] - R0) * lit; G0 += (rim[1] - G0) * lit; B0 += (rim[2] - B0) * lit; }
+        out[z] = R0; out[z + 1] = G0; out[z + 2] = B0; out[z + 3] = k[i] === 2 && q ? [90, 90, 90, 150, 215][t[i]] : 255;
       }
       return out;
     }

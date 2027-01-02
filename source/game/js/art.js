@@ -5,15 +5,20 @@
   'use strict';
   const LOOKS = {};
   // ---------- shared humanoid parts -------------------------------------------------------
+  /* Movement. Three drawn attitudes (standing, drawn back, struck) and everything between them, which the look functions get for free:
+     every hand position goes through pick(), and pick() gives the point between two attitudes when a pose lies in the middle.
+       idle0-5  one breath: the shoulders go first, the head follows a frame later, cloth a frame after that
+       blink    idle0 with the eyes shut      pre   on the way back (anticipation)      wind  fully drawn back
+       swing    on the way forward, leaves a smear      hit   struck, held      back  swung past and returning      hurt */
+  const MIX = { pre: [.45, .55, 0], swing: [0, .3, .7], back: [.5, 0, .5] }, BREATH = [0, 0, 1, 1, 1, 0], HEAD = [0, 0, 0, 1, 1, 1], SWAY = [.2, 0, .35, .8, 1, .65];
   function anchors(pose, cx, F) {
-    const idle = pose.startsWith('idle') ? +pose[4] : 0;
-    const b = [0, 0, 1, 1][idle], sw = [0, 1, 1, 0][idle];
-    const lean = pose === 'wind' ? -2 : pose === 'hit' ? 3 : pose === 'hurt' ? -3 : 0;
-    const s = pose === 'hit' ? 1 : 0;
-    return { pose, cx, F, b, sw, lean, s, wind: pose === 'wind', hit: pose === 'hit', hurt: pose === 'hurt',
-      hx: cx + 1 + lean, hy: F - 26 + b + s, sx: cx + lean * .7, sy: F - 19 + b + s, px: cx + lean * .2, py: F - 9 + (b ? .5 : 0) };
+    const mix = typeof pose === 'object' ? pose : MIX[pose], idle = typeof pose === 'string' && pose.startsWith('idle') ? +pose[4] : 0, blink = pose === 'blink', p = mix ? (mix[2] > .6 ? 'hit' : mix[1] > .6 ? 'wind' : 'idle0') : pose, b = BREATH[idle], sw = SWAY[idle];
+    const lean = mix ? mix[1] * -3 + mix[2] * 4 : p === 'wind' ? -3 : p === 'hit' ? 4 : p === 'hurt' ? -3 : 0, s = mix ? Math.round(mix[2] * 2 + mix[1]) : p === 'hit' ? 2 : p === 'wind' ? 1 : 0;
+    return { pose, mix, blink, cx, F, b, sw: p === 'hurt' ? 1.4 : mix && mix[2] ? -.6 : sw, lean, s, wind: p === 'wind', hit: p === 'hit', hurt: p === 'hurt',
+      hx: cx + 1 + Math.round(lean * 1.15), hy: F - 26 + HEAD[idle] + s, sx: cx + lean * .7, sy: F - 19 + b + s, px: cx + lean * .2, py: F - 9 + (b ? .5 : 0) + s * .4 };
   }
-  const pick = (a, idle, wind, hit) => a.wind ? wind : a.hit ? hit : idle;
+  const lerp = (M, i, w, h) => typeof i === 'number' ? i * M[0] + w * M[1] + h * M[2] : Array.isArray(i) ? i.map((v, k) => lerp(M, v, w[k], h[k])) : M[2] > .5 ? h : M[1] > .5 ? w : i;
+  const pick = (a, idle, wind, hit) => a.mix ? lerp(a.mix, idle, wind, hit) : a.wind ? wind : a.hit ? hit : idle;
   function legs(P, a, ramp, boot, o = {}) {
     const w = o.w || 2.7, st = a.hit ? 3 : a.wind ? 1 : 0, sp = o.spread || 4;
     P.limb(a.px + 2, a.py, w, a.cx + sp + st, a.F - 3, w - .5, ramp, { tone: -1 });
@@ -29,7 +34,8 @@
     P.ell(a.hx, a.hy, o.rx || 6, o.ry || 6, skin, { r: 4, tone: 1, max: 4 });
     P.px(a.hx + 2, a.hy + 1, skin, 4); P.px(a.hx + 5, a.hy + 1, skin, 3);
     const e = o.eye || '#1a1016', y = a.hy + (o.ey || 1);
-    P.px(a.hx + 1, y, e); P.px(a.hx + 1, y - 1, e); P.px(a.hx + 4, y, e); P.px(a.hx + 4, y - 1, e);
+    if (a.blink) { P.px(a.hx + 1, y, skin, 1); P.px(a.hx + 4, y, skin, 1); } else { P.px(a.hx + 1, y, e); P.px(a.hx + 1, y - 1, e); P.px(a.hx + 4, y, e); P.px(a.hx + 4, y - 1, e); }
+    P.px(a.hx + 6, y + 1, skin, 2); P.px(a.hx - 1, y + 2, skin, 2);
     if (o.brow) { P.px(a.hx, y - 2, o.brow, 1); P.px(a.hx + 1, y - 2, o.brow, 1); P.px(a.hx + 4, y - 2, o.brow, 1); P.px(a.hx + 5, y - 2, o.brow, 1); }
     if (o.mouth !== 0) { P.shift(a.hx + 2, y + 3, -2); P.shift(a.hx + 3, y + 3, -2); }
   }
@@ -298,7 +304,13 @@
   /** paint a look in a pose; returns Paint (works without a DOM, used by tests) */
   HM.paintLook = (look, pose, o = {}) => {
     const [w, h, cx, F] = size(look), P = new HM.Paint(w, h, o.flipLight); P.remap = o.remap || null;
-    (LOOKS[look] || LOOKS.fighter)(P, anchors(pose, cx, F), o); return P;
+    const fn = LOOKS[look] || LOOKS.fighter; fn(P, anchors(pose, cx, F), o);
+    /* the smear: the path of whatever is swung, as one solid streak that thins out backwards. The body itself stays clean. */
+    if (pose === 'swing') {
+      const top = F - Math.round((F - 4) * .7), got = new Map(); for (let g = 0; g < 7; g++) { const f = .16 + g * .09, Q = new HM.Paint(w, h, o.flipLight); Q.remap = o.remap || null; fn(Q, anchors([0, 1 - f, f], cx, F), o); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (Q.m[i] && !P.m[i] && typeof Q.m[i] !== 'string' && (y < top && x > cx - 15 + g * 2 || x > cx + 12)) got.set(i, [Q.m[i], g]); }
+      const seen = new Set(); for (const i of got.keys()) { if (seen.has(i)) continue; const q = [i], lot = []; seen.add(i); while (q.length) { const j = q.pop(); lot.push(j); for (const n of [j - 1, j + 1, j - w, j + w]) if (got.has(n) && !seen.has(n)) { seen.add(n); q.push(n); } } if (lot.length < 14) continue; for (const j of lot) { const [m, g] = got.get(j); P.ghost(j, m, g > 3 ? 4 : g > 1 ? 3 : 2); } }
+    }
+    return P;
   };
   /** cached canvas for a look/pose. o: {skin,hair,tint,flash,rim,flipLight,remap,key} */
   HM.sprite = (look, pose, o = {}) => {
@@ -306,10 +318,10 @@
     let c = cache.get(k); if (c) { cache.delete(k); cache.set(k, c); return c; } // newest last: the least used go first
     if (o.flash) { const s = HM.sprite(look, pose, { ...o, flash: 0 }); c = document.createElement('canvas'); c.width = s.width; c.height = s.height; const g = c.getContext('2d'); g.drawImage(s, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff6e0'; g.fillRect(0, 0, c.width, c.height); }
     else {
-      const P = HM.paintLook(look, pose, o); c = P.canvas({ rim: o.rim, rimSide: o.flipLight ? -1 : 1 });
+      const P = HM.paintLook(look, pose, o); c = P.canvas({ rim: o.rim, clean: 1, rimSide: o.flipLight ? -1 : 1 });
       if (o.tint) { const g = c.getContext('2d', { willReadFrequently: true }), d = g.getImageData(0, 0, c.width, c.height), t = HM.rgb(o.tint), p = d.data; for (let i = 0; i < p.length; i += 4) if (p[i + 3]) { const l = (p[i] * .35 + p[i + 1] * .5 + p[i + 2] * .15) / 255; if (l > .09) for (let n = 0; n < 3; n++) p[i + n] = p[i + n] * .45 + (l < .5 ? t[n] * l * 2 : t[n] + (255 - t[n]) * (l - .5) * 1.4) * .55; } g.putImageData(d, 0, 0); }
       c.cx = size(look)[2]; c.feet = size(look)[3];
     }
-    c.cx = size(look)[2]; c.feet = size(look)[3]; cache.set(k, c); if (cache.size > 420) cache.delete(cache.keys().next().value); return c; // phones have little canvas memory
+    c.cx = size(look)[2]; c.feet = size(look)[3]; cache.set(k, c); if (cache.size > 560) cache.delete(cache.keys().next().value); return c; // phones have little canvas memory
   };
 })(globalThis.HM = globalThis.HM || {});

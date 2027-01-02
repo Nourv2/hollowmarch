@@ -5,7 +5,7 @@
 (function (HM) {
   'use strict';
   const { hit, heal, shield, cdr, summon, hide, on } = HM.FX, L = HM.LESSONS = {}, l = (id, name, icon, text, eff, o) => { L[id] = { name, icon, text, max: 1, ...eff, ...o }; }, a = m => ({ aura: m }), M = { max: 3 };
-  HM.SOLO = { baseHp: 76, basePower: 26, hp: 15, power: 6, lvl: 1, pts: 1, offers: 3, boss: 1, start: 1, own: 1.25, crowd: [2.6, 6.2, 5, 4, 3, 2.6], short: 4, gate: 4, marks: 2, lean: { healer: 42, archer: 16, assassin: 0, fighter: 0, mage: 0 } }; // base*: from the first step; hp, power: added by every lesson (in percent); lean: extra Power for classes made for company
+  HM.SOLO = { baseHp: 76, basePower: 26, hp: 15, power: 6, lvl: 1, pts: 1, offers: 3, boss: 1, start: 1, own: 1.25, crowd: [2.6, 6.2, 5, 4, 3, 2.6], short: 4, gate: 4, marks: 2, lean: { healer: 42, archer: 16, assassin: 9, fighter: 0, mage: 0 } }; // base*: from the first step; hp, power: added by every lesson (in percent); lean: extra Power for classes made for company
   // ---- may be learned up to three times
   l('thick', 'Thick Skin', 'heart', '+30% Max HP.', a({ hpP: 30 }), M); l('grip', 'Brute Force', 'fist', '+18% Power.', a({ powerP: 18 }), M); l('drill', 'Weapon Drills', 'daggers', '+22% Attack Speed.', a({ as: 22 }), M); l('mutter', 'Deep Focus', 'hourglass', '+22% Haste.', a({ haste: 22 }), M);
   l('scars', 'Battle Scars', 'shield:stone', 'Take 9% less damage.', a({ drP: 9 }), M); l('appetite', 'Vampirism', 'fang', '+7% Lifesteal.', a({ ls: 7 }), M); l('sleeper', 'Fast Recovery', 'candle', '+20% HP recovered after combat.', a({ restP: 20 }), { max: 2 }); l('aim', 'Steady Breath', 'target', '+14% Crit Chance.', a({ crit: 14 }), M);

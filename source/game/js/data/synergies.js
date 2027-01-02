@@ -42,10 +42,10 @@
   b('s_ff', 'Two Walls', 'shield:stone', ['fighter', 'fighter'], 'both', 'Both gain +12 Armor and Magic Resist.', mods({ arm: 12, ward: 12 }));
   b('s_mm', 'Argument', 'orb:arcane', ['mage', 'mage'], 'both', 'Both have a 7% chance to cast twice.', mods({ echo: 7 }));
   b('s_aa', 'Honour Among', 'daggers', ['assassin', 'assassin'], 'both', 'On kill: reduce the other\'s cooldowns by 2s.', ons(on('kill', cdr(2, 'mate'))));
-  b('s_rr', 'Firing Line', 'arrows', ['archer', 'archer'], 'both', 'Both gain +12% damage in the back row.', mods({ backP: 12 }));
-  b('s_hh', 'Choir', 'bell', ['healer', 'healer'], 'both', 'Both gain +15% healing and shielding.', mods({ healP: 15, shieldP: 15 }));
+  b('s_rr', 'Firing Line', 'arrows', ['archer', 'archer'], 'both', 'Both gain +8% damage in the back row.', mods({ backP: 8 }));
+  b('s_hh', 'Choir', 'bell', ['healer', 'healer'], 'both', 'Both gain +8% healing and shielding.', mods({ healP: 8, shieldP: 8 }));
   // ---- subclass to subclass
-  b('gate_need', 'Thread the Gate', 'spear', ['gatewarden', 'needler'], 0, 'When the Gatewarden taunts, the Needler attacks 3 times (2s cooldown).', ons(on('taunt', order('mate', 100, { n: 3 }), { cd: 2 })));
+  b('gate_need', 'Thread the Gate', 'spear', ['gatewarden', 'needler'], 0, 'When the Gatewarden taunts, the Needler attacks 2 times (2s cooldown).', ons(on('taunt', order('mate', 100, { n: 2 }), { cd: 2 })));
   b('gate_shell', 'Walking Fortress', 'shield:gold', ['gatewarden', 'shellbinder'], 1, 'The Shellbinder gains +20% shielding.', mods({ shieldP: 20 }));
   b('gate_cinder', 'Gather and Burn', 'flames', ['gatewarden', 'cinderwright'], 0, 'On taunt: apply 2 Burn to all enemies.', ons(on('taunt', ap('burn', 2, 'all'))));
   b('blood_vein', 'One Artery', 'heart:blood', ['bloodreaver', 'veinpriest'], 'both', 'When either spends HP, both gain +12% Power for 6s.', ons(on('pay', [buff('self', 'powerP', 12, 6), buff('mate', 'powerP', 12, 6)])));
@@ -60,7 +60,7 @@
   b('sword_night', 'Measured Cruelty', 'claw', ['swordhand', 'nightglass'], 'both', 'Both gain +25% Crit Damage.', mods({ critD: 25 }));
   b('briar_green', 'Living Hedge', 'thorn:venom', ['briarguard', 'greenhand'], 0, 'The Briarguard gains +3% Thorns per Regrowth stack.', mods({ regrowThorns: 3 }));
   b('briar_gate', 'Hedge Gate', 'banner:moss', ['briarguard', 'gatewarden'], 0, 'The Briarguard gains +30% Thorns.', mods({ thornsP: 30 }));
-  b('briar_letter', 'Red Briars', 'thorn:blood', ['briarguard', 'bloodletter'], 0, 'When hit: apply 1 more Bleed to the attacker.', ons(on('hurt', ap('bleed', 1, 'tgt'))));
+  b('briar_letter', 'Red Briars', 'thorn:blood', ['briarguard', 'bloodletter'], 0, 'When hit: apply 2 more Bleed to the attacker.', ons(on('hurt', ap('bleed', 2, 'tgt'))));
   b('banner_rain', 'Full Volley', 'arrows:gold', ['bannerlord', 'rainmaker'], 1, 'The Rainmaker\'s attacks also hit another enemy for 25% damage.', mods({ multi: 25 }));
   b('banner_wild', 'Pack March', 'wolf:bone', ['bannerlord', 'wildkeeper'], 1, '+25% beast stats.', mods({ petP: 25 }));
   b('rust_need', 'Loose Rivets', 'armour:rust', ['rustbreaker', 'needler'], 1, 'The Needler\'s attacks apply 1 Sunder.', ons(on('hit', ap('sunder', 1, 'tgt'))));
@@ -75,13 +75,13 @@
   b('rune_shell', 'Armoured Word', 'shield:arcane:gold', ['runeblade', 'shellbinder'], 0, 'The Runeblade deals +22% damage while shielded.', mods({ shieldDmg: 22 }));
   b('rune_hour', 'Quick Steel', 'sword:gold', ['runeblade', 'hourwright'], 1, 'When the Hourwright casts, the Runeblade attacks instantly.', ons(on('cast', order('mate'))));
   b('grave_stone', 'Old Ground', 'totem:bone', ['gravecaller', 'stonespeaker'], 'both', 'Both gain +12% Summon and Totem Strength.', mods({ summonP: 12, totemP: 12 }));
-  b('grave_head', 'Steady Work', 'skull', ['gravecaller', 'headsman'], 1, 'When the Headsman kills an enemy, summon a skeleton with 45% of his stats.', ons(on('kill', summon('bones', 45, 2))));
+  b('grave_head', 'Steady Work', 'skull', ['gravecaller', 'headsman'], 1, 'When the Headsman kills an enemy, summon a skeleton with 75% of his stats.', ons(on('kill', summon('bones', 75, 2))));
   b('grave_twin', 'Cold Company', 'mask:arcane', ['gravecaller', 'gloamtwin'], 'both', 'Both gain +12% Summon Strength.', mods({ summonP: 12 }));
   b('star_hour', 'Long Night', 'star:arcane', ['starkeeper', 'hourwright'], 1, 'When the Hourwright casts, the Starkeeper gains 2 Charges.', ons(on('cast', { do: 'charge', n: 2, to: 'mate' })));
   b('star_sky', 'Aurora', 'wave:arcane', ['starkeeper', 'skyrender'], 0, 'On spending Charges: apply 2 Shock to all enemies.', ons(on('spend', ap('shock', 2, 'all'))));
   b('star_fate', 'Written Above', 'scroll:arcane', ['starkeeper', 'fateseer'], 0, 'The Starkeeper gains +3 max Charges.', mods({ chargeMax: 3 }));
   b('sky_rune', 'Lightning Rod', 'bolt:gold', ['skyrender', 'runeshot'], 'both', 'Both deal +20% Shock damage.', mods({ shockP: 20 }));
-  b('hour_need', 'Clockwork', 'gear:gold', ['hourwright', 'needler'], 0, 'The Needler gains +15% Attack Speed when the Hourwright casts, for 4s.', ons(on('cast', buff('mate', 'as', 15, 4))));
+  b('hour_need', 'Clockwork', 'gear:gold', ['hourwright', 'needler'], 0, 'The Needler gains +9% Attack Speed when the Hourwright casts, for 4s.', ons(on('cast', buff('mate', 'as', 9, 4))));
   b('veil_mire', 'Toxic Opener', 'dagger:venom', ['veilstep', 'mirewright'], 0, 'When the Veilstep dodges, apply 2 Poison to the attacker.', ons(on('dodge', ap('poison', 2, 'tgt'))));
   b('veil_twin', 'Hall of Mirrors', 'mask:cyan', ['veilstep', 'gloamtwin'], 'both', 'Both gain +8% Dodge.', mods({ dodge: 8 }));
   b('veil_fate', 'Not This Time', 'wing:arcane', ['veilstep', 'fateseer'], 0, 'On dodge: heal the lowest-HP ally for 30% Power.', ons(on('dodge', heal('ally', 30))));

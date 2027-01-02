@@ -21,7 +21,7 @@
   t('headstart', 3, 'The Back Gate', 'key:gold', 'Option to start at the Drowned Chapel with 3 leveled heroes, for half the Marks and no Crown.');
   t('borrowed', 4, 'Borrowed Skill', 'hand:arcane', 'When picking a subclass, also learn the first skill of another subclass of the same class.');
   t('millbelow', 4, 'The Mill Below', 'mill:gold', 'Unlocks a hidden boss after region 3, worth 2 Crowns.');
-  t('sixth', 5, 'Six May Walk', 'boot:gold', 'Max party size is 6.');
+  t('sixth', 5, 'Seven May Walk', 'boot:gold', 'Max party size is 7.');
   t('secondself', 3, 'A Second Self', 'moon:gold', 'Solo: start with 1 extra lesson.');
   t('gilded', 1, 'Gilded', 'crown:gold', 'Unlocks gold skins (Settings > Graphics).', { look: 1 });
   t('moonlit', 1, 'Moonlit', 'moon:ice', 'Unlocks moonlight skins (Settings > Graphics).', { look: 1 });

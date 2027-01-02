@@ -33,7 +33,7 @@
     starkeeper: s('mage', 'Starkeeper', 'star:arcane', 'Arcane mage. Builds Charges, then unloads them.', ['Charge', 'Spell'], ['gather', 'unload', 'deepwell', 'overflowing'], ['nova', 'heldbreath']),
     skyrender: s('mage', 'Skyrender', 'bolt', 'Storm mage. Chain lightning and Shock.', ['Shock'], ['arclight', 'static', 'thunderhead', 'conductor'], ['endlessarc', 'grounding']),
     hourwright: s('mage', 'Hourwright', 'hourglass', 'Time mage. Hastes allies and slows enemies.', ['Haste', 'Aura'], ['quicken', 'drag', 'rewind', 'stoppedclock'], ['secondhand', 'borrowedtime']),
-    veilstep: s('assassin', 'Veilstep', 'mask', 'Dodge assassin. Counters and gains Attack Speed.', ['Dodge', 'Attack'], ['riposte', 'windveil', 'flicker', 'glassdance'], ['neverthere', 'mirrorstep']),
+    veilstep: s('assassin', 'Veilstep', 'mask', 'Dodge assassin. Every hit makes him harder to hit, every dodge makes him faster.', ['Dodge', 'Attack'], ['riposte', 'windveil', 'flicker', 'glassdance'], ['neverthere', 'mirrorstep']),
     nightglass: s('assassin', 'Nightglass', 'moon:arcane', 'Crit assassin. Single-target burst.', ['Crit'], ['coldread', 'glasscut', 'razorline', 'patience'], ['onecut', 'shatterpoint']),
     mirewright: s('assassin', 'Mirewright', 'vial', 'Poison assassin. Stacks damage over time.', ['Poison'], ['tainted', 'fenbomb', 'fester', 'rupture'], ['epidemic', 'slowrot']),
     bloodletter: s('assassin', 'Bloodletter', 'drop', 'Bleed assassin with Lifesteal.', ['Bleed', 'Leech'], ['openveins', 'drinkdeep', 'redstrike', 'scentofblood'], ['hemorrhage', 'bloodmoon']),

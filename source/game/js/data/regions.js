@@ -10,6 +10,11 @@
     chapel: { name: 'The Drowned Chapel', bg: 'chapel', foes: ['tallow', 'acolyte', 'bellcrab', 'eel', 'choir', 'waxsaint', 'anchor', 'siren', 'mound', 'spinecrab'], elites: ['anchor', 'bellcrab', 'choir', 'spinecrab', 'siren'], boss: ['abbess'], lairs: [['abbess'], ['choirmaster']], lairNames: ['Abbess Undertow', 'The Choirmaster'], bossName: 'Abbess Undertow', text: 'A sunken chapel full of the drowned.' },
     orchard: { name: 'The White Orchard', bg: 'orchard', foes: ['grafted', 'petalwing', 'heron', 'hivekeeper', 'sapwitch', 'glassstag', 'stalker', 'warden', 'rotpod'], elites: ['glassstag', 'grafted', 'sapwitch', 'stalker', 'warden'], boss: ['rootking'], lairs: [['rootking'], ['palestag']], lairNames: ['The Rootbound King', 'The Pale Stag'], bossName: 'The Rootbound King', text: 'A dead orchard in full bloom.' },
   };
+  /* halfway through a boss the place itself turns. see Battle.turning */
+  const T = (k, name, text, kind, every) => { HM.REGIONS[k].turn = { name, text, kind, every }; };
+  T('moor', 'The Moon Comes Down', 'Every 4s, a piece of the moon hits one whole row, yours or theirs.', 'shard', 4);
+  T('chapel', 'The Water Rises', 'Everyone attacks 15% slower. Every 5s, a wave interrupts all heroes.', 'flood', 5);
+  T('orchard', 'The Roots Wake', 'Every 4s, roots hold a random hero for 1s and feed the most wounded enemy.', 'roots', 4);
   HM.DEEP_FOES = ['reaper', 'emptysaint', 'colossus']; // join every region after a win
   /* After a boss the region map offers routes. mods: enemy multipliers and map changes. */
   HM.ROUTES = {

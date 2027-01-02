@@ -1,0 +1,9 @@
+// node liftread.js file [kind ...] : what each thing adds to how far a run comes, in rows, after taking out difficulty and solo
+require('./load.js');const fs=require('fs');const R=JSON.parse(fs.readFileSync(process.argv[2])),kinds=process.argv.slice(3);
+const key=r=>r[2]+':'+(r[1]>>1),g={};for(const r of R){const k=key(r);(g[k]=g[k]||[]).push(r[0])}const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;for(const k in g)g[k]=mean(g[k]);
+console.log(R.length,'runs; mean row party',mean(R.filter(r=>!r[2]).map(r=>r[0])).toFixed(1),'solo',mean(R.filter(r=>r[2]).map(r=>r[0])).toFixed(1));
+const res=R.map(r=>[r[0]-g[key(r)],new Set(r[3]),r[2]]);
+// owner of a skill: compare only among runs that could have had it
+const own={};for(const s in HM.SUBS){const d=HM.SUBS[s];for(const k of d.row.concat(d.fifth||[]))own['sk:'+k]='sub:'+s;for(const m of d.paths.concat(d.third||[]))own['mast:'+m]='sub:'+s;for(const p of d.pins||[])own['pin:'+p]='sub:'+s}for(const c in HM.CLASSES)for(const k of HM.CLASSES[c].row)own['sk:'+k]='cls:'+c;
+const all=new Set(res.flatMap(r=>[...r[1]])),sd=Math.sqrt(mean(res.map(r=>r[0]**2)));
+for(const kind of kinds.length?kinds:['cls','sub','size','tanks','heals','ed','mast','pin','sk','it','keep','doc','bond']){const o=[];for(const f of all){if(!f.startsWith(kind+':'))continue;const base=own[f]?res.filter(r=>r[1].has(own[f])):res,a=base.filter(r=>r[1].has(f)),b=base.filter(r=>!r[1].has(f));if(a.length<12||b.length<12)continue;const d=mean(a.map(r=>r[0]))-mean(b.map(r=>r[0]));o.push([f.slice(kind.length+1),d,d/(sd*Math.sqrt(1/a.length+1/b.length)),a.length])}o.sort((x,y)=>y[1]-x[1]);const show=l=>l.map(([f,d,t,n])=>f+' '+(d>0?'+':'')+d.toFixed(1)+(Math.abs(t)>2.5?'*':'')+'('+n+')').join('  ');const sig=o.filter(x=>Math.abs(x[2])>2);console.log('\n'+kind.toUpperCase()+' '+o.length+': '+(o.length<36?show(o):'TOP '+show(sig.slice(0,16))+'\n   LOW '+show(sig.slice(-16))))}

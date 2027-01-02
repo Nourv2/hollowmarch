@@ -11,7 +11,7 @@ with sync_playwright() as p:
     def tap(s,n=0,t=350): pg.locator(s).nth(n).tap(timeout=5000); w(t)
     def wide(n): ok(n+' fits',ev("document.documentElement.scrollWidth<=innerWhidth||document.documentElement.scrollWidth<=innerWidth".replace('innerWhidth','0')) and ev("[...document.querySelectorAll('.sheet *,.modal *')].every(e=>{const r=e.getBoundingClientRect();return !r.width||r.right<=innerWidth+2})"))
     pg.goto('http://localhost:8123/game/'); pg.wait_for_selector('.menu'); w(400)
-    ev("()=>{const m=HM.state.meta;m.tree=HM.Save.clean({v:3,meta:{tree:Object.keys(HM.META)}}).meta.tree;Object.assign(m,{runs:30,wins:6,night:6,topped:5,best:80,marks:3000,crowns:3,tips:{asked:1,welcome:1}});HM.UI.show('title')}"); w(400); shot('title')
+    ev("()=>{const m=HM.state.meta;m.tree=HM.Save.clean({v:3,meta:{tree:Object.keys(HM.META)}}).meta.tree;Object.assign(m,{runs:30,wins:6,night:6,topped:5,best:80,marks:3000,crowns:3,crownsAll:5,tips:{asked:1,welcome:1}});HM.UI.show('title')}"); w(400); shot('title')
     tap('.gls'); shot('jobs'); wide('contracts'); ok('3 contracts',pg.locator('.job').count()==3); t0=pg.locator('.job').nth(0).inner_text(); tap('.job .btn'); ok('swap changes it',pg.locator('.job').nth(0).inner_text()!=t0 and ev("HM.state.meta.swaps")==0)
     ev("()=>{HM.state.meta.jobs[1].g=HM.state.meta.jobs[1].n;HM.UI.goals()}"); w(200); tap('.job.ready .btn'); ok('claimed and replaced',ev("HM.state.meta.jobsDone")==1 and pg.locator('.job').count()==3 and pg.locator('.job.ready').count()==0)
     # a real long run through the end

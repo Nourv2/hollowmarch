@@ -1,0 +1,6 @@
+// node spend.js N fresh|full night : the same runs with points spent three ways: button, random, one rank in everything first
+require('./load.js');const {play}=require('./bot.js');const N=+process.argv[2]||60,mode=process.argv[3]||'fresh',night=+process.argv[4]||0;if(process.env.K)HM.BALANCE.rankK=JSON.parse(process.env.K);
+const R=HM.Run,B=HM.BALANCE,auto=R.autoSpend,tree=mode==='full'?Object.keys(HM.META).filter(k=>!HM.META[k].fork||(k.endsWith('_fa')===(k.length%2===0))):[];
+const ways={button:auto,random:(h,r)=>{for(let g=0;g<80&&h.pts>0;g++){const ids=HM.heroRows(h).flatMap(x=>x.ids),L=ids.filter(i=>HM.canLearn(h,i)).map(i=>()=>HM.learn(h,i)).concat(ids.filter(i=>HM.canAwaken(h,i)).map(i=>()=>HM.awaken(h,i,r.int(0,1))));if(!L.length)break;r.pick(L)()}},
+wide:(h,r)=>{for(let g=0;g<80&&h.pts>0;g++){const ids=HM.heroRows(h).flatMap(x=>x.ids),n=ids.filter(i=>HM.canLearn(h,i)&&!h.ranks[i]);if(n.length){HM.learn(h,r.pick(n));continue}auto(h,r);break}}};
+for(const w in ways){R.autoSpend=ways[w];let won=0,row=0;const C=Object.keys(HM.CLASSES);for(let i=0;i<N;i++){const q=play({cls:C[i%5],tree,seed:i+500,prof:{},reacts:{},maxStage:3,night,opts:{}});row+=q.best||0;if(q.cleared>=3)won++}console.log(mode,night,w,'won',(100*won/N).toFixed(0)+'%','row',(row/N).toFixed(1))}

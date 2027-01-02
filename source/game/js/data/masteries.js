@@ -60,7 +60,7 @@
   m('hotbarrel', 'Hot Barrel', 'cannon:fire', 'Attacks apply 3 Burn to all enemies.', ons(on('hit', ap('burn', 3, 'all'))), { leather: 'rust' });
   m('minefield', 'Minefield', 'web:gold', 'Trap abilities set 1 extra trap.', mods({ extraTrap: 1 }), { moss: 'dark' });
   m('masterpiece', 'Masterpiece', 'claw:gold', 'Traps always crit.', mods({ trapCrit: 100 }), { moss: 'gold' });
-  m('manymarks', 'Many Marks', 'target:gold', 'Your Marks apply to all enemies.', mods({ markAll: 1 }), { rust: 'gold' });
+  m('manymarks', 'Many Marks', 'target:gold', 'Your Marks apply to all enemies, but last half as long.', mods({ markAll: 1 }), { rust: 'gold' });
   m('deathwarrant', 'Death Warrant', 'scroll:bone:cyan', 'Your hits on Marked enemies always crit and refresh the Mark.', mods({ markCrit: 100 }), { rust: 'dark' });
   m('allatonce', 'All at Once', 'gem:gold', 'Your runes apply Burn, Chill and Shock together. -30% Attack Speed.', mods({ allRunes: 1, asX: -30 }), { indigo: 'plum' });
   m('chainrunes', 'Chain Runes', 'chain:gold', 'Reactions you set off also hit all other enemies for 125% Power.', ons(on('react', hit('others', 125, { el: 'arcane' }))), { indigo: 'rust' });

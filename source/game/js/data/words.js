@@ -20,7 +20,7 @@
   w('pay', 'spend(?:s|ing)? (?:\\d+% )?HP', 'Spending HP', 'drop:rust', 'Costs some of the hero\'s own HP. Cannot kill the hero.'); w('aoe', 'AoE', 'AoE', 'sun', 'Area of effect: hits all enemies.', { cs: 1 }); w('cstart', 'Combat start', 'Combat start', 'daggers:gold', 'Triggers once when combat begins.');
   // ---- statuses
   w('burn', 'burn(?:s|ing)?'); w('poison', 'poison(?:s|ed)?'); w('bleed', 'bleed(?:s|ing)?'); w('chill', 'chill(?:s|ed)?'); w('freeze', 'fr(?:eez(?:es?|ing)|ozen?)'); w('shock', 'shock(?:s|ed)?');
-  w('stun', 'stun(?:s|ned|ning)?'); w('sunder', 'sunder(?:s|ed)?'); w('mark', 'mark(?:s|ed|ing)?'); w('weak', 'weaken(?:s|ed|ing)?'); w('taunt', 'taunt(?:s|ed|ing)?'); w('stealth', 'stealth');
+  w('stun', 'stun(?:s|ned|ning)?'); w('sunder', 'sunder(?:s|ed)?'); w('mark', 'mark(?:s|ed|ing)?'); w('weak', 'weaken(?:s|ed|ing)?'); w('taunt', 'taunt(?:s|ed|ing)?'); w('silence', 'silenc(?:es|ed|e|ing)'); w('blind', 'Blind(?:s|ed)?'); w('rot', 'Rot'); w('exposed', 'Exposed'); w('broken', 'prepares?(?= for)', 'Preparing', 'hourglass:fire', 'A big attack that can be seen coming. A stun, a freeze or an interrupt in that time breaks it: the attack is lost and the enemy takes 20% more damage for 2s.'); w('stealth', 'stealth');
   w('regrow', 'regrowth'); w('charge', 'Charges?', 0, 0, 0, { cs: 1 }); w('shield', 'shield(?:s|ed|ing)?');
   w('trap', 'traps?', 'Trap', 'web', 'Hidden until an enemy attacks, then triggers on that enemy. Deals Physical damage and cannot be dodged.');
   // ---- things that fight beside a hero
@@ -42,7 +42,7 @@
   for (const k in W) { const d = HM.STATUS[k] || HM.STATS[k], o = W[k]; if (!o.help && d) { o.name = d.name; o.icon = d.icon; o.help = d.help; } }
   for (const k in HM.REACTIONS) { const d = HM.REACTIONS[k]; W['re_' + k] = { find: d.name, name: d.name, icon: d.icon, help: 'Reaction. ' + d.text, cs: 1 }; }
   // only the words that are this game's own are marked in texts; the plain ones (Power, cooldown, back row ...) stand in the Codex alone
-  const LINK = new Set(['marksgold', 'execute', 'heavy', 'react', 'cleanse', 'overheal', 'interrupt', 'detonate', 'burn', 'poison', 'bleed', 'chill', 'freeze', 'shock', 'sunder', 'mark', 'weak', 'taunt', 'stealth', 'regrow', 'charge', 'rage', 'awaken', 'mastery', 'pinnacle', 'signature', 'resolve', 'lesson', 'keepsake', 'threat']);
+  const LINK = new Set(['marksgold', 'execute', 'heavy', 'react', 'cleanse', 'overheal', 'interrupt', 'detonate', 'burn', 'poison', 'bleed', 'chill', 'freeze', 'shock', 'sunder', 'mark', 'weak', 'silence', 'blind', 'rot', 'exposed', 'broken', 'taunt', 'stealth', 'regrow', 'charge', 'rage', 'awaken', 'mastery', 'pinnacle', 'signature', 'resolve', 'lesson', 'keepsake', 'threat']);
   let any; const memo = new Map();
   /** builds the matcher; called again when the dark side has added its words */
   HM.linkWords = (more = []) => { for (const k of more) LINK.add(k); memo.clear(); any = new RegExp('(?<![\\w-])(?:' + Object.keys(W).filter(k => W[k].find).map(k => '(?<' + k + '>' + W[k].find + ')').join('|') + ')(?![\\w-])', 'gi'); }; HM.linkWords();

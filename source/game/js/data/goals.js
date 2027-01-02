@@ -2,7 +2,8 @@
    Progress is read from the saved meta: tot = running totals, rec = best difficulty beaten (+1) by class and subclass, feats = things done once. Claimed goals stand in meta.goals. */
 (function (HM) {
   'use strict';
-  const G = HM.GOALS = {}, g = (tab, id, name, icon, text, need, how, pay) => { G[id] = { id, tab, name, icon, text, need, how, pay }; }, R = ['', ' II', ' III', ' IV', ' V'];
+  const PAY = .5; // share of the written Marks that goals really pay
+  const G = HM.GOALS = {}, g = (tab, id, name, icon, text, need, how, pay) => { if (pay.marks) pay = { marks: Math.round(pay.marks * PAY / 5) * 5 }; G[id] = { id, tab, name, icon, text, need, how, pay }; }, R = ['', ' II', ' III', ' IV', ' V'];
   /** a row of goals, one harder than the last: steps = [[need, marks or -crowns], ...]; # in the text is the number */
   const row = (tab, id, name, icon, text, how, steps) => steps.forEach(([n, p], i) => g(tab, id + (i + 1), name + R[i], icon, text.replace('#', String(n)).replace(/\b1 ((?:\w+ )?\w+?)s\b/, '1 $1'), n, how, p < 0 ? { crowns: -p } : { marks: p }));
   const tot = k => m => (m.tot || {})[k] || 0, feat = k => m => (m.feats || []).includes(k) ? 1 : 0, rec = m => m.rec || {};
@@ -15,6 +16,11 @@
   row('Runs', 'kill', 'Body Count', 'daggers', 'Kill # enemies.', tot('kills'), [[100, 30], [1000, 120], [4000, 250], [12000, -1]]);
   // ---- difficulty: m.night is the highest open one, so the best beaten is one below
   const beat = m => Math.max(0, (m.topped || 0)); row('Difficulty', 'diff', 'Climber', 'flame:blood', 'Win a full run on difficulty #.', beat, [[1, 80], [3, 200], [6, 250], [10, -1], [15, -1]]); g('Difficulty', 'diff6', 'Nightmare', 'skull:blood', 'Win a full run on difficulty 20.', 20, beat, { crowns: 3 });
+  row('Crowns', 'reign', 'Long Live', 'crown:gold', 'Reach Reign #.', m => HM.reignOf(m).lv, [[1, 100], [3, 200], [6, -2], [10, -4], [15, -6], [20, -10]]);
+  row('Crowns', 'climb', 'Higher', 'up:gold', 'Clear floor # of the Ascent.', m => (m.asc || {}).best || 0, [[3, 100], [10, -2], [20, -3], [30, -5], [50, -8], [75, -12], [100, -20]]);
+  row('Crowns', 'law', 'Lawgiver', 'scroll:gold', 'Raise # Edicts to level 3.', m => Object.values(m.edicts || {}).filter(x => x > 2).length, [[1, 150], [5, -3], [15, -10]]);
+  row('Crowns', 'throne', 'Royalty', 'crown', 'Claim # throne upgrades.', m => m.throne.length, [[3, 80], [10, 200], [20, 400]]);
+  row('Difficulty', 'past', 'Beyond', 'skull:arcane', 'Win a full run on difficulty #.', beat, [[25, -4], [30, -5], [40, -8], [50, -15]]);
   // ---- heroes
   const C = ['fighter', 'mage', 'assassin', 'archer', 'healer'], N = { fighter: 'a Fighter', mage: 'a Mage', assassin: 'an Assassin', archer: 'an Archer', healer: 'a Healer' }, ic = { fighter: 'shield', mage: 'orb', assassin: 'daggers', archer: 'bow', healer: 'plus' };
   for (const c of C) { const nm = c[0].toUpperCase() + c.slice(1); g('Heroes', 'c1_' + c, nm + ' Main', ic[c], 'Win a full run starting with ' + N[c] + '.', 1, m => rec(m)[c] ? 1 : 0, { marks: 80 }); g('Heroes', 'c2_' + c, nm + ' Veteran', ic[c] + ':gold', 'Win on difficulty 5 or higher starting with ' + N[c] + '.', 5, m => Math.max(0, (rec(m)[c] || 0) - 1), { marks: 250 }); g('Heroes', 'c3_' + c, nm + ' Legend', ic[c] + ':cyan', 'Win on difficulty 10 or higher starting with ' + N[c] + '.', 10, m => Math.max(0, (rec(m)[c] || 0) - 1), { crowns: 1 }); }
@@ -26,7 +32,6 @@
   row('Collection', 'set', 'Dressed to Kill', 'armour:gold', 'Complete # item sets.', m => (m.sets || []).length, [[1, 40], [5, 120], [12, 250]]);
   row('Collection', 'story', 'Storyteller', 'scroll', 'Discover # encounters.', m => m.events.length, [[10, 40], [25, 100], [40, 250]]);
   row('Collection', 'foe', 'Bestiary', 'eye', 'Meet # kinds of enemies.', m => m.seen.length, [[10, 30], [20, 80], [32, 200], [40, 250]]);
-  row('Collection', 'throne', 'Royalty', 'crown', 'Claim # throne upgrades.', m => m.throne.length, [[3, 80], [10, 200], [20, 400]]);
   row('Runs', 'curse', 'Cursed Blood', 'eye:ash', 'Carry # curses in one run.', tot('curses'), [[1, 60], [3, 200], [5, -4], [8, -6]]);
   row('Runs', 'job', 'Reliable', 'scroll', 'Finish # contracts.', m => m.jobsDone || 0, [[3, 60], [15, 200], [40, -3], [100, -6]]);
   row('Heroes', 'rank', 'Trained', 'star:gold', 'Reach mastery rank 5 with # classes or subclasses.', m => Object.keys(m.skill || {}).filter(k => HM.rankOf(m, k).rank >= 5).length, [[1, 80], [6, 250], [15, -4], [40, -8]]);
@@ -53,7 +58,7 @@
   HM.goalsReady = m => Object.keys(G).filter(k => { const s = HM.goalOf(m, k); return s.done && !s.paid; });
   /** the goals nearest to done; of a row only the next one */
   HM.goalsNext = (m, n = 3) => { const out = [], rows = new Set(); for (const k in G) { const s = HM.goalOf(m, k), r = k.replace(/\d$/, ''); if (s.done || rows.has(r)) continue; rows.add(r); out.push([k, s.n / G[k].need]); } return out.sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); };
-  HM.claimGoal = (m, id) => { const s = HM.goalOf(m, id); if (!s.done || s.paid) return null; (m.goals = m.goals || []).push(id); const p = G[id].pay; m.marks += p.marks || 0; m.crowns += p.crowns || 0; return p; };
+  HM.claimGoal = (m, id) => { const s = HM.goalOf(m, id); if (!s.done || s.paid) return null; (m.goals = m.goals || []).push(id); const p = G[id].pay; m.marks += p.marks || 0; m.crowns += p.crowns || 0; m.crownsAll = (m.crownsAll || 0) + (p.crowns || 0); return p; };
   /** what a finished run adds to the long record */
   HM.recordRun = (m, r) => {
     const t = m.tot = m.tot || {}; for (const k of ['kills', 'elites', 'bosses', 'fights']) t[k] = (t[k] || 0) + (r.stats[k] || 0); t.curses = Math.max(t.curses || 0, r.stats.best >= 42 ? (r.curses || []).length : 0);

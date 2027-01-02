@@ -49,7 +49,7 @@
     for (const k in LANE) { // the path of each subclass
       const s = subOf(k); if (!s) continue; const d = HM.PATHS[s], A5 = HM.ABILITIES[HM.SUBS[s].fifth], M3 = HM.MASTERIES[HM.SUBS[s].third], put = (i, n, kind, side, [name, icon, text, eff], from, more) => { const R = FIRST[k] + STEPS[i], [x, y] = at(R, LANE[k], side); add(s + '_' + n, cls, kind, x, y, ring(R) * .8, name, icon, text, from, { onlySub: s, ...eff, ...more }); };
       put(0, 'p1', 'path', 0, d.r, k[0] === 's' ? [pre + k + 'b'] : [pre + k + 'a', pre + k + 'b']); ranked(s + '_p1'); put(1, 'fa', 'fork', -.52, d.a, [s + '_p1'], { fork: s + '_fb' }); put(1, 'fb', 'fork', .52, d.b, [s + '_p1'], { fork: s + '_fa' });
-      put(2, 'sk', 'skill', 0, ['New skill: ' + A5.name, A5.icon, 'A fifth subclass ability. ' + A5.text.replace('{a}', A5.v[0]), { five: s }], [s + '_fa', s + '_fb']); put(3, 'ms', 'mast', 0, ['Third mastery: ' + M3.name, M3.icon, 'One more choice at level 20. ' + M3.text, { third: s }], [s + '_sk']);
+      put(2, 'sk', 'skill', 0, ['New skill: ' + A5.name, A5.icon, 'A fifth subclass ability. ' + A5.text.replace('{a}', Math.round(A5.v[0] * (A5.v[0] < 4 ? 1 : .65) * 10) / 10), { five: s }], [s + '_fa', s + '_fb']); put(3, 'ms', 'mast', 0, ['Third mastery: ' + M3.name, M3.icon, 'One more choice at level 20. ' + M3.text, { third: s }], [s + '_sk']);
     }
   };
   const mods = m => ({ mods: m }), o = (...l) => ({ on: l }), U = 1;
@@ -106,6 +106,6 @@
   /** is an owned node still joined to the centre? Roads of earlier layouts count, so nothing bought before is lost. */
   HM.joined = ids => { const has = new Set(ids), seen = new Set(), todo = ids.filter(k => !T[k].from.length); while (todo.length) { const k = todo.pop(); if (seen.has(k)) continue; seen.add(k); for (const q of has) if (!seen.has(q) && (T[q].from.includes(k) || (T[q].was || []).includes(k))) todo.push(q); } return seen; };
   /* What every difficulty adds on top of its own rule (data/ladder.js): enemy health and damage, Marks, and a Crown every few steps. ease: softer in the first regions. solo: a lone hero scales better, so the enemies do too. */
-  HM.NIGHTS = { max: 20, hp: .03, dmg: .02, marks: .08, crown: 3, ease: [.975, .99, 1, 1], solo: 1.022 };
+  HM.NIGHTS = { max: 50, hp: .03, dmg: .02, marks: .08, crown: 3, ease: [.975, .99, 1, 1], solo: 1.022 };
   void [hit, taunt, summon, charge, trap];
 })(globalThis.HM = globalThis.HM || {});

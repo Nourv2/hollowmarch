@@ -1,7 +1,7 @@
 cd /tmp; cat > /tmp/dz.js <<'J'
 globalThis.HM={DARK:true};const fs=require('fs'),vm=require('vm');const G='/home/claude/game/js/';
 for(const f of ['paint.js','art.js','art-heroes.js','art-foes.js','art-beasts.js','art-elder.js','dark/look.js'])vm.runInThisContext(fs.readFileSync(G+f,'utf8'),f);
-const L=process.argv[2].split(','),P=(process.argv[3]||'idle0,wind,hit').split(',');const o=[];for(const l of L)for(const p of P){const c=HM.paintLook(l,p,{skin:'skinA'});o.push({w:c.w,h:c.h,b:Buffer.from(c.bytes().buffer).toString('base64')})}fs.writeFileSync('/tmp/dz.json',JSON.stringify(o));
+const L=process.argv[2].split(','),P=(process.argv[3]||'idle0,wind,hit').split(',');const o=[];for(const l of L)for(const p of P){const c=HM.paintLook(l,p,{skin:"skinA"});o.push({w:c.w,h:c.h,b:Buffer.from(c.bytes({clean:1,rim:process.env.RIM||""}).buffer).toString('base64')})}fs.writeFileSync('/tmp/dz.json',JSON.stringify(o));
 J
 node /tmp/dz.js $1 $3 && python3 -I -c "
 import json,base64

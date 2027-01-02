@@ -24,12 +24,12 @@
   HM.lad = run => { const q = run.curses || []; if (!q.length) return HM.ladder(run.night); const key = run.night + ':' + q.join(); if (memo[key]) return memo[key]; const a = HM.ladder(run.night), o = { ...a, foe: { ...(a.foe || {}) }, chp: 0, cdmg: 0 }; for (const k of q) { const d = C[k]; if (!d) continue; for (const x of KEYS) if (d[x]) o[x] = (o[x] || 0) + d[x]; o.chp += d.chp || 0; o.cdmg += d.cdmg || 0; if (d.fatigue) o.fatigue = Math.min(o.fatigue || 99, d.fatigue); for (const x in d.foe || {}) o.foe[x] = (o.foe[x] || 0) + d.foe[x]; } o.camp = Math.min(40, o.camp); o.gold = Math.min(90, o.gold); return memo[key] = o; };
 
   // ---- mastery: points for every row climbed with a hero in the final party, more for wins and difficulty
-  HM.MASTER = { steps: [40, 100, 180, 290, 440, 640, 900, 1250, 1700, 2300], marks: 15 };
+  HM.MASTER = { steps: [40, 100, 180, 290, 440, 640, 900, 1250, 1700, 2300], marks: 10 };
   HM.rankOf = (m, k) => { const p = (m.skill || {})[k] || 0, S = HM.MASTER.steps; let r = 0; while (r < S.length && p >= S[r]) r++; return { rank: r, p, from: r ? S[r - 1] : 0, next: S[r] || null }; };
   const train = (m, r) => { const s = m.skill = m.skill || {}, gain = Math.round((r.stats.rows + (r.won ? r.short ? 10 : 25 : 0)) * (1 + .05 * r.night)), keys = new Set(); for (const h of r.party) { keys.add(h.cls); HM.subsOf(h).forEach(k => keys.add(k)); } let pay = 0; const ups = []; for (const k of keys) { const a = HM.rankOf(m, k).rank; s[k] = (s[k] || 0) + gain; const b = HM.rankOf(m, k).rank; for (let i = a + 1; i <= b; i++) pay += HM.MASTER.marks * i; if (b > a) ups.push([k, b]); } m.marks += pay; return { ups, pay }; };
 
   /** the weekly run: [row, Marks, Crowns], each once a week */
-  HM.WEEK_PAY = [[14, 60, 0], [28, 140, 0], [42, 0, 1]];
+  HM.WEEK_PAY = [[14, 40, 0], [28, 80, 0], [42, 0, 1]];
 
   // ---- legacy: endless levels, each dearer than the last
   const L = HM.LEGACY = { power: { name: 'Might', icon: 'sword:gold', stat: 'powerP', per: 1, text: 'Power' }, hp: { name: 'Vigor', icon: 'heart:gold', stat: 'hpP', per: 1, text: 'Max HP' }, gold: { name: 'Fortune', icon: 'coin', stat: 'goldP', per: 2, text: 'gold from combat' }, xp: { name: 'Insight', icon: 'star:gold', stat: 'xpP', per: 1, text: 'XP' } };
@@ -59,11 +59,11 @@
   k('bonds', 'Good Company', 'bond', { text: (a, n) => 'Use ' + n + ' different bonds in one run.', need: () => 8, got: r => r.bondsSeen.length, pay: 90 });
   k('clean', 'Untouchable', 'heart:gold', { text: () => 'Reach row 14 without a hero dying.', got: r => !r.stats.deaths && r.stats.best >= 14 ? 1 : 0, pay: 80 });
   HM.CONTRACT_SLOTS = 3; HM.CONTRACT_CROWN = 5; // every fifth one pays a Crown too
-  const deal = (m, r, not) => { const have = new Set((m.jobs || []).map(j => j.k).concat(not || [])), l = Object.keys(K).filter(x => !have.has(x) && (!K[x].ok || K[x].ok(m))); const id = r.pick(l), d = K[id], a = d.made ? d.made(r, m) : ''; return { k: id, a, n: d.need(m), g: 0, p: Math.round(d.pay * (1 + .04 * lvl(m)) / 5) * 5 }; };
+  const deal = (m, r, not) => { const have = new Set((m.jobs || []).map(j => j.k).concat(not || [])), l = Object.keys(K).filter(x => !have.has(x) && (!K[x].ok || K[x].ok(m))); const id = r.pick(l), d = K[id], a = d.made ? d.made(r, m) : ''; return { k: id, a, n: d.need(m), g: 0, p: Math.round(d.pay * .6 * (1 + .04 * lvl(m)) / 5) * 5 }; };
   /** fills empty places. The seed comes from the save and moves on with every contract dealt, so two devices with the same save agree */
   HM.fillJobs = m => { m.jobs = m.jobs || []; while (m.jobs.length < HM.CONTRACT_SLOTS) { m.jobSeed = (m.jobSeed || 1000 + (m.runs || 0) * 131 + (m.wins || 0) * 17) + 1; m.jobs.push(deal(m, new HM.Rng(m.jobSeed * 7919))); } return m.jobs; };
   HM.jobText = j => K[j.k].text(j.a, j.n); HM.jobDone = j => j.g >= j.n;
-  HM.claimJob = (m, i) => { const j = m.jobs[i]; if (!j || !HM.jobDone(j)) return null; m.jobsDone = (m.jobsDone || 0) + 1; const pay = { marks: j.p, crowns: m.jobsDone % HM.CONTRACT_CROWN ? 0 : 1 }; m.marks += pay.marks; m.crowns += pay.crowns; m.jobSeed++; m.jobs.splice(i, 1, null); m.jobs = m.jobs.filter(Boolean); const n = deal(m, new HM.Rng(m.jobSeed * 7919), [j.k]); m.jobs.splice(i, 0, n); return pay; };
+  HM.claimJob = (m, i) => { const j = m.jobs[i]; if (!j || !HM.jobDone(j)) return null; m.jobsDone = (m.jobsDone || 0) + 1; const pay = { marks: j.p, crowns: m.jobsDone % HM.CONTRACT_CROWN ? 0 : 1 }; m.marks += pay.marks; m.crowns += pay.crowns; m.crownsAll = (m.crownsAll || 0) + (pay.crowns); m.jobSeed++; m.jobs.splice(i, 1, null); m.jobs = m.jobs.filter(Boolean); const n = deal(m, new HM.Rng(m.jobSeed * 7919), [j.k]); m.jobs.splice(i, 0, n); return pay; };
   /** one swap for every finished run, up to three saved */
   HM.swapJob = (m, i) => { const j = m.jobs[i]; if (!j || HM.jobDone(j) || !(m.swaps > 0)) return false; m.swaps--; m.jobSeed++; m.jobs[i] = { k: '', n: 1, g: 0 }; const others = m.jobs.filter((x, q) => q !== i); const t = { ...m, jobs: others }; m.jobs[i] = deal(t, new HM.Rng(m.jobSeed * 7919), [j.k]); return true; };
   /** a saved contract that still makes sense, or null */
