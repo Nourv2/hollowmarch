@@ -16,148 +16,33 @@
   t('thickhide', 'Thick Skull', '{a}% of the damage you take is delayed and spread over the next 4s.', ['Shrug Off', 'On kill: remove all delayed damage.'], ['Meat Shield', 0]);
   t('roar', 'Throw', 'Throw a front row enemy into the back row. Both it and the enemy it hits take {a}% Power damage and are stunned for 1s. Bosses cannot be moved.', ['Heavy Landing', 'Also applies 3 Sunder to both.'], ['Again', 0]);
   t('oldscars', 'Challenge', 'Combat start and every 25% HP lost: Taunt all enemies for 3s and gain a shield worth {a}% Max HP.', ['Scary Face', 'Also applies 2 Fear to all enemies.'], ['Hard to Kill', 0]);
-  t('gnaw', 'Devour', 'When an enemy dies: heal {a}% Max HP and gain +4% Max HP for the rest of combat (max 8 stacks).', ['Bone Marrow', 'Also gain +6% Power for 8s (max 4 stacks).'], ['Share the Meat', 0]);
-  sub('gorger', 'Devourer. Swallows enemies and gains Max HP.', 'Living Snack', 'Combat start: summon a Fleshling. When it dies, heal 15% Max HP.');
-  t('feast', 'Feast', 'When an enemy dies: heal {a}% Max HP and gain +6% Max HP for the rest of combat (max 10 stacks).', ['Big Bites', 'Also gain +5% Power for the rest of combat (max 10 stacks).'], ['Leftovers', 0]);
-  t('swallow', 'Swallow', 'Swallow the lowest-HP enemy for 3s. It cannot act and takes {a}% Power damage every 0.5s. If it dies inside, heal 12% Max HP. Bosses are bitten instead.', ['Acid Belly', 0], ['Starving', 0]);
-  t('belch', 'Belch', 'Weaken all enemies for {a}s and apply 2 Poison to them.', ['Rotten Breath', 0], ['Gas', 0]);
-  t('bottomless', 'Mass', 'Gain Power equal to {a}% of your Max HP.', ['Blubber', 0], ['Digestion', 0]);
-  m('glutton', 'Overfed', 'Healing above Max HP becomes a shield (up to 40% Max HP).'); m('manyteeth', 'Rows of Teeth', '+14% Lifesteal. +1% damage for each 2% missing HP.'); m('caterer', 'Blood Feast', 0);
-  sub('gargoyle', 'Stone tank. High Armor, petrifies enemies.', 'Living Stone', 'Immune to stun and panic. Take 12% less damage while taunting.');
-  t('stoneskin', 'Stone Skin', 0, ['Granite', 0], ['Jagged Stone', 0]);
-  t('perch', 'Dive Bomb', 'Taunt all enemies and take 45% less damage for 3s. Then crash down: {a}% Power damage to all enemies, plus half of the damage you took.', ['Shelter', 0], ['Sharp Wings', 0]);
-  t('petrify', 'Petrify', 'Petrify the highest-HP enemy for 2.5s. It cannot act and takes 40% less damage. Then it shatters: {a}% Power damage to all enemies and 50% more to itself.', ['Crumble', 0], ['Stone Gaze', 0]); HM.WAS['A.petrify'] = null;
-  t('rubble', 'Rubble', 0, ['Rockslide', 0], ['Boulders', '+14% damage from Rubble.']);
-  m('gravelheart', 'Heart of Stone', 0); m('cathedral', 'Gothic Power', 0); m('waterspout', 'Spout', 0);
-  sub('minotaur', 'Charger. Interrupts enemies and makes them bleed.', 'Headbutt');
-  t('gore', 'Gore', 'Charge the highest-HP enemy: {a}% Power damage and 3 Bleed.', ['Toss', 0], ['Seeing Red', 0]);
-  t('redmist', 'Bull Rush', 'Every 7th hit taken: charge through all enemies for {a}% Power damage and interrupt them.', ['Thick Neck', 0], ['Rage', 0]);
-  t('stampede', 'Stampede', 0, ['Trample', 0], ['Herd', 0]); t('bloodyhorns', 'Bloody Horns', 0, ['Open Veins', 0], ['Blood Drinker', 0]);
-  sub('gravelord', 'Undead knight. Collects souls and raises Thralls.', 'Vow of Vengeance');
-  t('risebones', 'Raise', 'When an enemy dies: raise a Thrall with {a}% of your stats (max 2).', ['Mass Grave', 0], ['Head Start', 0]);
-  t('deathgrip', 'Death Grip', 'Pull a back row enemy to the front for {a}% Power damage, then Taunt all enemies for 2.5s.', ['Cold Fingers', 0], ['Long Reach', 0]);
-  t('soulcleave', 'Soul Cleave', 'Collect a soul from every enemy that dies (max 12). Deal {a}% Power damage to 2 enemies, +12% for each soul. Heal 5% Max HP, +1% for each soul.', ['Shared Souls', 0], ['Hungry Blade', 0]);
-  t('unburied', 'Undying', 0, ['Death Blast', 0], ['Cold Flesh', 0]); m('soulfeast', 'Soul Feast', 'When any unit dies, heal 9% Max HP.'); m('blackplate', 'Black Armor', 0);
-
   // ============================== Witch
   cls('mage', 'Ranged caster. Hexes enemies and brews a Cauldron with the party.');
   t('hexbolt', 'Hex', 'Deal 85% Power damage to an enemy and Hex it for 5s. When the Hex ends, it takes {a}% of the damage it took during it.', ['Double Hex', 'Also Hexes a 2nd enemy for 3s.'], ['Chant', 0]);
-  t('cauldron', 'Cauldron', 'Every 5th ability used by the party: deal {a}% Power damage to all enemies and heal all allies for 50% Power. If you are alone, your abilities count as 2.', ['Poison Brew', 'Also applies 3 Poison to all enemies.'], ['Power Brew', 'Also gives all allies +10% Power for 6s.']); HM.WAS['A.cauldron'] = null;
-  t('wardofteeth', 'Toad', 'Turn the highest-HP enemy into a toad for {a}s. It cannot act and takes 25% more damage. Bosses are stunned for half as long instead.', ['Warts', 0], ['Croak', 0]);
   t('doubletalk', 'Voodoo Doll', '{a}% of the damage dealt to Hexed enemies also hits another enemy.', ['More Pins', '+12% damage copied.'], ['Quick Fingers', 0]);
   t('malice', 'Evil Eye', 'Hexed enemies take {a}% Power damage each time they attack or use an ability, and deal 20% less damage.', ['Spreading Curse', 'When a Hexed enemy dies, Hex another one for 5s.'], ['Spite', 0]);
-  sub('plaguecaller', 'Disease caster. Spreads a Plague that gets stronger over time.', 'Patient Zero');
-  t('firstcough', 'Plague', 'Infect an enemy with the Plague: {a}% Power damage per second, growing each second (max 10 times). Every 5s it spreads to another enemy. If all enemies are infected, each Plague ages 2s instead.', ['Sneeze', 'Infects a 2nd enemy.'], ['Contagious', 0]);
-  t('outbreak', 'Outbreak', 'The Plague spreads every 3s and deals {a}% more damage. When an infected enemy dies, it spreads to 2 others.', ['Feed the Sick', 'When an infected enemy dies: heal all allies for 60% Power.'], ['Plague Rat', 'When an infected enemy dies: summon a Rat.']);
-  t('rupture2', 'Rupture', 'Detonate the oldest Plague: {a}% Power damage for each second it has lasted (max 12). It then resets and infects another enemy.', ['Splash', 0], ['Sharp Needle', 0]);
-  t('fever', 'Fever', 0, ['Shivers', 0], ['Delirium', 0]); m('quarantine', 'Focused Strain', '+30% Poison damage. Your random-target hits all strike the same enemy and deal 15% more damage.'); m('carrier', 'Carrier', 0);
-  sub('dreadseer', 'Fear caster. Panics enemies and turns them on each other.', 'Deep Fear');
-  t('whispers', 'Whispers', 0, ['Scream', 0], ['Echoes', 0]); t('nightterror', 'Night Terror', 0, ['Shared Nightmare', 0], ['Sleepless', 0]);
-  t('feedonfear', 'Living Fear', 'When an enemy panics: summon a Horror with {a}% of your stats for 8s (max 2).', ['Savor', 0], ['Feed on Fear', 0]);
-  t('massdread', 'Infighting', 'Every terrified or panicked enemy hits one of its own allies for {a}% of your Power.', ['Mass Dread', 0], ['Long Shadow', 0]); m('coldsweat', 'Long Panic', 'Panic lasts 0.7s longer.'); m('boogeyman', 'Boogeyman', 0);
-  sub('hellbinder', 'Fire caster. Spends HP for Burn and Power.', 'Blood Contract');
-  t('brand', 'Brand', 0, ['Double Brand', 'Also applies 4 Burn to a random enemy.'], ['Hot Iron', 0]);
-  t('bloodpact', 'Soul Debt', 'Spend 7% Max HP to mark an enemy. After 6s it loses {a}% of its Max HP (20% of that for bosses). If it dies first, gain +7% Power for the rest of combat (max 6 stacks).', ['Interest', 0], ['Fine Print', 0]); HM.WAS['A.bloodpact'] = null;
-  t('infernal', 'Infernal', 0, ['Everburning', 0], ['Wildfire', 0]); t('imp', 'Blood Fire', 0, ['Ash Skin', 0], ['Tithe', 0]);
-  sub('stormhag', 'Weather caster. Rain heals, hail and thunder deal damage.', 'Conductor');
-  t('crackle', 'Crackle', 0, ['Live Wire', 0], ['Static Charge', 0]); t('calllightning', 'Call Lightning', 0, ['Fourth Bolt', 0], ['Rolling Thunder', 0]);
-  t('eyeofstorm', 'Change Weather', 'Switch the weather: Rain, then Hail, then Thunder. Every second, Rain heals all allies, Hail damages all enemies, and Thunder strikes one enemy and applies 1 Shock. Strength: {a}% Power.', ['Cold Front', 'Each change also interrupts all enemies.'], ['Fast Clouds', 0]);
-  t('staticskin', 'Static Skin', 0, ['Zap', 0], ['Grounded', 0]);
-
   // ============================== Stalker
   cls('assassin', 'Melee burst damage. Hunts one Prey at a time.');
   t('savage', 'Run Down', 'Leap at your Prey for {a}% Power damage. Each leap in a row on the same Prey deals 25% more (max 4 times).', ['Second Bite', 'Also attack once.'], ['Hot Trail', 0]);
   t('keenfangs', 'The Hunt', 'The weakest enemy becomes your Prey. You attack only your Prey until it dies and deal {a}% more damage to it.', ['Serrated', 0], ['Long Fangs', 0]);
-  t('shadowstep', 'Out of Sight', 'After 3s without being hit: gain Stealth for 1.5s, and your next attack deals {a}% more damage.', ['Lie Low', 0], ['Light Feet', 0]);
-  t('pounce', 'Ambush', 'Drag a back row enemy into the dark for 2s. Neither of you can be targeted. Then it takes {a}% Power damage. Lasts half as long on bosses.', ['Deep Cuts', 'Also applies 4 Bleed.'], ['Hungry Dark', 0]);
   t('bloodscent', 'Trophies', 'When your Prey dies: gain +{a}% Power and +4% Max HP for the rest of combat (max 6 stacks).', ['Chain Kill', 0], ['Lick Wounds', 0]);
-  sub('werewolf', 'Berserker. Bleeds enemies and transforms at 50% HP.', 'Moonblood');
-  t('fullmoon', 'Full Moon', 'At 50% HP, transform: +{a}% Attack Speed, +20% Power and heal 20% Max HP.', ['Howl', 0], ['Thick Fur', 'Take 15% less damage below 50% HP.']);
-  t('lunge', 'Lunge', 0, ['Hamstring', 0], ['On the Hunt', 0]); t('rawmeat', 'Blood Frenzy', '+{a}% Attack Speed for each Bleed stack on enemies (max 50%). When an enemy dies, attack twice.', ['Deep Wounds', 'Bleeds last 1.5s longer.'], ['Blood Drinker', 0]); t('packhunter', 'Pack Hunter', 'When you or an ally uses an ability: {a}% chance to attack at once.', ['Alpha', 0], ['Lone Wolf', 0]);
-  m('cursedbite', 'Cursed Bite', 'On kill: raise the target as a Thrall with 100% of your stats (max 2).');
-  sub('vampire', 'Lifesteal fighter. Charms enemies and summons Bats.', 'Blood Armor');
-  t('drainkiss', 'Kiss', 'Deal {a}% Power damage to an enemy and heal yourself for 90% Power. The target is charmed and hits its own allies 2 times for 60% of your Power.', ['Shared Blood', 0], ['Thirsty', 0]);
-  t('oldblood', 'Old Blood', 0, ['Noble Line', 0], ['Ancient', 0]); t('cloudofbats', 'Cloud of Bats', 0, ['Colony', 'Summon 2 Bats.'], ['Little Thirsts', 0]); t('mistform', 'Mist Form', 0, ['Reform', 0], ['Cold Mist', 0]); m('bloodcount', 'Count', 0);
-  sub('nightmare', 'Fear assassin. Strikes from Stealth and panics enemies.', 'Bad Dream');
-  t('lurk', 'Lurk', 0, ['Linger', 0], ['Everywhere', 0]); t('phobia', 'Phobia', '+{a}% damage to terrified enemies. On crit: apply 1 Fear.', ['Cold Hands', 0], ['Predator', 0]);
-  t('sleepparalysis', 'Lullaby', 'Put the highest-HP enemy to sleep for up to 5s (half as long on bosses). The first hit wakes it and deals {a}% more damage.', ['Night Sweats', 0], ['Deep Sleep', 0]);
-  t('nopulse', 'No Pulse', '+{a}% Crit Damage. Your first hit on each enemy always crits and deals 25% more damage.', ['Ghostly', 0], ['Unseen', 0]); m('recurring', 'Recurring Dream', 0);
-  sub('ratking', 'Summoner. Overruns enemies with Rats.', 'Swarm', 'Combat start: summon 2 Rats.');
-  t('morerats', 'More Rats', 'Attacks have a {a}% chance to summon a Rat (max 4).', ['Nest', 0], ['Big Rats', 'Summons have 40% more Max HP.']);
-  t('gnawbones', 'Gnaw', 'You and all your summons attack at once for {a}% damage.', ['Second Bite', 0], ['Frenzy', 0]); t('filth', 'Filth', 0, ['Disease', 0], ['Fleas', 0]);
-  t('livingrug', 'Scatter', 'At 50% HP and at 35% HP: split into 4 Rats and cannot be targeted for 3s, then heal {a}% Max HP.', ['Warm Nest', 0], ['Angry Nest', 'When a summon dies: your summons gain +12% damage for 6s (max 5 stacks).']);
-  m('tailknot', 'King\'s Strength', 0);
-
   // ============================== Spitter
   cls('archer', 'Ranged damage. Covers enemy rows in Acid.');
   t('spit', 'Acid Pool', 'Spit Acid on the enemy row with the most enemies for 5s. Enemies in it take {a}% Power damage per second.', ['Deep Pool', 0], ['Drool', 0]);
   t('sureaim', 'Corrosion', 'Your Acid applies 1 Sunder per second. Enemies in Acid take {a}% more damage from you and deal 20% less.', ['Strong Acid', 'Your Acid deals 30% more damage.'], ['Patience', 0]);
   t('quickglands', 'Acid Glob', 'Every 6th attack deals {a}% Power damage to the target and its whole row.', ['Overfull', 0], ['Puddles', 'Also leaves Acid on that row for 2s (35% Power per second).']);
-  t('longreach', 'Tongue', 'Pull a back row enemy to the front for {a}% Power damage and interrupt it. Bosses cannot be moved.', ['Sticky', 0], ['Snap', 0]);
   t('singleout', 'Meltdown', 'When an enemy dies in Acid: leave a new pool on its row for 4s ({a}% Power per second) and reduce your cooldowns by 1s.', ['Feeding Time', 'Also gives all allies +8% Power for 6s.'], ['Keen Eye', 0]);
-  sub('broodmother', 'Spider queen. Sets webs, hatches Spiderlings, poisons enemies.', 'Venom Burst', 'When a Spiderling dies: apply 2 Poison to all enemies.');
-  t('webs', 'Sticky Webs', 'Set 2 webs. The next enemies to attack take {a}% Power damage and are stunned for 0.8s.', ['Venom Silk', 0], ['Eight Legs', 0]);
-  t('eggsac', 'Egg Sac', 'Lay eggs in an enemy. After 4s or when it dies, it takes {a}% Power damage and 2 Spiderlings hatch (max 5).', ['Early Hatch', 'Also hatches one right away.'], ['Warm Nest', 0]);
-  t('venomglands', 'Venom Glands', 'Your attacks and your summons\' attacks have a {a}% chance to apply 1 Poison.', ['Necrosis', 0], ['Numbing', 0]);
-  t('wrapped', 'Strong Silk', '+{a}% trap damage. When a web triggers: Mark the target for 3s.', ['More Silk', 0], ['Dinner Bell', 'When a web triggers: gain +12% Attack Speed for 6s (max 3 stacks).']); m('silkroad', 'Web Field', 'Combat start: set 3 webs that deal 110% Power damage and stun for 1s.');
-  sub('harpy', 'Fast attacker. Stacks Attack Speed and Bleed.', 'Wind Slash');
-  t('feathers', 'Razor Feathers', 0, ['Barbed', 0], ['Molting', 0]); t('updraft', 'Updraft', 0, ['High Flight', 0], ['Dive', 0]); t('screech', 'Screech', 0, ['Shrill', 0], ['Flock Call', 0]); t('talons', 'Talons', 0, ['Tear', 0], ['Snatch', 0]); m('siren2', 'Dark Song', 0);
-  sub('gazer', 'Beam caster. Deals ramping damage to one target.', 'Hungry Eye');
-  t('stare', 'Stare', 'Fire 6 beams at the highest-HP enemy over 2s. Each deals {a}% Power Magic damage, 20% more than the last.', ['Unblinking', 0], ['Wide Awake', 0]);
-  t('focus', 'Focus', 0, ['Tunnel Vision', 0], ['Cold Eye', 0]); t('manyeyes', 'Many Eyes', 0, ['Third Eye', 'Hits 3 enemies.'], ['Evil Eyes', 0]); t('disintegrate', 'Disintegrate', 0, ['Ash', 0], ['Blink', 0]); m('thirdeye', 'Inner Eye', 0);
-  sub('bonebow', 'Skeleton archer. Stacks arrows in targets for more damage.', 'Bone Splinters');
-  t('deadeye', 'Dead Eye', 0, ['Weak Spot', 0], ['Steady Aim', 0]);
-  t('hollowarrows', 'Barbed Arrows', 'Every attack leaves an arrow in the target (max 12). Deal {a}% more damage to it for each arrow.', ['Armor Breaker', 0], ['Heavy Draw', 0]);
-  t('nobreath', 'Steady Bones', 0, ['Dry Bones', 0], ['Patience', 0]);
-  t('graveyardshift', 'Spare Arms', 'When an enemy dies: gain an arm (max 5). Attacks also hit another enemy for {a}% damage, +{a}% for each arm.', ['Overtime', 0], ['First Recruit', 'The first enemy that dies rises as a Thrall.']); m('ballista', 'Siege Bow', 0);
-
   // ============================== Shaman
   cls('healer', 'Healer. Moves life from enemies to allies.');
   t('bloodbrew', 'Life Transfer', 'Deal 45% Power damage to the highest-HP enemy and heal the lowest-HP ally for {a}% Power.', ['Strong Blood', 'They also gain +15% Power for 5s.'], ['Hunger', 0]);
-  t('lowchant', 'Blood Rite', 'All allies lose 6% HP, then gain +{a}% Power and +8% Lifesteal for 6s.', ['War Drums', 0], ['Endless Rite', 0]);
   t('lickclean', 'Bone Charm', 'Put a charm on the lowest-HP ally. It blocks the next hit and deals {a}% Power damage to the attacker.', ['Second Charm', 'Also puts one on another ally (100% Power).'], ['Spare Bones', 0]);
   t('boneshards', 'Blood Bond', '{a}% of the damage an ally takes is split between the other allies. If you are alone, take half of that less damage instead.', ['Old Blood', 0], ['Shared Strength', 0]);
-  t('darkblessing', 'Ancestors', 'Every 4th heal: summon an Ancestor with {a}% of your stats for 7s.', ['War Song', 'When one appears: all allies gain +8% Haste for 7s.'], ['Restless', 0]);
-  sub('leechmother', 'Blood healer. Spends her HP to heal and gives Lifesteal.', 'Blood Mother');
-  t('openvein', 'Open Vein', 0, ['Overflow', 0], ['Steady Drip', 0]);
-  t('leeches', 'Leeches', 'On cast: attach a leech to an enemy (max 5 each). Each leech deals {a}% Power damage per second and heals the lowest-HP ally for that amount. When the enemy dies, they move to another.', ['Fat Leeches', 'Combat start: attach 3 leeches to an enemy.'], ['Blood Drinker', '+12% Lifesteal.']);
-  t('siphon', 'Siphon', 0, ['Long Siphon', 0], ['Greed', 0]); t('transfusion', 'Transfusion', 0, ['Adrenaline', 0], ['Thick Blood', 0]); m('bloodline', 'Bloodline', 'Your overhealing damages the highest-HP enemy.');
-  sub('sporecaller', 'Fungus healer. Regrowth for allies, Poison for enemies.', 'Symbiosis', 'Attacks apply 1 Poison. Your Regrowth also deals half its healing as damage to a random enemy.');
-  t('sporecloud', 'Spore Cloud', 0, ['Thick Cloud', 0], ['Wind', 0]); t('mycelium', 'Mycelium', 'Every 2nd heal: grow a mushroom in an enemy row. After 2.5s it bursts for {a}% Power damage to the whole row.', ['Deep Roots', 0], ['Rotting Log', 0]);
-  t('infestation2', 'Infestation', 'Apply {a} Poison to the highest-HP enemy. When a poisoned enemy dies, summon a Fleshling.', ['Burst', 0], ['Fertile', 0]); t('parasol', 'Parasol', 0, ['Damp', 0], ['Toadstool', 0]);
-  sub('necromancer', 'Undead summoner. Raises Thralls and heals them.', 'Servants');
-  t('raisedead', 'Raise Dead', 0, ['Fresh Corpse', 0], ['Gravedigger', 0]); t('darkmending', 'Dark Mending', 0, ['Stitches', 0], ['Quick Hands', 0]); t('deathpact', 'Death Pact', 0, ['Revenge', 0], ['Recycle', 0]);
-  t('notyet', 'Puppet', 'The first enemy that dies each combat rises and fights for you with {a}% of a Thrall\'s strength.', ['Encore', 'Then all allies gain +15% Power for 10s.'], ['Cold Comfort', 0]);
-  m('gravewarden2', 'Grave Warden', 'Summons take 30% of the damage dealt to you. Allies gain +8 Armor.');
-  sub('idolmaker', 'Idol shaman. Places idols that heal, attack and Taunt.', 'First Idol', 'Combat start: place a Terror Idol with 70% strength.');
-  t('bloodidol1', 'Blood Idol', 'Place an idol that heals all allies for {a}% Power every 2s.', ['Blood Gift', 'When placed: heals all allies for 70% Power.'], ['Fast Carving', 0]);
-  t('terroridol1', 'Terror Idol', 'Place an idol that deals {a}% Power damage and applies 1 Fear to a random enemy every 2s.', ['Grin', 'When placed: applies 3 Fear to all enemies.'], ['Rough Cut', 0]);
-  t('skullidol1', 'Skull Idol', 'Place an idol with {a}% of your Max HP that Taunts enemies.', ['Spikes', 'When placed: all allies gain +6 Thorns for 8s.'], ['Spare Skulls', 0]);
-  t('oldgods', 'Old Gods', 0, ['Crowded Shrine', '+1 max of each idol.'], ['Protected', 'Allies take 3% less damage for each idol in play.']);
-  m('angrygods', 'Angry Gods', 'When you place an idol: deal 90% Power damage to all enemies.'); m('offering', 'Offering', 'When you place an idol: shield all allies for 55% Power.');
-
-  // ============================== the fifth skills
-  t('labyrinth', 'Labyrinth', 'Trap 2 enemies in a maze for {a}s. They cannot act or be targeted. Lasts half as long on bosses.', ['Dead End', 0]); HM.WAS['A.labyrinth'] = null;
-  t('lastthing', 'Death Stare', 0, ['Cold Eyes', 0]); t('ballfire', 'Eye of the Storm', 'The current weather strikes at once with {a}x strength.'); t('wakeup', 'Rude Awakening', 0);
-  t('sewergate', 'Sewer Gate', 'Summon 3 Rats with {a}% strength.'); t('ambushnest', 'Cocoon', 'Wrap the strongest attacker in silk for 3s. It cannot act. Then it takes {a}% of the damage it took inside again.', ['Web Nest', 0]);
-  t('flock', 'Carry Off', 'Lift the highest-HP enemy and drop it on a back row enemy. Both take {a}% Power damage and are stunned for 1s. Bosses cannot be lifted.');
-  t('ribcage', 'Recall', 'Pull back all your arrows. Each one deals {a}% Power damage to the enemy it was in.', ['Bone Volley', 0]); t('bloodbath', 'Blood Bath', 0, ['Blood Shield', 0]);
-  t('decay', 'Circle of Rot', 'Detonate all Poison on the most poisoned enemy, then heal all allies for {a}% Power.'); t('hellgate', 'Hell Gate', 'Detonate all Burn on the enemy with the most, then deal {a}% Power damage to all enemies.');
-  t('commandundead', 'Command', 'Your summons attack at once and gain +{a}% damage and Attack Speed for 6s.', ['Rally', 0]); t('ritual', 'Topple', 'Knock over your idols. Each one deals {a}% Power damage to all enemies and stuns one for 1s. Your idols are ready again right away.');
-
-  // ============================== pinnacles
-  p('worldeater', 'World Eater', 'Every 7s: deal 11% of your Max HP as damage to all enemies.'); p('neverfull', 'Endless Hunger', '+35% Max HP. Heal 2% Max HP every 2s.'); p('medusa', 'Medusa', 'Every 9s: stun all enemies for 1s.'); p('mazeking', 'Maze King', '+60% Attack Damage. Take 10% more damage.'); p('lichking', 'Crown of the Dead', 'Every 6s: summon a Thrall with 90% of your stats (max 3).'); p('blackdeath', 'Black Death', 'Every 5s: apply 3 Poison to every poisoned enemy.');
-  p('deathinsleep', 'Night Killer', 0); p('firstvampire', 'First Vampire', 0); p('neverhuman', 'True Beast', 0); p('feralform', 'Feral', 0); p('thousand', 'Endless Swarm', '+2 max summons. Every 4s: summon a Rat.'); p('oneking', 'One Giant Rat', 'Max 1 of each summon, with twice the stats and +40% damage.'); p('queenspider', 'Spider Queen', 'Every 5s: hatch a Spiderling with 100% of your stats (max 4).'); p('shreds', 'Shredder', 0); p('oneshot', 'Piercing Shot', 0);
-  p('cannibal', 'Cannibal', 'When any unit dies: heal all allies for 12% of their Max HP.'); p('overgrowth', 'Overgrowth', 'Every 4s: apply 2 Regrowth to all allies and 1 Poison to all enemies.'); p('undyingarmy', 'Undying Army', 'Every 5s: raise a Thrall with 100% of your stats (max 4).'); p('wakinggod', 'Waking God', 0); p('godhead', 'God of Idols', 0); p('cureall', 'Cure', 0);
 
   /** the rest is there only later: bonds, enemies, tree, items, encounters. Called from words.js */
   HM.darkTexts = () => {
     const B = HM.BONDS, b = (k, name, text) => { set(B[k], k, 'name', name); set(B[k], k, 'text', text, 'B.'); };
-    b('d1', 'Table Scraps', 'When an enemy or one of its summons dies, the Gorger gains +4% Power (max 10 stacks).'); b('d2', 'Stone Wings'); b('d3', 'Blood Trail'); b('d4', 'Undead Nobility'); b('d5', 'Double Plague'); b('d6', 'Shared Nightmare'); b('d7', 'Blood Contract'); b('d9', 'Night of the Wolf'); b('d11', 'Vermin', 'Both gain +25% summon damage.'); b('d12', 'Keen Eyes'); b('d13', 'Graveyard', 'Both gain +30% summon Max HP and +15% summon damage.'); b('d14', 'Slow Poison', 'Both: Poison lasts 1.5s longer.'); b('d15', 'Shrine Guardian'); b('d16', 'Web of Fear'); b('d18', 'Evil Gaze'); b('d21', 'Meal Plan', 'Combat start: summon a Fleshling for the Gorger.');
     const T = HM.META, n = (o) => { for (const k in o) for (const q in T) if (q === k || T[q].rankOf === k) T[q].name = o[k]; };
-    n({ f_s1b: 'Quick Meal', f_s2a: 'Mossy Skin', f_u1a: 'Sharp Horns', f_u2a: 'Strong Bones', gorger_p1: 'Appetite', gorger_fa: 'Chew', gorger_fb: 'Gulp', minotaur_fb: 'Short Charge', gravelord_p1: 'Old Armor', gargoyle_fb: 'Quick Dive', m_s1a: 'Lasting Poison', m_s2a: 'Lasting Panic', m_s1b: 'Flies', m_s2b: 'Chills', m_u1a: 'Thick Blood', m_u2a: 'Copper Charms', m_c6: 'Sharp Mind', m_c7: 'Echo', plaguecaller_p1: 'Filth', plaguecaller_fa: 'Wet Cough', plaguecaller_fb: 'Dry Cough', hellbinder_fb: 'Hot Iron', stormhag_p1: 'Static', stormhag_fa: 'Low Clouds', stormhag_fb: 'Fast Storm', dreadseer_fa: 'Draining Terror', dreadseer_fb: 'Restless',
-      as_s2a: 'Night Cloak', as_s1b: 'Sharp Claws', as_s2b: 'Bat Familiar', as_u1a: 'Cold Presence', as_u1b: 'Long Claws', as_u2a: 'Well-Fed Rats', as_u2b: 'Yellow Teeth', as_c6: 'Finisher', werewolf_p1: 'Restless', nightmare_p1: 'Silent Steps', nightmare_fa: 'Spreading Fear', nightmare_fb: 'Quick Lurk', ratking_p1: 'Fat Rats', ratking_fa: 'Dirty Teeth', ratking_fb: 'Hungry Nest', vampire_fa: 'Second Kiss', vampire_fb: 'Quick Bite', ar_s1b: 'First Hatch', ar_s2b: 'Keen Sight', ar_u1b: 'Sharp Gaze', ar_u2a: 'Tight String', ar_u2b: 'Empty Sockets', broodmother_fa: 'Venom Web', broodmother_fb: 'Fast Spinning', gazer_fa: 'Glare', gazer_fb: 'Quick Look', bonebow_fa: 'Double Shot', bonebow_fb: 'Quick Nock', harpy_fa: 'Full Plumage', harpy_fb: 'New Feathers',
-      h_s1a: 'Strong Body', h_s2a: 'Hard Cap', h_s2b: 'Toxic Skin', h_u1a: 'Preserved Bodies', h_u2a: 'Heavy Base', h_u2b: 'Poisoned Idols', necromancer_p1: 'Grave Goods', necromancer_fa: 'Grave Healing', necromancer_fb: 'Night Work', idolmaker_p1: 'Carving', idolmaker_fa: 'Living Wood', sporecaller_p1: 'Moisture', sporecaller_fa: 'Puffball', leechmother_fb: 'Fast Pulse' });
+    n({ m_c6: 'Sharp Mind', m_c7: 'Echo', as_c6: 'Finisher' });
     // ---- who you fight: one plain line about what they are, not a joke each time
     const E = HM.ENEMIES, d = o => { for (const k in o) if (E[k]) E[k].desc = o[k]; }; d({ hound: 'Farmer with a pitchfork. Goes for your back row.', husk: 'Village guard with a long billhook.', crow: 'Hunter with a longbow. Aims for the weakest.', tarback: 'Hides behind a heavy door. Magic gets through.', ashwife: 'Heals the villagers. Kill her early.', cinderling: 'Small and weak. Burns somebody when he dies.', rustknight: 'Swings a heavy axe at your front row.', drummer: 'His bell makes everyone attack faster.', digger: 'Replaces every human you kill. Kill him first.', powder: 'Carries a lit powder barrel. Kill him before it blows.',
       acolyte: 'Battle mage. Hits your whole party.', bellcrab: 'Heavy armor and a stunning blow.', eel: 'Fast and hard to hit. Strikes your back row.', choir: 'Silences your party. Interrupt him.', waxsaint: 'Heals all humans at the cost of his own HP.', anchor: 'Trained against big monsters. Hits your strongest.', tallow: 'Young squire. Heals another human when he dies.', siren: 'Slows your cooldowns and applies Fear.', mound: 'Armored wagon. 3 Squires jump out when it breaks.', spinecrab: 'Covered in spikes. Do not attack during Spiked Wall.',

@@ -1,0 +1,10 @@
+// node kits.js [fights] [level] : every subclass with its whole kit in the same party and the same fights. Damage share, what is left, wins. DARK=1 for the other side
+require('./load.js');const R=HM.Run,N=+(process.argv[2]||40),LV=+(process.argv[3]||30),C=Object.keys(HM.CLASSES),out=[];
+for(const c of C)for(const s of HM.CLASSES[c].subs){let t=0,w=0,sec=0,share=0,heal=0;for(let i=0;i<N;i++){const run=R.create(c,[],i*31+5,4,{});run.stage=1;run.region=Object.keys(HM.REGIONS)[1+i%2];run.party=[];
+ const mk=(c,s,j,slot,full)=>{const h=R.makeHero(new HM.Rng(i*31+5+j),c,LV);h.sub=s;h.slot=slot;h.ranks={};h.awake={};for(const id of HM.CLASSES[c].row)h.ranks[id]=full?2:1;for(const id of HM.SUBS[s].row){h.ranks[id]=full?3:1;if(full)h.awake[id]=(i>>1)%2}if(full){h.mast=HM.SUBS[s].paths[i%2];h.pin=HM.SUBS[s].pins[(i>>1)%2]}h.hp=1;run.party.push(h);return h};
+ mk(c,s,0,c==='fighter'||c==='assassin'?2:7,1);if(c!=='fighter')mk('fighter',HM.CLASSES.fighter.subs[1],1,1);if(c!=='healer')mk('healer',HM.CLASSES.healer.subs[0],2,6);if(c==='fighter'||c==='healer')mk('archer',HM.CLASSES.archer.subs[1],3,8);
+ const f=R.makeFoes(new HM.Rng(i+1),run,i%3===2?'boss':i%3?'elite':'combat',3),b=new HM.Battle(run,Array.isArray(f)?{list:f}:f,i+1);let g=0;while(!b.over&&g++<4000)b.step(.05);const H=b.units.filter(u=>u.kind==='hero'),F=b.units.filter(u=>u.kind==='foe');
+ const sum=(u,k)=>Object.values(u.log).reduce((x,e)=>x+k.reduce((y,q)=>y+e[q],0),0),d=H.map(u=>sum(u,['phys','magic','dot'])),hl=H.map(u=>sum(u,['heal','shield']));share+=d[0]/b.t;heal+=hl[0]/b.t;
+ t+=(1-F.reduce((x,u)=>x+(u.dead?0:u.hp/u.S.hp),0)/F.length)+H.reduce((x,u)=>x+(u.dead?0:u.hp/u.S.hp),0)/H.length+(b.over==='win'?30/(30+b.t):0);w+=b.over==='win';sec+=b.t}
+ out.push([c,s,t/N,w/N,sec/N,share/N,heal/N])}
+for(const [c,s,t,w,x,d,h] of out)console.log(c.padEnd(9),s.padEnd(13),'score',t.toFixed(2),'win',(100*w).toFixed(0).padStart(3)+'%',x.toFixed(0).padStart(3)+'s','dps',d.toFixed(0).padStart(4),'hps',h.toFixed(0).padStart(4));
