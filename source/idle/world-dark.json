@@ -1,0 +1,2783 @@
+{
+ "classes": {
+  "fighter": {
+   "name": "Brute",
+   "look": "d_brute",
+   "icon": "skull:bone",
+   "color": "#9a5a3c",
+   "subs": [
+    "gorger",
+    "gargoyle",
+    "minotaur",
+    "gravelord"
+   ]
+  },
+  "mage": {
+   "name": "Witch",
+   "look": "d_witch",
+   "icon": "eye:venom",
+   "color": "#7fb04a",
+   "subs": [
+    "plaguecaller",
+    "dreadseer",
+    "hellbinder",
+    "stormhag"
+   ]
+  },
+  "assassin": {
+   "name": "Stalker",
+   "look": "d_stalker",
+   "icon": "claw:blood",
+   "color": "#b03a48",
+   "subs": [
+    "werewolf",
+    "vampire",
+    "nightmare",
+    "ratking"
+   ]
+  },
+  "archer": {
+   "name": "Spitter",
+   "look": "d_spitter",
+   "icon": "vial:venom",
+   "color": "#a8a23c",
+   "subs": [
+    "broodmother",
+    "harpy",
+    "gazer",
+    "bonebow"
+   ]
+  },
+  "healer": {
+   "name": "Shaman",
+   "look": "d_shaman",
+   "icon": "plus:blood",
+   "color": "#b06cc4",
+   "subs": [
+    "leechmother",
+    "sporecaller",
+    "necromancer",
+    "idolmaker"
+   ]
+  }
+ },
+ "forms": {
+  "gorger": {
+   "cls": "fighter",
+   "name": "Gorger",
+   "icon": "tooth",
+   "blurb": "Stacks Max HP. All his damage comes from his Max HP.",
+   "sig": "Heavy Hands: +12% Max HP. Your attacks deal 5% of your Max HP as bonus damage.",
+   "skills": [
+    "Feast | heart:blood | When an enemy dies: heal {a}% Max HP and gain +6% Max HP for the rest of combat (max 10 stacks).",
+    "Swallow | mask:blood | Swallow the lowest-HP enemy for 3s. It cannot act and takes {a}% of your Max HP as damage every 0.5s. If it dies inside, heal 12% Max HP. Bosses are bitten instead.",
+    "Belly Flop | boot:rust | Jump on all enemies: {a}% of your Max HP as damage.",
+    "Mass | bag:blood | Gain Power equal to {a}% of your Max HP."
+   ],
+   "pins": [
+    "World Eater | skull:blood | Every 7s: deal 11% of your Max HP as damage to all enemies.",
+    "Endless Hunger | bag:blood | +35% Max HP. Heal 2% Max HP every 2s."
+   ]
+  },
+  "gargoyle": {
+   "cls": "fighter",
+   "name": "Gargoyle",
+   "icon": "armour:stone",
+   "blurb": "Stacks Armor. All his damage comes from his Armor.",
+   "sig": "Living Stone: +15% Armor. Immune to stun and panic.",
+   "skills": [
+    "Stone Skin | armour:stone | +{a}% Armor. Gain Thorns equal to 12% of your Armor.",
+    "Dive Bomb | shield:stone | Turn to stone for 3s: Taunt all enemies and take 45% less damage. Then crash into all enemies for {a}% of your Armor, plus half of the damage you took.",
+    "Petrify | eye:stone | Turn the highest-HP enemy to stone for 2.5s. Then it shatters: {a}% of your Armor as damage to all enemies and 50% more to itself.",
+    "Rubble | mace:stone | When hit: 25% chance to deal {a}% of your Armor as damage to all enemies."
+   ],
+   "pins": [
+    "Colossal | mace:stone | +60% Armor and +20% Max HP, but -20% Attack Speed.",
+    "Medusa | eye:stone | Every 9s: stun all enemies for 1s and deal 60% of your Armor as damage to them."
+   ]
+  },
+  "minotaur": {
+   "cls": "fighter",
+   "name": "Minotaur",
+   "icon": "axe:rust",
+   "blurb": "Rams enemies. Every ram makes the next one stronger.",
+   "sig": "Headbutt: Every 4th attack is a ram: 130% Power bonus damage and it interrupts the target.",
+   "skills": [
+    "Gore | tooth | Ram the highest-HP enemy for {a}% Power damage and interrupt it.",
+    "Bull Rush | flame:blood | Every 7th hit you take: ram all enemies for {a}% Power damage and interrupt them.",
+    "Stampede | boot:rust | Ram all enemies for {a}% Power damage and interrupt them.",
+    "Momentum | helm:bone | On ram: +{a}% Power for the rest of combat (max 10 stacks)."
+   ],
+   "pins": [
+    "Maze King | crown:blood | Every 5s: ram a random enemy for 190% Power damage.",
+    "Freight Train | boot:rust | On ram: deal 60% Power damage to all enemies."
+   ]
+  },
+  "gravelord": {
+   "cls": "fighter",
+   "name": "Gravelord",
+   "icon": "helm:bone",
+   "blurb": "Collects souls from the dead. Stronger with every soul.",
+   "sig": "Soul Collector: Combat start: gain 2 souls. Gain 1 more when an enemy or ally dies (max 12). Each soul gives +3% Power and +3% Max HP.",
+   "skills": [
+    "Soul Eater | skull:arcane | When you gain a soul: heal {a}% Max HP.",
+    "Death Grip | hand:bone | Pull a back row enemy to the front for {a}% Power damage, then Taunt all enemies for 2.5s.",
+    "Soul Cleave | greatsword | Deal {a}% Power damage to 2 enemies and heal 5% Max HP. Each soul adds 12% damage and 1% healing.",
+    "Undying | bone | Once per combat, survive lethal damage with {a}% HP."
+   ],
+   "pins": [
+    "Crown of Souls | crown:bone | Every 4s: gain a soul.",
+    "Death's Hand | hourglass:bone | Enemies you hit below 8% HP die at once (bosses: 3%)."
+   ]
+  },
+  "plaguecaller": {
+   "cls": "mage",
+   "name": "Plaguecaller",
+   "icon": "vial:venom",
+   "blurb": "Spreads one Plague that gets stronger every second.",
+   "sig": "Patient Zero: Combat start: infect an enemy with the Plague (6% Power per second).",
+   "skills": [
+    "Infect | vial | Infect an enemy with the Plague: {a}% Power damage per second, growing each second (max 10 times). Every 5s it spreads to another enemy. If all are infected, every Plague gets 2s older instead.",
+    "Outbreak | web:venom | The Plague spreads every 3s and deals {a}% more damage.",
+    "Rupture | drop:venom | Detonate the oldest Plague: {a}% Power damage for each second it has lasted (max 12). It starts over and infects another enemy.",
+    "Fever | flame:venom | Infected enemies deal {a}% less damage."
+   ],
+   "pins": [
+    "Black Death | skull:venom | Infected enemies below 12% HP die at once (bosses: 4%).",
+    "Plague Doctor | potion:gold | When an infected enemy dies: heal all allies for 90% Power."
+   ]
+  },
+  "dreadseer": {
+   "cls": "mage",
+   "name": "Dreadseer",
+   "icon": "eye:arcane",
+   "blurb": "Stacks Fear until enemies panic and attack each other.",
+   "sig": "Deep Fear: Your Fear applies 1 extra stack.",
+   "skills": [
+    "Whispers | mask | Attacks have a {a}% chance to apply 1 Fear.",
+    "Night Terror | moon:arcane | Deal {a}% Power damage to an enemy and apply 4 Fear.",
+    "Living Fear | mask:arcane | When an enemy panics: summon a Horror with {a}% of your stats for 8s (max 2).",
+    "Infighting | eye:arcane | Every terrified or panicked enemy hits one of its own allies for {a}% of your Power."
+   ],
+   "pins": [
+    "Madness | spiral:arcane | +32% damage to terrified enemies.",
+    "Bad Omen | moon:blood | Combat start: apply 7 Fear to all enemies."
+   ]
+  },
+  "hellbinder": {
+   "cls": "mage",
+   "name": "Hellbinder",
+   "icon": "flame",
+   "blurb": "Spends HP to burn everything.",
+   "sig": "Blood Contract: Combat start: spend 15% Max HP and gain +18% Power for the rest of combat.",
+   "skills": [
+    "Brand | flame | Spend 3% Max HP. Deal {a}% Power damage to an enemy and apply 4 Burn.",
+    "Soul Debt | scroll:blood | Spend 7% Max HP to mark an enemy. After 6s it loses {a}% of its Max HP (bosses: 20% of that). If it dies first, gain +7% Power for the rest of combat (max 6 stacks).",
+    "Infernal | flames | +{a}% Burn damage.",
+    "Blood Fire | flame:arcane | On spending HP: +{a}% Power for 6s (max 2 stacks)."
+   ],
+   "pins": [
+    "Apocalypse | sun:blood | On spending HP: deal 40% Power Fire damage to all enemies.",
+    "Immolation | flame:blood | Every 2s: spend 2% Max HP and apply 2 Burn to all enemies."
+   ]
+  },
+  "stormhag": {
+   "cls": "mage",
+   "name": "Storm Hag",
+   "icon": "bolt",
+   "blurb": "Controls the weather. Rain heals, Hail and Thunder deal damage.",
+   "sig": "Born in a Storm: Combat start: it starts to Thunder. The weather lasts until you change it.",
+   "skills": [
+    "Bad Weather | wave:dark | Your weather is {a}% stronger.",
+    "Call Lightning | bolt:arcane | Strike 3 random enemies for {a}% Power damage. In Thunder, strike 5.",
+    "Change Weather | wave:ice | Switch to the next weather: Rain, Hail, Thunder. Every second, Rain heals all allies, Hail hits all enemies, and Thunder strikes one enemy and applies 1 Shock. Strength: {a}% Power.",
+    "Changing Winds | wing:ice | When the weather changes: +{a}% Power for the rest of combat (max 10 stacks)."
+   ],
+   "pins": [
+    "Tempest | wave:ice | Your weather is 55% stronger.",
+    "Thunder Crown | crown:cyan | The weather strikes 1 extra time every 3s."
+   ]
+  },
+  "werewolf": {
+   "cls": "assassin",
+   "name": "Werewolf",
+   "icon": "wolf",
+   "blurb": "The more enemies bleed, the faster it attacks.",
+   "sig": "Moonblood: Attacks have a 75% chance to apply 1 Bleed.",
+   "skills": [
+    "Full Moon | moon | At 50% HP, transform: +{a}% Attack Speed, +20% Power and heal 20% Max HP.",
+    "Lunge | claw | Leap to the lowest-HP enemy for {a}% Power damage and apply 3 Bleed.",
+    "Blood Frenzy | drop | +{a}% Attack Speed for each Bleed stack on enemies (max 50%).",
+    "Open Wounds | claw:blood | +{a}% damage to bleeding enemies."
+   ],
+   "pins": [
+    "True Beast | wolf:blood | Once per combat, survive lethal damage with 45% HP and gain +40% Attack Speed for the rest of combat.",
+    "Feral | claw:blood | Attacks have a 25% chance to attack again."
+   ]
+  },
+  "vampire": {
+   "cls": "assassin",
+   "name": "Vampire",
+   "icon": "fang",
+   "blurb": "Steals life. Extra healing becomes a shield, and the shield gives Power.",
+   "sig": "Blood Armor: Gain Power equal to 12% of your shield. +4% Lifesteal.",
+   "skills": [
+    "Kiss | fang | Deal {a}% Power damage to an enemy and heal for all of it.",
+    "Old Blood | drop:blood | +{a}% Lifesteal. 50% of healing above Max HP becomes a shield.",
+    "Blood Bats | wing:dark | Summon a Bat with {a}% of your stats (max 3). Its attacks heal you for 20% Power.",
+    "Mist Form | wave:ash | At 50% HP: gain Stealth for 2s and heal {a}% Max HP."
+   ],
+   "pins": [
+    "First Vampire | crown:blood | Lifesteal is tripled below 50% HP.",
+    "Blood Storm | wave:blood | Every 5s: deal 90% Power damage to all enemies and heal for half of it."
+   ]
+  },
+  "nightmare": {
+   "cls": "assassin",
+   "name": "Nightmare",
+   "icon": "hood",
+   "blurb": "Goes into Stealth again and again. Hits hardest right after.",
+   "sig": "Bad Dream: Combat start: gain Stealth for 3s.",
+   "skills": [
+    "Lurk | hood | Gain Stealth for 1.8s, then hit a back row enemy for {a}% Power damage.",
+    "Shadow Strike | moon:dark | When you gain Stealth: +{a}% damage for 4s.",
+    "Lullaby | moon:arcane | Put the highest-HP enemy to sleep for up to 5s (half as long on bosses). The first hit wakes it and deals {a}% more damage.",
+    "No Pulse | heart:dark | +{a}% Crit Damage. Your first hit on each enemy always crits and deals 25% more damage."
+   ],
+   "pins": [
+    "Sandman | hourglass:dark | Every 5s: gain Stealth for 1.5s.",
+    "Night Killer | skull:dark | When you gain Stealth: your next attack deals 200% more damage."
+   ]
+  },
+  "ratking": {
+   "cls": "assassin",
+   "name": "Rat King",
+   "icon": "crown:rust",
+   "blurb": "Floods the field with Rats. They do the killing.",
+   "sig": "Swarm: Combat start: summon 3 Rats.",
+   "skills": [
+    "More Rats | tooth | Attacks have a {a}% chance to summon a Rat (max 4).",
+    "Gnaw | claw | You and all your Rats attack at once for {a}% damage.",
+    "Restless Nest | spiral:bone | Your Rats gain +{a}% Attack Speed.",
+    "Scatter | robe:rust | At 50% HP and at 35% HP: split into 4 Rats and cannot be targeted for 3s, then heal {a}% Max HP."
+   ],
+   "pins": [
+    "Endless Swarm | arrows:rust | +2 max Rats. Every 4s: summon a Rat.",
+    "One Giant Rat | crown:gold | Max 1 Rat, with twice the stats and +40% damage."
+   ]
+  },
+  "broodmother": {
+   "cls": "archer",
+   "name": "Broodmother",
+   "icon": "web",
+   "blurb": "Sets webs. Enemies caught in them hatch Spiderlings.",
+   "sig": "Nest: When a web triggers: hatch a Spiderling (max 4).",
+   "skills": [
+    "Sticky Webs | web | Set 2 webs. The next enemies to attack take {a}% Power damage and are stunned for 0.8s.",
+    "Egg Sac | orb:bone | Lay eggs in an enemy. After 4s or when it dies, it takes {a}% Power damage and 2 Spiderlings hatch (max 5).",
+    "Web Spinner | spiral:bone | Every 7th attack sets a web that deals {a}% Power damage.",
+    "Strong Silk | web:gold | +{a}% web damage. When a web triggers: Mark the target for 3s."
+   ],
+   "pins": [
+    "Spider Queen | crown:dark | Every 5s: hatch a Spiderling with 100% of your stats (max 4).",
+    "Perfect Web | web:gold | Webs always crit. Sticky Webs sets 1 more web."
+   ]
+  },
+  "harpy": {
+   "cls": "archer",
+   "name": "Harpy",
+   "icon": "wing",
+   "blurb": "Pure Attack Speed. Faster with every attack.",
+   "sig": "Wind Slash: Every 4th attack hits all enemies for 60% Power damage.",
+   "skills": [
+    "Razor Feathers | feather | Throw 5 feathers at random enemies for {a}% Power damage each.",
+    "Updraft | wing:ice | Attacks grant +{a}% Attack Speed for the rest of combat (max 15 stacks).",
+    "Battle Screech | wave:bone | All allies gain +{a}% Attack Speed for 5s.",
+    "Talons | claw:iron | Every 3rd attack deals {a}% Power bonus damage."
+   ],
+   "pins": [
+    "Hurricane | spiral:ice | +55% Attack Speed, but -15% Attack Damage.",
+    "Thousand Cuts | claw:blood | Every 12th attack: attack 4 extra times."
+   ]
+  },
+  "gazer": {
+   "cls": "archer",
+   "name": "Gazer",
+   "icon": "eye",
+   "blurb": "Locks on to one enemy and hits it harder and harder.",
+   "sig": "Lock On: Attack one enemy until it dies. Each hit on it deals 2% more damage than the last (max 20 hits).",
+   "skills": [
+    "Stare | eye:arcane | Fire 6 beams at your target. Each deals {a}% Power Magic damage, 20% more than the last.",
+    "Focus | target:cyan | Each hit on your target adds {a}% more damage against it.",
+    "Weak Spot | target:blood | Every 6th attack deals {a}% Power Magic bonus damage.",
+    "Disintegrate | sun:arcane | Deal {a}% Power Magic damage to your target. Below 35% HP it takes 60% more."
+   ],
+   "pins": [
+    "Death Ray | sun:blood | +70% damage to enemies below 35% HP.",
+    "All-Seeing | eye:gold | Lock On counts up to 35 hits instead of 20."
+   ]
+  },
+  "bonebow": {
+   "cls": "archer",
+   "name": "Bonebow",
+   "icon": "bow:bone",
+   "blurb": "Arrows stay stuck in enemies. The more arrows, the more damage.",
+   "sig": "Bone Splinters: When an enemy dies: shoot 3 arrows at random enemies for 45% Power damage each.",
+   "skills": [
+    "Dead Eye | target:bone | Shoot the lowest-HP enemy for {a}% Power damage and leave 2 arrows in it.",
+    "Barbed Arrows | arrow:bone | Every attack leaves an arrow in the target (max 12). Deal {a}% more damage to it for each arrow.",
+    "Quick Draw | arrows | Every 4th attack: shoot a 2nd arrow for {a}% Power damage.",
+    "Spare Arms | bone | When an enemy dies: gain an arm (max 5). Attacks also hit another enemy for {a}% damage, +{a}% for each arm."
+   ],
+   "pins": [
+    "Piercing Shot | arrow:gold | Overkill damage hits the next lowest-HP enemy. +20% Attack Damage.",
+    "Pincushion | crown:bone | Your hits on enemies with 6 or more arrows always crit."
+   ]
+  },
+  "leechmother": {
+   "cls": "healer",
+   "name": "Leechmother",
+   "icon": "drop:blood",
+   "blurb": "Covers enemies in leeches. Every leech heals your party.",
+   "sig": "Mother of Leeches: On cast: attach a leech to an enemy (max 5 each). Each leech deals 12% Power damage per second and heals the lowest-HP ally for that amount. When the enemy dies, they move to another.",
+   "skills": [
+    "Feeding | drop:blood | Heal the lowest-HP ally for {a}% Power and attach a leech to an enemy.",
+    "Fat Leeches | fang | Your leeches deal and heal {a}% more.",
+    "Siphon | wave:blood | Deal {a}% Power damage to up to 3 enemies and attach a leech to each.",
+    "Transfusion | heart:blood | When an enemy with leeches dies: heal all allies for {a}% Power."
+   ],
+   "pins": [
+    "Red Sea | wave:blood | Your heals also heal all other allies for 30% of the amount.",
+    "Infestation | tooth | Every 3s: attach a leech to a random enemy."
+   ]
+  },
+  "sporecaller": {
+   "cls": "healer",
+   "name": "Sporecaller",
+   "icon": "leaf:venom",
+   "blurb": "Stacks Regrowth on allies. His Regrowth also damages enemies.",
+   "sig": "Symbiosis: Your Regrowth also deals 80% of its healing as damage to a random enemy.",
+   "skills": [
+    "Spore Cloud | leaf:venom | Apply {a} Regrowth to all allies.",
+    "Mushrooms | web:moss | Every 2nd ability: grow a mushroom in an enemy row. After 2.5s it bursts for {a}% Power damage to the whole row.",
+    "Overgrow | leaf:gold | Apply {a} Regrowth to the lowest-HP ally.",
+    "Parasol | shield:moss | Allies with Regrowth take {a}% less damage."
+   ],
+   "pins": [
+    "Overgrowth | leaf:gold | Every 4s: apply 2 Regrowth to all allies.",
+    "God of Growth | crown:venom | +25% Regrowth healing. Your Regrowth applies 1 extra stack."
+   ]
+  },
+  "necromancer": {
+   "cls": "healer",
+   "name": "Necromancer",
+   "icon": "skull:arcane",
+   "blurb": "Raises Thralls. They fight for you, and heal the party when they die.",
+   "sig": "Servants: Combat start: raise a Thrall. Your Thralls have 25% more Max HP.",
+   "skills": [
+    "Raise Dead | skull:bone | Raise a Thrall with {a}% of your stats (max 3).",
+    "Dark Mending | hand:arcane | Heal the lowest-HP ally for {a}% Power and all your Thralls for 60% Power.",
+    "Death Pact | scroll:bone | When a Thrall dies: heal all allies for {a}% Power.",
+    "Puppet | person:arcane | The first enemy that dies each combat rises as a Thrall with {a}% of your stats."
+   ],
+   "pins": [
+    "Lich | crown:arcane | +20% Power. Once per combat, survive lethal damage with 50% HP and raise 2 Thralls.",
+    "Undying Army | skull:bone | Every 5s: raise a Thrall with 100% of your stats (max 4)."
+   ]
+  },
+  "idolmaker": {
+   "cls": "healer",
+   "name": "Idolmaker",
+   "icon": "totem:bone",
+   "blurb": "Places idols that heal, attack and protect.",
+   "sig": "First Idol: Combat start: place a Terror Idol with 70% strength.",
+   "skills": [
+    "Blood Idol | totem:blood | Place an idol that heals all allies for {a}% Power every 2s.",
+    "Terror Idol | totem:arcane | Place an idol that deals {a}% Power damage and applies 1 Fear to a random enemy every 2s.",
+    "Skull Idol | totem | Place an idol with {a}% of your Max HP that Taunts enemies.",
+    "Old Gods | altar | +{a}% Idol strength."
+   ],
+   "pins": [
+    "God of Idols | crown:gold | +60% Idol strength.",
+    "Waking Gods | eye:blood | Idols act 40% faster. Every 6s: deal 70% Power damage to all enemies."
+   ]
+  }
+ },
+ "foes": {
+  "hound": {
+   "name": "Farmhand",
+   "look": "d_farmhand",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "husk": {
+   "name": "Militiaman",
+   "look": "d_militia",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "crow": {
+   "name": "Poacher",
+   "look": "d_poacher",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "tarback": {
+   "name": "Shieldbearer",
+   "look": "h_shield",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "ashwife": {
+   "name": "Village Healer",
+   "look": "h_nurse",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "cinderling": {
+   "name": "Torch Boy",
+   "look": "d_torchboy",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "rustknight": {
+   "name": "Woodcutter",
+   "look": "h_wood",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "acolyte": {
+   "name": "Battle Mage",
+   "look": "h_mage",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "bellcrab": {
+   "name": "Tower Knight",
+   "look": "h_tower",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "eel": {
+   "name": "Duelist",
+   "look": "h_duel",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "choir": {
+   "name": "War Chanter",
+   "look": "h_chant",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "waxsaint": {
+   "name": "Field Surgeon",
+   "look": "h_surgeon",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "anchor": {
+   "name": "Halberdier",
+   "look": "h_halberd",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "tallow": {
+   "name": "Squire",
+   "look": "d_squire",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "grafted": {
+   "name": "Templar",
+   "look": "d_templar",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "petalwing": {
+   "name": "Zealot",
+   "look": "d_zealot",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "heron": {
+   "name": "Wandering Monk",
+   "look": "h_monk",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "hivekeeper": {
+   "name": "Cleric",
+   "look": "h_cleric",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "sapwitch": {
+   "name": "Inquisitor",
+   "look": "h_inquis",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "glassstag": {
+   "name": "Paladin",
+   "look": "d_paladin",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "grist": {
+   "name": "The Sheriff",
+   "look": "d_sheriff",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "chaff": {
+   "name": "Deputy Anne",
+   "look": "d_deputy",
+   "role": "back",
+   "boss": 1,
+   "ranged": 0
+  },
+  "abbess": {
+   "name": "The Lord Commander",
+   "look": "d_commander",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  },
+  "rootking": {
+   "name": "The High Inquisitor",
+   "look": "d_inquisitor",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "drummer": {
+   "name": "Bell Ringer",
+   "look": "h_bell",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "digger": {
+   "name": "Recruiter",
+   "look": "h_recruiter",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "powder": {
+   "name": "Powder Man",
+   "look": "h_powder",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "siren": {
+   "name": "Court Enchanter",
+   "look": "h_ench",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "mound": {
+   "name": "War Wagon",
+   "look": "d_wagon",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "spinecrab": {
+   "name": "Pikeman",
+   "look": "h_pike",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "stalker": {
+   "name": "Monster Slayer",
+   "look": "h_slayer",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "warden": {
+   "name": "Lightbearer",
+   "look": "h_light",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "rotpod": {
+   "name": "Flagellant",
+   "look": "d_zealot",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "reaper": {
+   "name": "Witch Hunter",
+   "look": "h_witcher",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "emptysaint": {
+   "name": "Exorcist",
+   "look": "h_exor",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "colossus": {
+   "name": "The Champion",
+   "look": "d_champion",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "houndmother": {
+   "name": "The Master of Hounds",
+   "look": "d_houndmaster",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "choirmaster": {
+   "name": "The Court Wizard",
+   "look": "d_wizard",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  },
+  "palestag": {
+   "name": "Saint Aurelia",
+   "look": "d_saint",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "miller": {
+   "name": "The Chosen One",
+   "look": "d_chosen",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "piekid": {
+   "name": "Pie Kid",
+   "look": "h_piekid",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "juggler": {
+   "name": "Juggler",
+   "look": "h_juggler",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "strongman": {
+   "name": "Strongman",
+   "look": "h_strongman",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "firebreather": {
+   "name": "Fire Breather",
+   "look": "h_firebreather",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "fortune": {
+   "name": "Fortune Teller",
+   "look": "h_fortune",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "stilts": {
+   "name": "Stilt Walker",
+   "look": "h_stilts",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "ringmaster": {
+   "name": "The Ringmaster",
+   "look": "h_ringmaster",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "deckhand": {
+   "name": "Deckhand",
+   "look": "h_deckhand",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "harpooner": {
+   "name": "Harpooner",
+   "look": "h_harpooner",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "seacook": {
+   "name": "Ship's Cook",
+   "look": "h_seacook",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "bosun": {
+   "name": "Bosun",
+   "look": "h_bosun",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "smuggler": {
+   "name": "Smuggler",
+   "look": "h_smuggler",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "cannoneer": {
+   "name": "Cannoneer",
+   "look": "h_cannoneer",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "captain": {
+   "name": "Captain Redd",
+   "look": "h_captain",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "footman": {
+   "name": "Footman",
+   "look": "h_footman",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "royalguard": {
+   "name": "Royal Guard",
+   "look": "h_royalguard",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "falconer": {
+   "name": "Falconer",
+   "look": "h_falconer",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "alchemist": {
+   "name": "Court Alchemist",
+   "look": "h_alchemist",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "lady": {
+   "name": "Lady in Waiting",
+   "look": "h_lady",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "iceknight": {
+   "name": "Knight of the Frost",
+   "look": "h_iceknight",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "winterqueen": {
+   "name": "The Winter Queen",
+   "look": "h_queen",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  }
+ },
+ "regions": {
+  "moor": {
+   "name": "Millbrook",
+   "bg": "village",
+   "foes": [
+    "hound",
+    "husk",
+    "crow",
+    "tarback",
+    "ashwife",
+    "cinderling",
+    "rustknight",
+    "drummer",
+    "digger",
+    "powder"
+   ],
+   "elites": [
+    "rustknight",
+    "tarback",
+    "ashwife",
+    "digger"
+   ],
+   "boss": [
+    "grist",
+    "chaff"
+   ],
+   "lairs": [
+    [
+     "grist",
+     "chaff"
+    ],
+    [
+     "houndmother"
+    ]
+   ],
+   "text": "A quiet farming village."
+  },
+  "chapel": {
+   "name": "The King's Keep",
+   "bg": "keep",
+   "foes": [
+    "tallow",
+    "acolyte",
+    "bellcrab",
+    "eel",
+    "choir",
+    "waxsaint",
+    "anchor",
+    "siren",
+    "mound",
+    "spinecrab"
+   ],
+   "elites": [
+    "anchor",
+    "bellcrab",
+    "choir",
+    "spinecrab",
+    "siren"
+   ],
+   "boss": [
+    "abbess"
+   ],
+   "lairs": [
+    [
+     "abbess"
+    ],
+    [
+     "choirmaster"
+    ]
+   ],
+   "text": "The King's castle, full of soldiers."
+  },
+  "orchard": {
+   "name": "The Sun Cathedral",
+   "bg": "sunhall",
+   "foes": [
+    "grafted",
+    "petalwing",
+    "heron",
+    "hivekeeper",
+    "sapwitch",
+    "glassstag",
+    "stalker",
+    "warden",
+    "rotpod"
+   ],
+   "elites": [
+    "glassstag",
+    "grafted",
+    "sapwitch",
+    "stalker",
+    "warden"
+   ],
+   "boss": [
+    "rootking"
+   ],
+   "lairs": [
+    [
+     "rootking"
+    ],
+    [
+     "palestag"
+    ]
+   ],
+   "text": "The holiest place in the kingdom."
+  },
+  "salt": {
+   "name": "The Harvest Fair",
+   "bg": "fair",
+   "foes": [
+    "piekid",
+    "juggler",
+    "strongman",
+    "firebreather",
+    "fortune",
+    "stilts",
+    "cinderling",
+    "drummer"
+   ],
+   "elites": [
+    "strongman",
+    "stilts",
+    "juggler",
+    "firebreather"
+   ],
+   "boss": [
+    "ringmaster"
+   ],
+   "lairs": [
+    [
+     "ringmaster"
+    ]
+   ],
+   "text": "A village fair with music, tents and fireworks."
+  },
+  "undermill": {
+   "name": "Gull Harbor",
+   "bg": "harbor",
+   "foes": [
+    "deckhand",
+    "harpooner",
+    "seacook",
+    "bosun",
+    "smuggler",
+    "cannoneer",
+    "eel",
+    "powder"
+   ],
+   "elites": [
+    "bosun",
+    "cannoneer",
+    "harpooner",
+    "smuggler"
+   ],
+   "boss": [
+    "captain"
+   ],
+   "lairs": [
+    [
+     "captain"
+    ]
+   ],
+   "text": "A busy harbor with a warship at the dock."
+  },
+  "fallen": {
+   "name": "The Winter Palace",
+   "bg": "palace",
+   "foes": [
+    "footman",
+    "royalguard",
+    "falconer",
+    "alchemist",
+    "lady",
+    "iceknight",
+    "eel",
+    "choir"
+   ],
+   "elites": [
+    "royalguard",
+    "iceknight",
+    "alchemist",
+    "falconer"
+   ],
+   "boss": [
+    "winterqueen"
+   ],
+   "lairs": [
+    [
+     "winterqueen"
+    ]
+   ],
+   "text": "The Queen's palace on the night of the ball."
+  }
+ },
+ "bonds": [
+  [
+   "Table Scraps",
+   "bone",
+   [
+    "gorger",
+    "necromancer"
+   ]
+  ],
+  [
+   "Stone Wings",
+   "wing",
+   [
+    "gargoyle",
+    "harpy"
+   ]
+  ],
+  [
+   "Hunting Party",
+   "drop:blood",
+   [
+    "minotaur",
+    "werewolf"
+   ]
+  ],
+  [
+   "Undead Nobility",
+   "crown:bone",
+   [
+    "gravelord",
+    "vampire"
+   ]
+  ],
+  [
+   "Plague Rats",
+   "vial:venom",
+   [
+    "plaguecaller",
+    "ratking"
+   ]
+  ],
+  [
+   "Shared Nightmare",
+   "moon:arcane",
+   [
+    "dreadseer",
+    "nightmare"
+   ]
+  ],
+  [
+   "Blood Contract",
+   "scroll:blood",
+   [
+    "hellbinder",
+    "leechmother"
+   ]
+  ],
+  [
+   "Storm Season",
+   "bolt",
+   [
+    "stormhag",
+    "harpy"
+   ]
+  ],
+  [
+   "Night of the Wolf",
+   "moon",
+   [
+    "werewolf",
+    "dreadseer"
+   ]
+  ],
+  [
+   "Night Flight",
+   "wing:dark",
+   [
+    "vampire",
+    "harpy"
+   ]
+  ],
+  [
+   "Vermin",
+   "web",
+   [
+    "broodmother",
+    "ratking"
+   ]
+  ],
+  [
+   "Keen Eyes",
+   "eye",
+   [
+    "gazer",
+    "bonebow"
+   ]
+  ],
+  [
+   "Graveyard",
+   "skull:bone",
+   [
+    "gravelord",
+    "necromancer"
+   ]
+  ],
+  [
+   "Rotten Garden",
+   "leaf:venom",
+   [
+    "sporecaller",
+    "plaguecaller"
+   ]
+  ],
+  [
+   "Shrine Guardian",
+   "totem",
+   [
+    "idolmaker",
+    "gargoyle"
+   ]
+  ],
+  [
+   "Dream Catcher",
+   "web:arcane",
+   [
+    "broodmother",
+    "nightmare"
+   ]
+  ],
+  [
+   "Hellfire Hooves",
+   "flame",
+   [
+    "hellbinder",
+    "minotaur"
+   ]
+  ],
+  [
+   "Evil Gaze",
+   "eye:arcane",
+   [
+    "gazer",
+    "dreadseer"
+   ]
+  ],
+  [
+   "Nursery",
+   "heart:blood",
+   [
+    "leechmother",
+    "broodmother"
+   ]
+  ],
+  [
+   "Thunder Idol",
+   "totem:bone",
+   [
+    "stormhag",
+    "idolmaker"
+   ]
+  ],
+  [
+   "Garden Food",
+   "tooth",
+   [
+    "gorger",
+    "sporecaller"
+   ]
+  ]
+ ],
+ "keep": [
+  [
+   "biscuit",
+   "Tin of Biscuits",
+   "bag:straw",
+   "+8% Max HP."
+  ],
+  [
+   "redthread",
+   "Scarlet Ribbon",
+   "drop",
+   "+4% Lifesteal."
+  ],
+  [
+   "whistle",
+   "Tin Whistle",
+   "bone",
+   "+14% Attack Speed."
+  ],
+  [
+   "almanac",
+   "Old Almanac",
+   "book",
+   "+7% Haste."
+  ],
+  [
+   "nails",
+   "Pocket of Nails",
+   "thorn:iron:iron",
+   "Gain Thorns equal to 15% of your Armor."
+  ],
+  [
+   "thimble",
+   "Silver Thimble",
+   "thimble",
+   "+8 Armor."
+  ],
+  [
+   "bluebead",
+   "Blue Bead",
+   "gem",
+   "+8 Magic Resist."
+  ],
+  [
+   "dice",
+   "Loaded Die",
+   "die",
+   "+5% Crit Chance."
+  ],
+  [
+   "clover",
+   "Black Clover",
+   "leaf",
+   "+4% Dodge."
+  ],
+  [
+   "pipe",
+   "Father's Pipe",
+   "pipe",
+   "+8% HP recovered after combat."
+  ],
+  [
+   "purse",
+   "Bottomless Purse",
+   "coins",
+   "+30% gold from combat."
+  ],
+  [
+   "stormlantern",
+   "Storm Lantern",
+   "lantern",
+   "Combat start: all allies gain a shield worth 8% Max HP."
+  ],
+  [
+   "frogjar",
+   "Jar of Frogs",
+   "vial",
+   "+20% Poison damage."
+  ],
+  [
+   "matches",
+   "Box of Matches",
+   "flame",
+   "+20% Burn damage."
+  ],
+  [
+   "icicle",
+   "Unmelting Icicle",
+   "shard",
+   "Attacks have a 12% chance to apply 1 Chill."
+  ],
+  [
+   "rustyknife",
+   "Rusty Knife",
+   "dagger:rust",
+   "+20% Bleed damage."
+  ],
+  [
+   "whetstone",
+   "Good Whetstone",
+   "sword",
+   "+5% Power."
+  ],
+  [
+   "diary",
+   "Unfinished Diary",
+   "scroll",
+   "+12% XP."
+  ],
+  [
+   "locket",
+   "Shared Locket",
+   "amulet",
+   "When an ally dies, heal all other allies for 15% Max HP."
+  ],
+  [
+   "hammer",
+   "Small Hammer",
+   "mace",
+   "Upgrades cost 50% less."
+  ],
+  [
+   "weights",
+   "False Weights",
+   "scales",
+   "Shop prices -25%."
+  ],
+  [
+   "wolfpelt",
+   "Wolf Pelt",
+   "wolf",
+   "+12% Execute Damage."
+  ],
+  [
+   "bread",
+   "Blessed Bread",
+   "candle",
+   "+14% healing."
+  ],
+  [
+   "marble",
+   "Cloudy Marble",
+   "orb:cyan",
+   "Abilities have an 8% chance to cast twice."
+  ],
+  [
+   "doll",
+   "Rag Doll",
+   "person",
+   "+15% Summon Strength."
+  ],
+  [
+   "tuningrod",
+   "Copper Rod",
+   "bolt:gold",
+   "+25% Shock damage."
+  ],
+  [
+   "snowglobe",
+   "Snow Globe",
+   "snow",
+   "+12% damage to chilled enemies."
+  ],
+  [
+   "prismshard",
+   "Window Shard",
+   "spark:gold",
+   "+35% reaction damage."
+  ],
+  [
+   "bellrope",
+   "Bell Rope",
+   "bell",
+   "+18% damage to stunned enemies."
+  ],
+  [
+   "canlid",
+   "Can Lid",
+   "armour:rust",
+   "+12% damage to sundered enemies."
+  ],
+  [
+   "gatepin",
+   "Hinge Pin",
+   "banner",
+   "+10% damage while an ally taunts."
+  ],
+  [
+   "blackglove",
+   "Black Glove",
+   "glove:dark",
+   "On dodge: reduce cooldowns by 0.4s."
+  ],
+  [
+   "mothwing",
+   "Moth Wing",
+   "wing",
+   "Combat start: all allies gain Stealth for 1s and +25% Power for 6s."
+  ],
+  [
+   "tally",
+   "Tally Stick",
+   "skull:bone",
+   "On kill: +6% Power for the rest of combat (max 3 stacks)."
+  ],
+  [
+   "chalk",
+   "Blue Chalk",
+   "target:cyan",
+   "+10% damage to marked enemies."
+  ],
+  [
+   "dogbiscuit",
+   "Dog Biscuit",
+   "bone",
+   "Summons gain +15% Attack Speed."
+  ],
+  [
+   "spring",
+   "Spare Spring",
+   "gear",
+   "+30% trap damage."
+  ],
+  [
+   "seedpacket",
+   "Seed Packet",
+   "leaf:venom",
+   "+20% Regrowth."
+  ],
+  [
+   "sunflower",
+   "Dried Sunflower",
+   "sun",
+   "+15% Holy damage."
+  ],
+  [
+   "pebble",
+   "Carved Pebble",
+   "totem:stone",
+   "+20% Totem Strength."
+  ],
+  [
+   "eggshell",
+   "Eggshell",
+   "shield:bone:gold",
+   "Allies deal +8% damage while shielded."
+  ]
+ ],
+ "items": [
+  [
+   "Nicked Sword",
+   "weapon",
+   "sword",
+   0
+  ],
+  [
+   "Miller's Falchion",
+   "weapon",
+   "sword:rust",
+   0
+  ],
+  [
+   "Long Claymore",
+   "weapon",
+   "greatsword",
+   0
+  ],
+  [
+   "Tithe Cleaver",
+   "weapon",
+   "axe",
+   0
+  ],
+  [
+   "Splitting Axe",
+   "weapon",
+   "axe:rust",
+   0
+  ],
+  [
+   "Hooked Axe",
+   "weapon",
+   "axe:bone",
+   0
+  ],
+  [
+   "Grave Maul",
+   "weapon",
+   "mace",
+   0
+  ],
+  [
+   "Bell Clapper",
+   "weapon",
+   "mace:gold",
+   0
+  ],
+  [
+   "Toll Flail",
+   "weapon",
+   "mace:rust",
+   0
+  ],
+  [
+   "Oak Board",
+   "weapon",
+   "shield:wood:iron",
+   0
+  ],
+  [
+   "Toll Shield",
+   "weapon",
+   "shield",
+   0
+  ],
+  [
+   "Spiked Board",
+   "weapon",
+   "shield:iron:moss",
+   0
+  ],
+  [
+   "Gate Door",
+   "weapon",
+   "shield:stone:wood",
+   0
+  ],
+  [
+   "Bone Shiv",
+   "weapon",
+   "dagger:bone",
+   0
+  ],
+  [
+   "Paired Knives",
+   "weapon",
+   "daggers",
+   0
+  ],
+  [
+   "Fen Knife",
+   "weapon",
+   "dagger:venom",
+   0
+  ],
+  [
+   "Rat Claws",
+   "weapon",
+   "claw:iron",
+   0
+  ],
+  [
+   "Roof Claws",
+   "weapon",
+   "claw:bone",
+   0
+  ],
+  [
+   "Meat Hooks",
+   "weapon",
+   "claw:rust",
+   0
+  ],
+  [
+   "Ashwood Staff",
+   "weapon",
+   "staff:ash",
+   0
+  ],
+  [
+   "Coldstone Staff",
+   "weapon",
+   "staff:ice",
+   0
+  ],
+  [
+   "Lamp Staff",
+   "weapon",
+   "staff:gold",
+   0
+  ],
+  [
+   "Gravecrook",
+   "weapon",
+   "sickle:bone:bone",
+   0
+  ],
+  [
+   "Glass Orb",
+   "weapon",
+   "orb:cyan",
+   0
+  ],
+  [
+   "Ember Orb",
+   "weapon",
+   "orb:fire",
+   0
+  ],
+  [
+   "Storm Jar",
+   "weapon",
+   "orb:ice",
+   0
+  ],
+  [
+   "Yew Bow",
+   "weapon",
+   "bow",
+   0
+  ],
+  [
+   "Longbow",
+   "weapon",
+   "bow:leather",
+   0
+  ],
+  [
+   "Horn Bow",
+   "weapon",
+   "bow:bone",
+   0
+  ],
+  [
+   "Latch Bow",
+   "weapon",
+   "crossbow",
+   0
+  ],
+  [
+   "Repeater",
+   "weapon",
+   "crossbow:iron",
+   0
+  ],
+  [
+   "Warden's Crossbow",
+   "weapon",
+   "crossbow:moss",
+   0
+  ],
+  [
+   "Hand Gonne",
+   "weapon",
+   "cannon",
+   0
+  ],
+  [
+   "Bellmouth",
+   "weapon",
+   "cannon:gold",
+   0
+  ],
+  [
+   "Soot Gun",
+   "weapon",
+   "cannon:rust",
+   0
+  ],
+  [
+   "Tin Censer",
+   "weapon",
+   "censer",
+   0
+  ],
+  [
+   "Shell Censer",
+   "weapon",
+   "censer:bone",
+   0
+  ],
+  [
+   "Sun Censer",
+   "weapon",
+   "censer:gold",
+   0
+  ],
+  [
+   "Carved Rod",
+   "weapon",
+   "totemrod",
+   0
+  ],
+  [
+   "Green Rod",
+   "weapon",
+   "totemrod:moss",
+   0
+  ],
+  [
+   "Bone Rod",
+   "weapon",
+   "totemrod:bone",
+   0
+  ],
+  [
+   "Quilted Coat",
+   "armour",
+   "armour:linen:leather",
+   0
+  ],
+  [
+   "Boiled Hide",
+   "armour",
+   "armour:leather",
+   0
+  ],
+  [
+   "Rust Scale",
+   "armour",
+   "armour:rust",
+   0
+  ],
+  [
+   "Toll Plate",
+   "armour",
+   "armour",
+   0
+  ],
+  [
+   "Spiked Plate",
+   "armour",
+   "armour:iron:rust",
+   0
+  ],
+  [
+   "Moss Cloak",
+   "armour",
+   "cloak",
+   0
+  ],
+  [
+   "Shade Cloak",
+   "armour",
+   "cloak:indigo",
+   0
+  ],
+  [
+   "Pale Vestment",
+   "armour",
+   "robe:bone",
+   0
+  ],
+  [
+   "Scholar's Robe",
+   "armour",
+   "robe",
+   0
+  ],
+  [
+   "Singed Robe",
+   "armour",
+   "robe:rust:fire",
+   0
+  ],
+  [
+   "Tideskin",
+   "armour",
+   "armour:eel",
+   0
+  ],
+  [
+   "Old Wall Helm",
+   "armour",
+   "helm",
+   0
+  ],
+  [
+   "Quiet Cowl",
+   "armour",
+   "hood",
+   0
+  ],
+  [
+   "Trapper's Coat",
+   "armour",
+   "armour:moss",
+   0
+  ],
+  [
+   "Rib Vest",
+   "armour",
+   "armour:bone",
+   0
+  ],
+  [
+   "Copper Ring",
+   "trinket",
+   "ring:rust:bone",
+   0
+  ],
+  [
+   "Brawler's Glove",
+   "trinket",
+   "glove",
+   0
+  ],
+  [
+   "Hare Loop",
+   "trinket",
+   "ring:gold:moss",
+   0
+  ],
+  [
+   "Glass Eye",
+   "trinket",
+   "eye",
+   0
+  ],
+  [
+   "Wolf Tooth",
+   "trinket",
+   "tooth",
+   0
+  ],
+  [
+   "Leech Stone",
+   "trinket",
+   "gem:blood",
+   0
+  ],
+  [
+   "Hour Charm",
+   "trinket",
+   "hourglass",
+   0
+  ],
+  [
+   "Rook Feather",
+   "trinket",
+   "feather:indigo",
+   0
+  ],
+  [
+   "Saint's Knuckle",
+   "trinket",
+   "bone",
+   0
+  ],
+  [
+   "Shell Charm",
+   "trinket",
+   "gem:gold",
+   0
+  ],
+  [
+   "Venom Sac",
+   "trinket",
+   "vial",
+   0
+  ],
+  [
+   "Live Coal",
+   "trinket",
+   "ember",
+   0
+  ],
+  [
+   "Copper Wire",
+   "trinket",
+   "bolt:gold",
+   0
+  ],
+  [
+   "Ice Tear",
+   "trinket",
+   "shard",
+   0
+  ],
+  [
+   "Sun Pin",
+   "trinket",
+   "sun",
+   0
+  ],
+  [
+   "Tin Buckler",
+   "off",
+   "shield:iron:gold",
+   0
+  ],
+  [
+   "Nail Board",
+   "off",
+   "thorn:iron:iron",
+   0
+  ],
+  [
+   "Parrying Knife",
+   "off",
+   "dagger:iron",
+   0
+  ],
+  [
+   "Goose Quiver",
+   "off",
+   "arrows",
+   0
+  ],
+  [
+   "Water-stained Book",
+   "off",
+   "book:indigo",
+   0
+  ],
+  [
+   "Hand Lamp",
+   "off",
+   "lantern",
+   0
+  ],
+  [
+   "Talking Skull",
+   "off",
+   "skull",
+   0
+  ],
+  [
+   "Belt of Vials",
+   "off",
+   "potion:venom",
+   0
+  ],
+  [
+   "Coal Scuttle",
+   "off",
+   "ember",
+   0
+  ],
+  [
+   "Toll Bell",
+   "off",
+   "bell:iron",
+   0
+  ],
+  [
+   "Spare Hammer",
+   "off",
+   "mace:stone",
+   0
+  ],
+  [
+   "Torn Standard",
+   "relic",
+   "banner",
+   0
+  ],
+  [
+   "Endless Loaf",
+   "relic",
+   "bag:straw",
+   0
+  ],
+  [
+   "War Drum Skin",
+   "relic",
+   "coin:leather",
+   0
+  ],
+  [
+   "Cracked Handbell",
+   "relic",
+   "bell",
+   0
+  ],
+  [
+   "Iron Prayer",
+   "relic",
+   "scroll",
+   0
+  ],
+  [
+   "Tally Book",
+   "relic",
+   "book",
+   0
+  ],
+  [
+   "Lodestar",
+   "relic",
+   "star",
+   0
+  ],
+  [
+   "Poacher's Map",
+   "relic",
+   "scroll:linen:moss",
+   0
+  ],
+  [
+   "Gatewall",
+   "weapon",
+   "shield:gold:iron",
+   2
+  ],
+  [
+   "Gatekeeper's Plate",
+   "armour",
+   "armour:gold",
+   2
+  ],
+  [
+   "Gate Key",
+   "trinket",
+   "key",
+   2
+  ],
+  [
+   "Leech-catcher's Knife",
+   "weapon",
+   "dagger:moss",
+   2
+  ],
+  [
+   "Waders",
+   "armour",
+   "boot:moss",
+   2
+  ],
+  [
+   "Jar of Fenwater",
+   "trinket",
+   "potion:venom",
+   2
+  ],
+  [
+   "Kiln Heart",
+   "weapon",
+   "orb:rust",
+   2
+  ],
+  [
+   "Kiln Apron",
+   "armour",
+   "robe:coal:fire",
+   2
+  ],
+  [
+   "Kiln Tongs",
+   "trinket",
+   "sickle:rust",
+   2
+  ],
+  [
+   "Long Icicle",
+   "weapon",
+   "staff:ice:bone",
+   2
+  ],
+  [
+   "Snowfield Furs",
+   "armour",
+   "cloak:ice",
+   2
+  ],
+  [
+   "Frozen Bell",
+   "trinket",
+   "bell:ice",
+   2
+  ],
+  [
+   "Red Room Claws",
+   "weapon",
+   "claw:blood",
+   2
+  ],
+  [
+   "Butcher's Apron",
+   "armour",
+   "robe:blood:iron",
+   2
+  ],
+  [
+   "Red Thread",
+   "trinket",
+   "drop",
+   2
+  ],
+  [
+   "Choir Censer",
+   "weapon",
+   "censer:plum",
+   2
+  ],
+  [
+   "Choir Robe",
+   "armour",
+   "robe:bone:gold",
+   2
+  ],
+  [
+   "Tuning Fork",
+   "trinket",
+   "key:iron",
+   2
+  ],
+  [
+   "Houndsman's Coat",
+   "armour",
+   "cloak:leather",
+   2
+  ],
+  [
+   "Bone Whistle",
+   "trinket",
+   "bone:gold",
+   2
+  ],
+  [
+   "Glass Stiletto",
+   "weapon",
+   "dagger:cyan",
+   2
+  ],
+  [
+   "Glass Marble",
+   "trinket",
+   "orb:bone",
+   2
+  ],
+  [
+   "Kitestring Bow",
+   "weapon",
+   "bow:indigo",
+   2
+  ],
+  [
+   "Lightning Key",
+   "trinket",
+   "key:cyan",
+   2
+  ],
+  [
+   "Powder King",
+   "weapon",
+   "cannon:dark",
+   2
+  ],
+  [
+   "Gunner's Leathers",
+   "armour",
+   "armour:dark:rust",
+   2
+  ],
+  [
+   "Coat of Briars",
+   "armour",
+   "armour:moss:rust",
+   2
+  ],
+  [
+   "Briar Ring",
+   "trinket",
+   "ring:moss:rust",
+   2
+  ],
+  [
+   "Duelist's Word",
+   "weapon",
+   "sword:gold",
+   2
+  ],
+  [
+   "Fencer's Jacket",
+   "armour",
+   "armour:plum",
+   2
+  ],
+  [
+   "Wake the Yard",
+   "weapon",
+   "sword:moss",
+   3
+  ],
+  [
+   "Long Tooth",
+   "weapon",
+   "axe:blood",
+   3
+  ],
+  [
+   "Thunderclap",
+   "weapon",
+   "mace:cyan",
+   3
+  ],
+  [
+   "Coffin Lid",
+   "weapon",
+   "shield:wood:bone",
+   3
+  ],
+  [
+   "Mirror Shield",
+   "weapon",
+   "shield:cyan:bone",
+   3
+  ],
+  [
+   "Second Sting",
+   "weapon",
+   "daggers:venom",
+   3
+  ],
+  [
+   "Hush",
+   "weapon",
+   "dagger:dark",
+   3
+  ],
+  [
+   "Gill Claws",
+   "weapon",
+   "claw:eel",
+   3
+  ],
+  [
+   "Cinder Staff",
+   "weapon",
+   "staff:fire",
+   3
+  ],
+  [
+   "Rime Branch",
+   "weapon",
+   "staff:cyan:bone",
+   3
+  ],
+  [
+   "Knucklebone Staff",
+   "weapon",
+   "staff:bone:dark",
+   3
+  ],
+  [
+   "Still Water",
+   "weapon",
+   "orb:indigo",
+   3
+  ],
+  [
+   "Bottled Storm",
+   "weapon",
+   "potion:cyan",
+   3
+  ],
+  [
+   "Whippoorwill",
+   "weapon",
+   "bow:moss",
+   3
+  ],
+  [
+   "Third Eye",
+   "weapon",
+   "bow:cyan",
+   3
+  ],
+  [
+   "Ratchet",
+   "weapon",
+   "crossbow:gold",
+   3
+  ],
+  [
+   "Hair Trigger",
+   "weapon",
+   "crossbow:blood",
+   3
+  ],
+  [
+   "Churchyard Mortar",
+   "weapon",
+   "cannon:stone",
+   3
+  ],
+  [
+   "Censer of Tears",
+   "weapon",
+   "censer:ice",
+   3
+  ],
+  [
+   "Noon Censer",
+   "weapon",
+   "censer:fire",
+   3
+  ],
+  [
+   "Oldest Twig",
+   "weapon",
+   "totemrod:venom",
+   3
+  ],
+  [
+   "Small Idol",
+   "weapon",
+   "totemrod:gold",
+   3
+  ],
+  [
+   "Door of the Last Inn",
+   "off",
+   "shield:wood:gold",
+   3
+  ],
+  [
+   "Swordbreaker",
+   "off",
+   "dagger:cyan",
+   3
+  ],
+  [
+   "Bottomless Quiver",
+   "off",
+   "arrows:gold",
+   3
+  ],
+  [
+   "Forbidden Folio",
+   "off",
+   "book:dark",
+   3
+  ],
+  [
+   "Lamp of the Drowned",
+   "off",
+   "lantern:ice",
+   3
+  ],
+  [
+   "Wolf in Wool",
+   "armour",
+   "cloak:linen",
+   3
+  ],
+  [
+   "Warden's Mantle",
+   "armour",
+   "cloak:rust",
+   3
+  ],
+  [
+   "Millstone Plate",
+   "armour",
+   "armour:stone",
+   3
+  ],
+  [
+   "Glass Robe",
+   "armour",
+   "robe:cyan",
+   3
+  ],
+  [
+   "Emberproof Coat",
+   "armour",
+   "armour:fire",
+   3
+  ],
+  [
+   "Widow's Veil",
+   "armour",
+   "hood:indigo",
+   3
+  ],
+  [
+   "Rootweave",
+   "armour",
+   "robe:moss",
+   3
+  ],
+  [
+   "Tar-Sealed Vest",
+   "armour",
+   "armour:coal",
+   3
+  ],
+  [
+   "Debtor's Ring",
+   "trinket",
+   "ring:iron:blood",
+   3
+  ],
+  [
+   "Echo Shell",
+   "trinket",
+   "spiral:bone",
+   3
+  ],
+  [
+   "Spare Fuse",
+   "trinket",
+   "flame:gold",
+   3
+  ],
+  [
+   "Spiked Collar",
+   "trinket",
+   "ring:leather:iron",
+   3
+  ],
+  [
+   "Pocket Lamp",
+   "trinket",
+   "lantern",
+   3
+  ],
+  [
+   "Chipped Prism",
+   "trinket",
+   "gem:arcane",
+   3
+  ],
+  [
+   "Coffin Nail",
+   "trinket",
+   "spear:iron",
+   3
+  ],
+  [
+   "Fat Tick",
+   "trinket",
+   "drop:plum",
+   3
+  ],
+  [
+   "Regimental Colours",
+   "relic",
+   "banner:indigo",
+   3
+  ],
+  [
+   "Burnt Almanac",
+   "relic",
+   "book:fire",
+   3
+  ],
+  [
+   "Salt Circle",
+   "relic",
+   "ring:bone:bone",
+   3
+  ],
+  [
+   "Nettle Wreath",
+   "relic",
+   "thorn:venom",
+   3
+  ],
+  [
+   "Widowmaker's Noon",
+   "weapon",
+   "greatsword:gold",
+   4
+  ],
+  [
+   "Heart of the Mill",
+   "weapon",
+   "mace:stone:gold",
+   4
+  ],
+  [
+   "Thirsting Axe",
+   "weapon",
+   "axe:blood:dark",
+   4
+  ],
+  [
+   "The Last Gate",
+   "weapon",
+   "shield:gold:blood",
+   4
+  ],
+  [
+   "The Black Vial",
+   "weapon",
+   "vial:coal",
+   4
+  ],
+  [
+   "Twinned Fate",
+   "weapon",
+   "daggers:cyan:bone",
+   4
+  ],
+  [
+   "Open Hand",
+   "weapon",
+   "hand:blood",
+   4
+  ],
+  [
+   "A Piece of the Sun",
+   "weapon",
+   "sun:fire",
+   4
+  ],
+  [
+   "Winter's Crown",
+   "weapon",
+   "crown:ice:cyan",
+   4
+  ],
+  [
+   "The Long Wire",
+   "weapon",
+   "bolt:arcane",
+   4
+  ],
+  [
+   "Hollow Reed",
+   "weapon",
+   "bow:bone:cyan",
+   4
+  ],
+  [
+   "God's Needle",
+   "weapon",
+   "spear:gold",
+   4
+  ],
+  [
+   "The Maw",
+   "weapon",
+   "cannon:blood",
+   4
+  ],
+  [
+   "Key of the Abbess",
+   "weapon",
+   "key:gold",
+   4
+  ],
+  [
+   "The First Totem",
+   "weapon",
+   "totem:gold",
+   4
+  ],
+  [
+   "The Hungry Hedge",
+   "armour",
+   "thorn:blood",
+   4
+  ],
+  [
+   "Mother of Pearl",
+   "armour",
+   "shield:bone:arcane",
+   4
+  ],
+  [
+   "Borrowed Skin",
+   "armour",
+   "cloak:cyan",
+   4
+  ],
+  [
+   "Root Crown",
+   "armour",
+   "crown:wood",
+   4
+  ],
+  [
+   "The Stopped Watch",
+   "trinket",
+   "hourglass:gold",
+   4
+  ],
+  [
+   "Ferryman's Coin",
+   "trinket",
+   "coin:iron",
+   4
+  ],
+  [
+   "The Wrong Face",
+   "trinket",
+   "mask:dark:arcane",
+   4
+  ],
+  [
+   "Three-Coloured Stone",
+   "trinket",
+   "gem:gold",
+   4
+  ],
+  [
+   "Old Man Trap",
+   "trinket",
+   "claw:gold",
+   4
+  ],
+  [
+   "The Other Hand",
+   "off",
+   "hand:gold",
+   4
+  ],
+  [
+   "Book of Names",
+   "off",
+   "book:gold",
+   4
+  ],
+  [
+   "The Last Candle",
+   "relic",
+   "candle:gold",
+   4
+  ],
+  [
+   "The Hollow Crown",
+   "relic",
+   "crown",
+   4
+  ],
+  [
+   "Heart of the Moor",
+   "relic",
+   "heart:rust",
+   4
+  ],
+  [
+   "Glass Heart",
+   "trinket",
+   "heart:cyan",
+   3
+  ],
+  [
+   "Widow's Claws",
+   "weapon",
+   "claw:blood:dark",
+   3
+  ],
+  [
+   "Greedy Knife",
+   "weapon",
+   "dagger:blood",
+   3
+  ],
+  [
+   "Screaming Staff",
+   "weapon",
+   "staff:blood:bone",
+   3
+  ],
+  [
+   "Blinking Orb",
+   "weapon",
+   "eye:blood",
+   3
+  ],
+  [
+   "Restless Bow",
+   "weapon",
+   "bow:blood",
+   3
+  ],
+  [
+   "Last Word",
+   "weapon",
+   "crossbow:dark",
+   3
+  ],
+  [
+   "Hammer of Regret",
+   "weapon",
+   "mace:blood",
+   3
+  ],
+  [
+   "Blood Censer",
+   "weapon",
+   "censer:blood",
+   3
+  ],
+  [
+   "Crowded Rod",
+   "weapon",
+   "totemrod:blood",
+   3
+  ],
+  [
+   "Widow's Veil",
+   "armour",
+   "hood:dark",
+   3
+  ],
+  [
+   "Locked Plate",
+   "armour",
+   "armour:dark:blood",
+   3
+  ],
+  [
+   "Stolen Skin",
+   "armour",
+   "cloak:skinA",
+   3
+  ],
+  [
+   "Coffin Nail",
+   "trinket",
+   "dagger:rust",
+   3
+  ],
+  [
+   "Hungry Ring",
+   "trinket",
+   "ring:blood",
+   3
+  ],
+  [
+   "Sleeping Bell",
+   "trinket",
+   "bell:dark",
+   3
+  ],
+  [
+   "Starved Book",
+   "off",
+   "book:blood",
+   3
+  ],
+  [
+   "Toothed Purse",
+   "relic",
+   "bag:blood",
+   3
+  ],
+  [
+   "War Drum",
+   "relic",
+   "coin:blood",
+   3
+  ],
+  [
+   "Dark Bargain",
+   "trinket",
+   "scroll:blood",
+   4
+  ],
+  [
+   "Crown of Flies",
+   "armour",
+   "crown:dark",
+   4
+  ],
+  [
+   "Cursed Mirror",
+   "off",
+   "gem:dark",
+   4
+  ],
+  [
+   "Hour of the Wolf",
+   "trinket",
+   "hourglass:blood",
+   4
+  ],
+  [
+   "Open Grave",
+   "relic",
+   "bone:dark",
+   4
+  ]
+ ],
+ "sets": [
+  "The Gatekeeper",
+  "Fen Walker",
+  "The Kiln",
+  "Frostwalker",
+  "The Red Room",
+  "Full Choir",
+  "Houndsman",
+  "Glassworks",
+  "Kite and Key",
+  "Loud and Clear",
+  "The Hedge",
+  "The Long Lunge"
+ ]
+}

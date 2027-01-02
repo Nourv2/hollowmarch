@@ -1,0 +1,3221 @@
+{
+ "classes": {
+  "fighter": {
+   "name": "Fighter",
+   "look": "fighter",
+   "icon": "shield",
+   "color": "#c0603c",
+   "subs": [
+    "gatewarden",
+    "bloodreaver",
+    "bellbreaker",
+    "swordhand",
+    "briarguard",
+    "bannerlord",
+    "rustbreaker"
+   ]
+  },
+  "mage": {
+   "name": "Mage",
+   "look": "mystic",
+   "icon": "staff",
+   "color": "#7c8fe8",
+   "subs": [
+    "cinderwright",
+    "rimecaller",
+    "runeblade",
+    "gravecaller",
+    "starkeeper",
+    "skyrender",
+    "hourwright"
+   ]
+  },
+  "assassin": {
+   "name": "Assassin",
+   "look": "rogue",
+   "icon": "daggers",
+   "color": "#7fae5a",
+   "subs": [
+    "veilstep",
+    "nightglass",
+    "mirewright",
+    "bloodletter",
+    "gloamtwin",
+    "headsman",
+    "powderhand"
+   ]
+  },
+  "archer": {
+   "name": "Archer",
+   "look": "archer",
+   "icon": "bow",
+   "color": "#d9a24a",
+   "subs": [
+    "rainmaker",
+    "needler",
+    "wildkeeper",
+    "moorgunner",
+    "snarewright",
+    "longeye",
+    "runeshot"
+   ]
+  },
+  "healer": {
+   "name": "Healer",
+   "look": "healer",
+   "icon": "plus",
+   "color": "#8fd0a0",
+   "subs": [
+    "lampwarden",
+    "shellbinder",
+    "dawnbringer",
+    "stonespeaker",
+    "greenhand",
+    "veinpriest",
+    "fateseer"
+   ]
+  }
+ },
+ "forms": {
+  "gatewarden": {
+   "cls": "fighter",
+   "name": "Gatewarden",
+   "icon": "banner",
+   "blurb": "Pure tank. Taunts and shields.",
+   "sig": "Iron Bulwark: On taunt: +45% Armor for 5s.",
+   "skills": [
+    "Hold the Gate | banner | Allies in the back row take {a}% less damage.",
+    "Wall of Iron | shield | Gain a shield worth {a}% Max HP.",
+    "Stand Firm | helm | Take {a}% less damage while taunting.",
+    "Protector | hand:iron | When an ally drops below 35% HP, shield them for {a}% of your Max HP."
+   ],
+   "pins": [
+    "Unmoved | helm:gold | Abilities start combat off cooldown. Taunts last 1s longer.",
+    "Slam the Gate | wave:iron | Every 6s, deal 22% of your Max HP as damage to all enemies."
+   ]
+  },
+  "bloodreaver": {
+   "cls": "fighter",
+   "name": "Bloodreaver",
+   "icon": "axe:blood",
+   "blurb": "Berserker. Deals more damage at low HP.",
+   "sig": "Blood Shield: 60% of overhealing becomes a shield.",
+   "skills": [
+    "Red Thirst | fang | +{a}% Lifesteal.",
+    "Fury | flame:blood | Deal more damage the lower your HP, up to +{a}%.",
+    "Rend | claw | Deal {a}% Power damage to an enemy.",
+    "Blood Price | drop | Spend 8% HP to gain +{a}% Attack Speed for 5s."
+   ],
+   "pins": [
+    "Will Not Lie Down | heart:blood | Twice per combat, survive lethal damage with 25% HP.",
+    "Feeding Frenzy | fang:gold | On kill: heal 20% Max HP and reset all cooldowns."
+   ]
+  },
+  "bellbreaker": {
+   "cls": "fighter",
+   "name": "Bellbreaker",
+   "icon": "bell",
+   "blurb": "Crowd control. Stuns, slows and interrupts.",
+   "sig": "Concussion: On stun: attack instantly.",
+   "skills": [
+    "Knell | bell | Stun an enemy for {a}s.",
+    "Low Toll | wave | Apply {a} Chill to all enemies.",
+    "Shove | fist:iron | Deal {a}% Power damage to the highest-HP enemy and interrupt its attack.",
+    "Ringing Ears | spiral:gold | +{a}% damage to stunned or frozen enemies."
+   ],
+   "pins": [
+    "The Hour Never Ends | hourglass:gold | Every 6s, stun a random enemy for 1s.",
+    "Cathedral Bell | bell:blood | On stun: deal 200% Power damage to the target."
+   ]
+  },
+  "swordhand": {
+   "cls": "fighter",
+   "name": "Swordhand",
+   "icon": "sword",
+   "blurb": "Weapon master. Crits and counterattacks.",
+   "sig": "Momentum: On crit: +9% Attack Speed for 5s (max 5 stacks).",
+   "skills": [
+    "Measured Cut | sword | Every 4th attack deals {a}% Power bonus damage.",
+    "Turned Blade | shield:iron:indigo | When hit: {a}% chance to counter for 90% Power damage.",
+    "Changing Guard | up | +{a}% Power for 4s.",
+    "Clean Form | star | +{a}% Crit Chance."
+   ],
+   "pins": [
+    "Master of Arms | greatsword:gold | On crit: attack again (max 1 per second).",
+    "Unbroken Form | star:gold | Deal 60% more damage while above 80% HP."
+   ]
+  },
+  "briarguard": {
+   "cls": "fighter",
+   "name": "Briarguard",
+   "icon": "thorn",
+   "blurb": "Thorns tank. Reflects damage to attackers.",
+   "sig": "Thicker Hide: When hit: +6% Thorns for the rest of combat (max 15 stacks).",
+   "skills": [
+    "Bramble Mail | thorn | Gain Thorns equal to {a}% of your Armor.",
+    "Rootstand | leaf | +{a}% Thorns for 5s.",
+    "Spite | claw:moss | Every 7th hit you take deals {a}% of your Thorns as damage to all enemies.",
+    "Hooked Briars | drop:moss | When hit: apply {a} Bleed to the attacker."
+   ],
+   "pins": [
+    "Heart of Briar | heart:moss | Heal for 50% of the damage your Thorns deal.",
+    "Overgrowth | tree:moss | Every 4s, deal your Thorns as damage to all enemies."
+   ]
+  },
+  "bannerlord": {
+   "cls": "fighter",
+   "name": "Bannerlord",
+   "icon": "banner:blood",
+   "blurb": "Support fighter. Buffs the whole party.",
+   "sig": "Rallying Shout: On taunt: all allies gain +14% Power for 5s.",
+   "skills": [
+    "Red Banner | banner | Allies gain +{a}% Power.",
+    "Drumbeat | coin:leather | Allies gain +{a}% Attack Speed for 5s.",
+    "Rally | arrows | All other allies attack instantly for {a}% damage.",
+    "Iron Banner | shield:rust:gold | Allies gain +{a} Armor and Magic Resist."
+   ],
+   "pins": [
+    "Lead by Example | sword:gold | Your attacks have a 45% chance to make the strongest ally attack too.",
+    "For the Fallen | skull:gold | When an ally dies, all allies gain +60% Power for the rest of combat."
+   ]
+  },
+  "rustbreaker": {
+   "cls": "fighter",
+   "name": "Rustbreaker",
+   "icon": "armour:rust",
+   "blurb": "Armor shredder. Stacks Sunder on enemies.",
+   "sig": "Scavenger: On kill: +12 Armor for the rest of combat (max 6 stacks).",
+   "skills": [
+    "Cracker | mace | Attacks apply {a} Sunder.",
+    "Can Opener | axe:rust | Deal {a}% Power damage to an enemy, ignoring Armor.",
+    "Scrapper | armour:rust | +{a}% damage to sundered enemies.",
+    "Rust Cloud | wave:rust | Apply {a} Sunder to all enemies."
+   ],
+   "pins": [
+    "Ruin | skull:rust | Attacks apply 1 Sunder to all enemies.",
+    "Iron Eater | fang:iron | When an enemy dies: +30% Armor for the rest of combat (max 5 stacks)."
+   ]
+  },
+  "cinderwright": {
+   "cls": "mage",
+   "name": "Cinderwright",
+   "icon": "flame",
+   "blurb": "Fire mage. Stacks Burn and detonates it.",
+   "sig": "Smoulder: Fire damage applies 1 extra Burn.",
+   "skills": [
+    "Kindling | flame | Attacks apply {a} Burn.",
+    "Ash Storm | flames | Deal {a}% Power Fire damage to all enemies.",
+    "Searing | ember | +{a}% Burn damage.",
+    "Combust | sun:fire | Detonate the enemy with the most Burn, dealing {a}% of its remaining Burn damage."
+   ],
+   "pins": [
+    "The Furnace | flames:fire | Your Burns last twice as long.",
+    "Phoenix | wing:fire | Once per combat, survive lethal damage with 60% HP and apply 12 Burn to all enemies."
+   ]
+  },
+  "rimecaller": {
+   "cls": "mage",
+   "name": "Rimecaller",
+   "icon": "snow",
+   "blurb": "Frost mage. Chills, freezes and shatters.",
+   "sig": "Brittle: On freeze: deal 140% Power Frost damage to the target.",
+   "skills": [
+    "Hoarfrost | snow | Attacks apply {a} Chill.",
+    "Ice Lance | shard | Deal {a}% Power Frost damage to an enemy.",
+    "Shatterglass | shard:cyan | +{a}% damage to chilled or frozen enemies.",
+    "Cold Snap | wave:ice | Apply {a} Chill to all enemies."
+   ],
+   "pins": [
+    "Absolute Zero | gem:ice | Enemies freeze at 6 Chill instead of 10.",
+    "Winter's Court | crown:ice | Allies deal 25% more damage to chilled or frozen enemies."
+   ]
+  },
+  "runeblade": {
+   "cls": "mage",
+   "name": "Runeblade",
+   "icon": "sword:cyan:arcane",
+   "blurb": "Spellblade. Melee attacks that deal Magic damage.",
+   "sig": "Battlemage: Gain Attack Speed equal to 25% of your Haste.",
+   "skills": [
+    "Edgecraft | sword:cyan:arcane | Attacks deal {a}% Power bonus Magic damage.",
+    "Spellstep | boot:cyan | Dash to the lowest-HP enemy and deal {a}% Power damage.",
+    "Bladeward | shield:iron:arcane | On cast: gain a {a}% Power shield.",
+    "Mirrorsteel | bolt:arcane | Attacks reduce cooldowns by {a}s."
+   ],
+   "pins": [
+    "Endless Steel | spiral:cyan | Attacks have a 12% chance to reduce cooldowns by 0.6s.",
+    "Nine Runes | gem:arcane | On cast: +12% Attack Speed for the rest of combat (max 9 stacks)."
+   ]
+  },
+  "gravecaller": {
+   "cls": "mage",
+   "name": "Gravecaller",
+   "icon": "skull:bone:arcane",
+   "blurb": "Necromancer. Raises dead enemies as skeletons.",
+   "sig": "Undying Legion: When a summon dies, reduce cooldowns by 1.5s.",
+   "skills": [
+    "Second Chance | skull | When an enemy dies, raise it as a skeleton with {a}% of your stats (max 2).",
+    "Bonecall | bone | Summon a skeleton with {a}% of your stats (max 2).",
+    "Grave Dirt | skull:arcane | +{a}% Summon Strength.",
+    "Soul Reap | scythe:arcane | Deal {a}% Power damage to the lowest-HP enemy."
+   ],
+   "pins": [
+    "Lichdom | crown:bone | +12% damage for each living summon.",
+    "The Whole Churchyard | skull:arcane | Combat start: summon 3 skeletons at 60% stats."
+   ]
+  },
+  "starkeeper": {
+   "cls": "mage",
+   "name": "Starkeeper",
+   "icon": "star:arcane",
+   "blurb": "Arcane mage. Builds Charges, then unloads them.",
+   "sig": "Clear Night: Combat start: gain 4 Charges.",
+   "skills": [
+    "Gather | orb:arcane | Attacks generate 1 Charge. +{a}% damage per Charge.",
+    "Unload | star:arcane | Spend all Charges to deal {a}% Power damage per Charge.",
+    "Deep Well | potion:arcane | +{a} max Charges.",
+    "Overflowing | spark:arcane | On cast: gain {a} Charges."
+   ],
+   "pins": [
+    "Falling Sky | sun:cyan | On spending Charges: deal 130% Power damage to all enemies.",
+    "Endless Sky | moon:bone | Gain 1 Charge every second."
+   ]
+  },
+  "skyrender": {
+   "cls": "mage",
+   "name": "Skyrender",
+   "icon": "bolt",
+   "blurb": "Storm mage. Chain lightning and Shock.",
+   "sig": "Live Wire: On cast: apply 1 Shock to a random enemy.",
+   "skills": [
+    "Arclight | bolt | Attacks chain to another enemy for {a}% Power damage.",
+    "Static | web:cyan | Attacks apply {a} Shock.",
+    "Thunderhead | wave:cyan | Strike random enemies 4 times for {a}% Power damage each.",
+    "Conductor | staff:cyan:gold | +{a}% Shock damage."
+   ],
+   "pins": [
+    "Eye of the Storm | eye:cyan | Every 2s, strike a random enemy for 200% Power damage.",
+    "Overcharged | bolt:gold:cyan | Your Shock applies 2 extra stacks."
+   ]
+  },
+  "hourwright": {
+   "cls": "mage",
+   "name": "Hourwright",
+   "icon": "hourglass",
+   "blurb": "Time mage. Hastes allies and slows enemies.",
+   "sig": "Time Warp: Abilities start combat with 40% of their cooldown done.",
+   "skills": [
+    "Quicken | hourglass | Allies gain +{a}% Attack Speed.",
+    "Drag | chain | Slow all enemies' attacks by {a}% for 5s.",
+    "Rewind | spiral:gold | Reduce all other allies' cooldowns by {a}s.",
+    "Stopped Clock | hourglass:iron | Stun the highest-HP enemy for {a}s."
+   ],
+   "pins": [
+    "The Stopped World | hourglass:ice | Every 15s, stun all enemies for 1.5s.",
+    "An Extra Hour | sun:gold | Allies start combat with 50% of their cooldowns done."
+   ]
+  },
+  "veilstep": {
+   "cls": "assassin",
+   "name": "Veilstep",
+   "icon": "mask",
+   "blurb": "Dodge assassin. Every hit makes him harder to hit, every dodge makes him faster.",
+   "sig": "Wind Dancer: +6% Dodge. On dodge: +9% Attack Speed for 6s (max 5 stacks).",
+   "skills": [
+    "Riposte | sword:ice | On dodge: counter for {a}% Power damage.",
+    "Wind Veil | spiral | Allies gain +{a}% Dodge for 5s.",
+    "Flicker | bolt | Every attack that lands: +{a}% Dodge for 6s (max 10 stacks).",
+    "Glass Dance | shard:cyan | Hit random enemies 5 times for {a}% Power damage each."
+   ],
+   "pins": [
+    "Untouched | feather:gold | On dodge: +6% Power for the rest of combat (max 12 stacks).",
+    "Windwalker | wing:bone | On dodge: attack twice instantly."
+   ]
+  },
+  "nightglass": {
+   "cls": "assassin",
+   "name": "Nightglass",
+   "icon": "moon:arcane",
+   "blurb": "Crit assassin. Single-target burst.",
+   "sig": "Lethal Precision: Each 1% Crit Chance above 50% grants 2.5% Crit Damage.",
+   "skills": [
+    "Cold Read | eye | +{a}% damage to enemies above 80% HP.",
+    "Glass Cut | dagger:cyan | Deal {a}% Power damage to the lowest-HP enemy. Always crits.",
+    "Razorline | claw | +{a}% Crit Damage.",
+    "Patience | hourglass:ice | Each non-crit grants +{a}% Crit Chance until you crit."
+   ],
+   "pins": [
+    "Perfect Glass | gem:bone | On crit: reduce cooldowns by 1.5s (max 2 per second).",
+    "Heartstopper | heart:dark | Execute enemies below 20% HP (bosses: 7%)."
+   ]
+  },
+  "mirewright": {
+   "cls": "assassin",
+   "name": "Mirewright",
+   "icon": "vial",
+   "blurb": "Poison assassin. Stacks damage over time.",
+   "sig": "Toxic Opener: Combat start: apply 5 Poison to a back row enemy.",
+   "skills": [
+    "Tainted Blades | dagger:venom | Attacks apply {a} Poison.",
+    "Fen Bomb | potion:venom | Apply {a} Poison to all enemies.",
+    "Fester | skull:venom | +{a}% Poison damage.",
+    "Rupture | claw:venom | Detonate the enemy with the most Poison, dealing {a}% of its remaining Poison damage."
+   ],
+   "pins": [
+    "The Grey Plague | wave:ash:venom | Every 4s, apply 3 Poison to all enemies.",
+    "Quick Venom | fang:venom | Your Poison can crit at your full Crit Chance."
+   ]
+  },
+  "bloodletter": {
+   "cls": "assassin",
+   "name": "Bloodletter",
+   "icon": "drop",
+   "blurb": "Bleed assassin with Lifesteal.",
+   "sig": "Lacerate: On crit: apply 2 Bleed.",
+   "skills": [
+    "Open Veins | dagger:blood | Attacks apply {a} Bleed.",
+    "Drink Deep | potion:blood | Heal for {a}% of your Bleed damage.",
+    "Red Strike | claw:blood | Deal 90% Power damage to an enemy and apply {a} Bleed.",
+    "Scent of Blood | fang | +{a}% damage to bleeding enemies."
+   ],
+   "pins": [
+    "River of Red | wave:blood:rust | On crit: apply 4 Bleed.",
+    "The Shared Cup | potion:blood | Your Lifesteal also heals the lowest-HP ally for the full amount."
+   ]
+  },
+  "gloamtwin": {
+   "cls": "assassin",
+   "name": "Gloamtwin",
+   "icon": "mask:dark:arcane",
+   "blurb": "Summoner assassin. Fights with shadow clones.",
+   "sig": "Shadow Echo: On dodge: your shadows attack instantly.",
+   "skills": [
+    "Split Self | spiral:arcane | Summon a shadow with {a}% of your stats (max 2). Starts off cooldown.",
+    "Darker Shade | mask:dark:arcane | +{a}% Summon Strength.",
+    "Long Shadow | moon:dark | Your summons gain +{a}% Attack Speed.",
+    "Last Light | spark:arcane | When a summon dies, it explodes for {a}% Power damage to all enemies."
+   ],
+   "pins": [
+    "Total Dusk | moon:arcane:dark | Combat start: summon 3 shadows at 50% stats.",
+    "One and Many | person:arcane | Your shadows' attacks have a 30% chance to make you attack too."
+   ]
+  },
+  "headsman": {
+   "cls": "assassin",
+   "name": "Headsman",
+   "icon": "axe:dark",
+   "blurb": "Executioner. Snowballs off kills.",
+   "sig": "Clean Kill: On kill: gain Stealth for 2s and heal the lowest-HP ally for 110% Power.",
+   "skills": [
+    "Verdict | skull | +{a}% damage to enemies below 35% HP.",
+    "Dropblade | axe:dark | Deal {a}% Power damage to the lowest-HP enemy. On kill: resets its cooldown.",
+    "Executioner | heart:dark | On kill: heal {a}% Max HP.",
+    "Grim Pace | boot:dark | On kill: +{a}% Attack Speed for the rest of combat (max 4 stacks)."
+   ],
+   "pins": [
+    "The Great Blade | axe:gold | Every 8s, deal 540% Power damage to the lowest-HP enemy.",
+    "Mass Grave | skull:dark:blood | When any enemy dies, reset all cooldowns."
+   ]
+  },
+  "powderhand": {
+   "cls": "assassin",
+   "name": "Powderhand",
+   "icon": "ember",
+   "blurb": "Saboteur. AoE bombs and debuffs.",
+   "sig": "Parting Gift: On dodge: deal 40% Power Fire damage to all enemies.",
+   "skills": [
+    "Fuse Bomb | ember | Throw a bomb that explodes after 1.5s, dealing {a}% Power Fire damage to all enemies.",
+    "Smoke Pot | wave:ash | Weaken all enemies for {a}s.",
+    "Scatter Tacks | thorn:iron:iron | Apply {a} Bleed to all enemies.",
+    "Volatile | flame:gold | When an enemy dies, it explodes for {a}% Power damage to all other enemies."
+   ],
+   "pins": [
+    "The Big One | sun:fire | Every 9s, bomb all enemies for 260% Power damage.",
+    "Hot Hands | hand:fire | Fire damage applies 3 Burn."
+   ]
+  },
+  "rainmaker": {
+   "cls": "archer",
+   "name": "Rainmaker",
+   "icon": "arrows",
+   "blurb": "AoE archer. Hits multiple targets.",
+   "sig": "Arrow Storm: Every 10th attack deals 130% Power damage to all enemies.",
+   "skills": [
+    "Forked Shot | arrows | Attacks also hit another enemy for {a}% damage.",
+    "Volley | arrows:cyan | Deal {a}% Power damage to all enemies.",
+    "Thick Quiver | bag | +{a}% damage while 3 or more enemies are alive.",
+    "Arrowstorm | wave:bone | Fire 10 arrows at random enemies for {a}% Power damage each."
+   ],
+   "pins": [
+    "A Hundred Arrows | arrows:gold | Every 6s, fire 10 arrows at random enemies for 90% Power damage each.",
+    "Storm Bow | bow:cyan | Extra arrows deal +70% damage."
+   ]
+  },
+  "needler": {
+   "cls": "archer",
+   "name": "Needler",
+   "icon": "spear",
+   "blurb": "Tank buster. Attack Speed and %HP damage.",
+   "sig": "Armor Piercing: Ignores 30% of Armor.",
+   "skills": [
+    "Pinning Shots | spear | Attacks deal {a}% of the target's Max HP as bonus damage (1/3 against bosses).",
+    "Unravel | armour:rust | Attacks have a {a}% chance to apply Sunder.",
+    "Spool Up | spiral:iron | Each attack grants +{a}% Attack Speed for the rest of combat (max 10 stacks).",
+    "Burst Fire | arrow:gold | Attack {a} extra times."
+   ],
+   "pins": [
+    "Red Barrel | flame:iron | +80% Attack Speed.",
+    "A Hole in the World | spear:arcane | Attacks ignore all Armor and Magic Resist, and deal 0.4% of the target's Max HP as bonus damage."
+   ]
+  },
+  "wildkeeper": {
+   "cls": "archer",
+   "name": "Wildkeeper",
+   "icon": "wolf",
+   "blurb": "Beast tamer. Fights with a pet.",
+   "sig": "Pack Instinct: On crit: your beast attacks instantly.",
+   "skills": [
+    "Companion | wolf | Your beast has {a}% of your stats. Respawns 12s after dying.",
+    "Sic | fang | Your summons attack instantly for {a}% damage.",
+    "Pack Bond | heart:moss | +{a}% damage while your beast is alive.",
+    "Wild Call | moon | Your summons gain +{a}% Attack Speed for 5s."
+   ],
+   "pins": [
+    "Two Beasts | wolf:gold | Choose a second beast. It has 70% stats.",
+    "Apex | crown:gold | +100% beast stats."
+   ]
+  },
+  "moorgunner": {
+   "cls": "archer",
+   "name": "Moorgunner",
+   "icon": "cannon",
+   "blurb": "Artillery. Slow, massive hits.",
+   "sig": "Heavy Artillery: +200% Attack Damage, -50% Attack Speed.",
+   "skills": [
+    "Grapeshot | sun:ash | Attacks splash {a}% of their damage to all other enemies.",
+    "Big Shell | cannon | Deal {a}% Power damage to the highest-HP enemy.",
+    "Heavy Load | bag:iron | +{a}% Attack Damage.",
+    "Concussive | spiral:gold | Attacks have a {a}% chance to stun for 0.8s."
+   ],
+   "pins": [
+    "Old Thunder | bell:iron | Every 3rd attack also deals 320% Power damage to all enemies.",
+    "Field Fortress | tent:iron | Deal 45% more damage from the back row."
+   ]
+  },
+  "snarewright": {
+   "cls": "archer",
+   "name": "Snarewright",
+   "icon": "web",
+   "blurb": "Trapper. Sets traps that punish attackers.",
+   "sig": "Prepared Trap: Combat start: set a trap (260% Power).",
+   "skills": [
+    "Jaw Trap | claw:iron | Set a trap. The next enemy to attack takes {a}% Power damage.",
+    "Frost Trap | web:ice | Set a trap. When it triggers, apply {a} Chill to all enemies.",
+    "Sharper Teeth | tooth | +{a}% trap damage.",
+    "Baited | bag:blood | When a trap triggers, reduce cooldowns by {a}s."
+   ],
+   "pins": [
+    "The Maze | web:gold | Every 3s, set a trap (170% Power).",
+    "Nobody Walks Here | boot:blood | When a trap triggers, attack twice instantly."
+   ]
+  },
+  "longeye": {
+   "cls": "archer",
+   "name": "Longeye",
+   "icon": "target:cyan",
+   "blurb": "Sniper. Marks targets for the party to focus.",
+   "sig": "Held Breath: On cast: gain +16% Crit Chance for 4s.",
+   "skills": [
+    "Hunter's Mark | target:cyan | Mark the highest-HP enemy for {a}s.",
+    "Dead Aim | arrow:cyan | Deal {a}% Power damage to a Marked enemy.",
+    "Called Shot | eye:bone:rust | +{a}% damage to marked enemies.",
+    "Pass It On | spiral:cyan | When a marked enemy dies, all allies gain +{a}% Power for 6s."
+   ],
+   "pins": [
+    "Dead Eye | target:blood | Every 4th attack deals 500% Power bonus damage.",
+    "Huntmaster | wolf:cyan | When a Marked enemy dies, all allies attack instantly."
+   ]
+  },
+  "runeshot": {
+   "cls": "archer",
+   "name": "Runeshot",
+   "icon": "spark",
+   "blurb": "Elemental archer. Triggers reactions.",
+   "sig": "Elemental Surge: On reaction: +5% Power for the rest of combat (max 6 stacks).",
+   "skills": [
+    "Turning Runes | gem | Attacks cycle between applying {a} Burn, Chill and Shock.",
+    "Runeburst | star:cyan | Deal {a}% Power damage to an enemy for each different status on it (min 1).",
+    "Attuned Shaft | staff:fire | +{a}% damage to enemies with any debuff.",
+    "Quick Runes | spark:gold | +{a}% Reaction damage."
+   ],
+   "pins": [
+    "Cataclysm | sun:arcane:fire | +60% Reaction damage.",
+    "Living Script | spiral:arcane:gold | Every 4th attack applies 2 Burn, 2 Chill and 2 Shock to all enemies."
+   ]
+  },
+  "lampwarden": {
+   "cls": "healer",
+   "name": "Lampwarden",
+   "icon": "lantern",
+   "blurb": "Pure healer. High single-target healing.",
+   "sig": "Emergency Light: When an ally drops below 35% HP, reduce cooldowns by 4s.",
+   "skills": [
+    "Kindle | lantern | Every attack heals the lowest-HP ally for {a}% Power.",
+    "Steady Flame | candle | Every 4s, heal all allies for {a}% Power and deal 90% Power Holy damage to all enemies.",
+    "Brighter Lamp | sun:gold | +{a}% healing.",
+    "Close Call | heart:gold | +{a}% healing on allies below 35% HP."
+   ],
+   "pins": [
+    "Everlight | sun:bone | Allies regenerate 1.2% Max HP per second.",
+    "A Small Miracle | star:bone | Every 9s, heal all allies for 16% Max HP."
+   ]
+  },
+  "shellbinder": {
+   "cls": "healer",
+   "name": "Shellbinder",
+   "icon": "shield:gold:cyan",
+   "blurb": "Shield support.",
+   "sig": "Opening Shell: Combat start: shield all allies for 90% Power and deal 200% Power Holy damage to all enemies.",
+   "skills": [
+    "Shellsong | shield:gold:cyan | Shield all allies and deal Holy damage to all enemies for {a}% Power.",
+    "Hard Shell | gem:gold | +{a}% shielding.",
+    "Last Shell | shield:bone:gold | When an ally drops below 35% HP, shield them for {a}% Power.",
+    "Sharp Shell | thorn:gold | Shielded allies deal +{a}% damage."
+   ],
+   "pins": [
+    "Unbreaking | shield:gold:bone | Every 5s, shield all allies for 60% Power.",
+    "Shards Everywhere | spark:cyan | When your shield on an ally breaks, they attack twice instantly."
+   ]
+  },
+  "dawnbringer": {
+   "cls": "healer",
+   "name": "Dawnbringer",
+   "icon": "sun",
+   "blurb": "Offensive healer. Deals Holy damage.",
+   "sig": "Radiance: On heal: deal 45% Power Holy damage to a random enemy.",
+   "skills": [
+    "Dawnlance | spear:gold | Deal {a}% Power Holy damage to an enemy.",
+    "Sunbrand | sun | +{a}% Holy damage.",
+    "Radiance | sun:bone | Deal {a}% Power Holy damage to all enemies.",
+    "Zeal | heart:cyan | Heal the lowest-HP ally for {a}% of the damage you deal."
+   ],
+   "pins": [
+    "A Second Sun | sun:fire:gold | Every 4s deal 110% Power Holy damage to all enemies.",
+    "Light Incarnate | person:gold | Heal the lowest-HP ally for 25% of the damage you deal."
+   ]
+  },
+  "stonespeaker": {
+   "cls": "healer",
+   "name": "Stonespeaker",
+   "icon": "totem",
+   "blurb": "Totem shaman.",
+   "sig": "Totem Mastery: +1 max of each totem.",
+   "skills": [
+    "Ember Totem | totem:fire | Place a totem that deals {a}% Power Fire damage to a random enemy every 1.5s.",
+    "Mending Totem | totem:moss | Place a totem that heals all allies for {a}% Power every 2s.",
+    "Ward Totem | totem:stone | Place a totem with {a}% of your HP that Taunts enemies.",
+    "Deep Carving | axe:wood | +{a}% Totem Strength."
+   ],
+   "pins": [
+    "The Standing Stones | totem:gold | +60% Totem Strength.",
+    "Ring of Stones | ring:bone | Combat start: place an Ember Totem, a Mending Totem and a Ward Totem."
+   ]
+  },
+  "greenhand": {
+   "cls": "healer",
+   "name": "Greenhand",
+   "icon": "leaf",
+   "blurb": "Druid. Healing over time.",
+   "sig": "Evergreen: Your heals also apply 1 Regrowth.",
+   "skills": [
+    "Regrow | leaf | On cast: apply {a} Regrowth to the lowest-HP ally.",
+    "Spring Rain | wave:moss | Apply {a} Regrowth to all allies. Deal 150% Power damage to all enemies.",
+    "Rich Soil | plus:moss | +{a}% Regrowth.",
+    "Barkskin | armour:wood:moss | Allies with Regrowth take {a}% less damage."
+   ],
+   "pins": [
+    "The World Tree | tree:gold | Every 4s, apply 3 Regrowth to all allies.",
+    "Harvest Home | wheat:gold | Your Regrowth applies 3 extra stacks."
+   ]
+  },
+  "veinpriest": {
+   "cls": "healer",
+   "name": "Veinpriest",
+   "icon": "heart:blood",
+   "blurb": "Blood healer. Spends HP to power up.",
+   "sig": "Battle Scars: On spending HP: +9% Power for 8s (max 4 stacks).",
+   "skills": [
+    "Give Blood | heart:blood | Spend 5% HP to shield the lowest-HP ally for {a}% Power.",
+    "Tithe | drop:gold | Heal the lowest-HP ally for {a}% of the damage you deal.",
+    "Crimson Pact | scroll:bone:blood | Spend 8% HP. All allies gain +{a}% Power for 5s.",
+    "Red Theft | claw:blood | Deal {a}% Power damage to an enemy. Heal for 50% of the damage."
+   ],
+   "pins": [
+    "Red Communion | potion:blood:gold | On spending HP: heal all allies for 45% Power.",
+    "Heart in a Box | chest:blood | Once per combat, survive lethal damage at full HP."
+   ]
+  },
+  "fateseer": {
+   "cls": "healer",
+   "name": "Fateseer",
+   "icon": "eye:bone:arcane",
+   "blurb": "Seer. Saves allies from lethal damage.",
+   "sig": "Cheat Fate: Once per combat, revive the first ally that dies with 10% HP.",
+   "skills": [
+    "Foretold | eye:bone:arcane | Once per combat, each ally survives lethal damage with {a}% HP.",
+    "Clear Sight | spark:bone | Cleanse allies and grant +{a}% Haste for 5s. Deal 70% Power Holy damage to all enemies.",
+    "Warding Omen | moon:bone | The lowest-HP ally takes {a}% less damage for 3s.",
+    "Read the Palm | hand:bone | When an ally drops below 35% HP, heal them for {a}% Power."
+   ],
+   "pins": [
+    "Death, Denied | skull:gold:arcane | Once per combat, revive the first ally that dies with 30% HP.",
+    "All the Threads | chain:gold | Allies take 8% less damage."
+   ]
+  }
+ },
+ "foes": {
+  "hound": {
+   "name": "Cinder Hound",
+   "look": "hound",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "husk": {
+   "name": "Mill Husk",
+   "look": "husk",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "crow": {
+   "name": "Bonepicker",
+   "look": "crow",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "tarback": {
+   "name": "Tarback",
+   "look": "tarback",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "ashwife": {
+   "name": "Ashwife",
+   "look": "ashwife",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "cinderling": {
+   "name": "Cinderling",
+   "look": "cinderling",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "rustknight": {
+   "name": "Rust Knight",
+   "look": "rustknight",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "acolyte": {
+   "name": "Drowned Acolyte",
+   "look": "acolyte",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "bellcrab": {
+   "name": "Bell Crab",
+   "look": "bellcrab",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "eel": {
+   "name": "Lantern Eel",
+   "look": "eel",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "choir": {
+   "name": "Choir of Three",
+   "look": "choir",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "waxsaint": {
+   "name": "Wax Saint",
+   "look": "waxsaint",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "anchor": {
+   "name": "Anchor Brute",
+   "look": "anchor",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "tallow": {
+   "name": "Tallow Mite",
+   "look": "candle",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "grafted": {
+   "name": "Grafted Man",
+   "look": "grafted",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "petalwing": {
+   "name": "Petalwing",
+   "look": "petalwing",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "heron": {
+   "name": "Hollow Heron",
+   "look": "heron",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "hivekeeper": {
+   "name": "Hivekeeper",
+   "look": "hivekeeper",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "sapwitch": {
+   "name": "Sapwitch",
+   "look": "sapwitch",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "glassstag": {
+   "name": "Glass Stag",
+   "look": "glassstag",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "grist": {
+   "name": "Old Grist",
+   "look": "grist",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "chaff": {
+   "name": "Sister Chaff",
+   "look": "chaff",
+   "role": "back",
+   "boss": 1,
+   "ranged": 0
+  },
+  "abbess": {
+   "name": "Abbess Undertow",
+   "look": "abbess",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  },
+  "rootking": {
+   "name": "The Rootbound King",
+   "look": "rootking",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "drummer": {
+   "name": "Ash Drummer",
+   "look": "drummer",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "digger": {
+   "name": "Gravedigger",
+   "look": "digger",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "powder": {
+   "name": "Powder Imp",
+   "look": "powder",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "siren": {
+   "name": "Drowned Siren",
+   "look": "siren",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "mound": {
+   "name": "Tallow Mound",
+   "look": "mound",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "spinecrab": {
+   "name": "Spine Crab",
+   "look": "spinecrab",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "stalker": {
+   "name": "Bark Stalker",
+   "look": "stalker",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "warden": {
+   "name": "Orchard Warden",
+   "look": "warden",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "rotpod": {
+   "name": "Rot Pod",
+   "look": "rotpod",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "reaper": {
+   "name": "The Gleaner",
+   "look": "reaper",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "emptysaint": {
+   "name": "Empty Saint",
+   "look": "emptysaint",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "colossus": {
+   "name": "Hollow Colossus",
+   "look": "colossus",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "houndmother": {
+   "name": "The Hound Mother",
+   "look": "houndmother",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "choirmaster": {
+   "name": "The Choirmaster",
+   "look": "choirmaster",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  },
+  "palestag": {
+   "name": "The Pale Stag",
+   "look": "palestag",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "miller": {
+   "name": "The Miller",
+   "look": "rootking",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "raker": {
+   "name": "Salt Raker",
+   "look": "raker",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "saltflea": {
+   "name": "Salt Flea",
+   "look": "saltflea",
+   "role": "back",
+   "boss": 0,
+   "ranged": 0
+  },
+  "saltcrab": {
+   "name": "Crust Crawler",
+   "look": "saltcrab",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "pelican": {
+   "name": "Ballast Pelican",
+   "look": "pelican",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "brinewidow": {
+   "name": "Brine Widow",
+   "look": "brinewidow",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "wreck": {
+   "name": "Walking Wreck",
+   "look": "wreck",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "leviathan": {
+   "name": "The Beached Leviathan",
+   "look": "leviathan",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "cogling": {
+   "name": "Cogling",
+   "look": "cogling",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "stoker": {
+   "name": "Boiler Man",
+   "look": "stoker",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "millgolem": {
+   "name": "Millstone",
+   "look": "millgolem",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "beltspider": {
+   "name": "Belt Spider",
+   "look": "beltspider",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "oilpriest": {
+   "name": "Oil Priest",
+   "look": "oilpriest",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "ramrod": {
+   "name": "Ramrod",
+   "look": "ramrod",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "motherwheel": {
+   "name": "The Mother Wheel",
+   "look": "motherwheel",
+   "role": "front",
+   "boss": 1,
+   "ranged": 0
+  },
+  "shardling": {
+   "name": "Shardling",
+   "look": "shardling",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "mooncalf": {
+   "name": "Mooncalf",
+   "look": "mooncalf",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "stargazer": {
+   "name": "Star Gazer",
+   "look": "stargazer",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "floater": {
+   "name": "The Weightless",
+   "look": "floater",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "craterback": {
+   "name": "Craterback",
+   "look": "craterback",
+   "role": "front",
+   "boss": 0,
+   "ranged": 0
+  },
+  "eclipser": {
+   "name": "Eclipse Priest",
+   "look": "eclipser",
+   "role": "back",
+   "boss": 0,
+   "ranged": 1
+  },
+  "moonheart": {
+   "name": "The Heart of the Moon",
+   "look": "moonheart",
+   "role": "front",
+   "boss": 1,
+   "ranged": 1
+  }
+ },
+ "regions": {
+  "moor": {
+   "name": "The Ashen Moor",
+   "bg": "moor",
+   "foes": [
+    "hound",
+    "husk",
+    "crow",
+    "tarback",
+    "ashwife",
+    "cinderling",
+    "rustknight",
+    "drummer",
+    "digger",
+    "powder"
+   ],
+   "elites": [
+    "rustknight",
+    "tarback",
+    "ashwife",
+    "digger"
+   ],
+   "boss": [
+    "grist",
+    "chaff"
+   ],
+   "lairs": [
+    [
+     "grist",
+     "chaff"
+    ],
+    [
+     "houndmother"
+    ]
+   ],
+   "text": "Burnt fields under a broken moon."
+  },
+  "chapel": {
+   "name": "The Drowned Chapel",
+   "bg": "chapel",
+   "foes": [
+    "tallow",
+    "acolyte",
+    "bellcrab",
+    "eel",
+    "choir",
+    "waxsaint",
+    "anchor",
+    "siren",
+    "mound",
+    "spinecrab"
+   ],
+   "elites": [
+    "anchor",
+    "bellcrab",
+    "choir",
+    "spinecrab",
+    "siren"
+   ],
+   "boss": [
+    "abbess"
+   ],
+   "lairs": [
+    [
+     "abbess"
+    ],
+    [
+     "choirmaster"
+    ]
+   ],
+   "text": "A sunken chapel full of the drowned."
+  },
+  "orchard": {
+   "name": "The White Orchard",
+   "bg": "orchard",
+   "foes": [
+    "grafted",
+    "petalwing",
+    "heron",
+    "hivekeeper",
+    "sapwitch",
+    "glassstag",
+    "stalker",
+    "warden",
+    "rotpod"
+   ],
+   "elites": [
+    "glassstag",
+    "grafted",
+    "sapwitch",
+    "stalker",
+    "warden"
+   ],
+   "boss": [
+    "rootking"
+   ],
+   "lairs": [
+    [
+     "rootking"
+    ],
+    [
+     "palestag"
+    ]
+   ],
+   "text": "A dead orchard in full bloom."
+  },
+  "salt": {
+   "name": "The Salt Flats",
+   "bg": "salt",
+   "foes": [
+    "raker",
+    "saltflea",
+    "saltcrab",
+    "pelican",
+    "brinewidow",
+    "wreck",
+    "crow",
+    "powder"
+   ],
+   "elites": [
+    "saltcrab",
+    "wreck",
+    "pelican",
+    "brinewidow"
+   ],
+   "boss": [
+    "leviathan"
+   ],
+   "lairs": [
+    [
+     "leviathan"
+    ]
+   ],
+   "text": "The sea left in one night. Everything in it had to learn to walk."
+  },
+  "undermill": {
+   "name": "The Undermill",
+   "bg": "undermill",
+   "foes": [
+    "cogling",
+    "stoker",
+    "millgolem",
+    "beltspider",
+    "oilpriest",
+    "ramrod",
+    "rustknight",
+    "powder"
+   ],
+   "elites": [
+    "millgolem",
+    "ramrod",
+    "stoker",
+    "beltspider"
+   ],
+   "boss": [
+    "motherwheel"
+   ],
+   "lairs": [
+    [
+     "motherwheel"
+    ]
+   ],
+   "text": "Under the moor the wheels have never stopped. Now you know what they were for."
+  },
+  "fallen": {
+   "name": "The Fallen Moon",
+   "bg": "fallen",
+   "foes": [
+    "shardling",
+    "mooncalf",
+    "stargazer",
+    "floater",
+    "craterback",
+    "eclipser",
+    "glassstag",
+    "petalwing"
+   ],
+   "elites": [
+    "stargazer",
+    "floater",
+    "craterback",
+    "eclipser"
+   ],
+   "boss": [
+    "moonheart"
+   ],
+   "lairs": [
+    [
+     "moonheart"
+    ]
+   ],
+   "text": "This is where the missing piece came down. The ground has not made up its mind since."
+  }
+ },
+ "bonds": [
+  [
+   "Thread the Gate",
+   "spear",
+   [
+    "gatewarden",
+    "needler"
+   ]
+  ],
+  [
+   "Walking Fortress",
+   "shield:gold",
+   [
+    "gatewarden",
+    "shellbinder"
+   ]
+  ],
+  [
+   "Gather and Burn",
+   "flames",
+   [
+    "gatewarden",
+    "cinderwright"
+   ]
+  ],
+  [
+   "One Artery",
+   "heart:blood",
+   [
+    "bloodreaver",
+    "veinpriest"
+   ]
+  ],
+  [
+   "Red Brothers",
+   "drop",
+   [
+    "bloodreaver",
+    "bloodletter"
+   ]
+  ],
+  [
+   "Cheated Twice",
+   "eye:blood",
+   [
+    "bloodreaver",
+    "fateseer"
+   ]
+  ],
+  [
+   "Thunder and Bell",
+   "bell:cyan",
+   [
+    "bellbreaker",
+    "skyrender"
+   ]
+  ],
+  [
+   "Hold Still, Fire",
+   "cannon",
+   [
+    "bellbreaker",
+    "moorgunner"
+   ]
+  ],
+  [
+   "Cold Iron",
+   "bell:ice",
+   [
+    "bellbreaker",
+    "rimecaller"
+   ]
+  ],
+  [
+   "Called to Prayer",
+   "sun",
+   [
+    "bellbreaker",
+    "dawnbringer"
+   ]
+  ],
+  [
+   "Drill Sergeant",
+   "sword",
+   [
+    "swordhand",
+    "bannerlord"
+   ]
+  ],
+  [
+   "Two Schools",
+   "sword:arcane",
+   [
+    "swordhand",
+    "runeblade"
+   ]
+  ],
+  [
+   "Measured Cruelty",
+   "claw",
+   [
+    "swordhand",
+    "nightglass"
+   ]
+  ],
+  [
+   "Living Hedge",
+   "thorn:venom",
+   [
+    "briarguard",
+    "greenhand"
+   ]
+  ],
+  [
+   "Hedge Gate",
+   "banner:moss",
+   [
+    "briarguard",
+    "gatewarden"
+   ]
+  ],
+  [
+   "Red Briars",
+   "thorn:blood",
+   [
+    "briarguard",
+    "bloodletter"
+   ]
+  ],
+  [
+   "Full Volley",
+   "arrows:gold",
+   [
+    "bannerlord",
+    "rainmaker"
+   ]
+  ],
+  [
+   "Pack March",
+   "wolf:bone",
+   [
+    "bannerlord",
+    "wildkeeper"
+   ]
+  ],
+  [
+   "Loose Rivets",
+   "armour:rust",
+   [
+    "rustbreaker",
+    "needler"
+   ]
+  ],
+  [
+   "Breach",
+   "cannon:rust",
+   [
+    "rustbreaker",
+    "moorgunner"
+   ]
+  ],
+  [
+   "No Helmet",
+   "axe:rust",
+   [
+    "rustbreaker",
+    "headsman"
+   ]
+  ],
+  [
+   "Fen Gas",
+   "flame:venom",
+   [
+    "cinderwright",
+    "mirewright"
+   ]
+  ],
+  [
+   "Powder Store",
+   "ember:gold",
+   [
+    "cinderwright",
+    "powderhand"
+   ]
+  ],
+  [
+   "Hot Shot",
+   "cannon:fire",
+   [
+    "cinderwright",
+    "moorgunner"
+   ]
+  ],
+  [
+   "Glass and Ice",
+   "shard",
+   [
+    "rimecaller",
+    "nightglass"
+   ]
+  ],
+  [
+   "Winter Storm",
+   "snow:cyan",
+   [
+    "rimecaller",
+    "skyrender"
+   ]
+  ],
+  [
+   "Thin Ice",
+   "web:ice",
+   [
+    "rimecaller",
+    "snarewright"
+   ]
+  ],
+  [
+   "Armoured Word",
+   "shield:arcane:gold",
+   [
+    "runeblade",
+    "shellbinder"
+   ]
+  ],
+  [
+   "Quick Steel",
+   "sword:gold",
+   [
+    "runeblade",
+    "hourwright"
+   ]
+  ],
+  [
+   "Old Ground",
+   "totem:bone",
+   [
+    "gravecaller",
+    "stonespeaker"
+   ]
+  ],
+  [
+   "Steady Work",
+   "skull",
+   [
+    "gravecaller",
+    "headsman"
+   ]
+  ],
+  [
+   "Cold Company",
+   "mask:arcane",
+   [
+    "gravecaller",
+    "gloamtwin"
+   ]
+  ],
+  [
+   "Long Night",
+   "star:arcane",
+   [
+    "starkeeper",
+    "hourwright"
+   ]
+  ],
+  [
+   "Aurora",
+   "wave:arcane",
+   [
+    "starkeeper",
+    "skyrender"
+   ]
+  ],
+  [
+   "Written Above",
+   "scroll:arcane",
+   [
+    "starkeeper",
+    "fateseer"
+   ]
+  ],
+  [
+   "Lightning Rod",
+   "bolt:gold",
+   [
+    "skyrender",
+    "runeshot"
+   ]
+  ],
+  [
+   "Clockwork",
+   "gear:gold",
+   [
+    "hourwright",
+    "needler"
+   ]
+  ],
+  [
+   "Toxic Opener",
+   "dagger:venom",
+   [
+    "veilstep",
+    "mirewright"
+   ]
+  ],
+  [
+   "Hall of Mirrors",
+   "mask:cyan",
+   [
+    "veilstep",
+    "gloamtwin"
+   ]
+  ],
+  [
+   "Not This Time",
+   "wing:arcane",
+   [
+    "veilstep",
+    "fateseer"
+   ]
+  ],
+  [
+   "Named and Numbered",
+   "target:cyan",
+   [
+    "nightglass",
+    "longeye"
+   ]
+  ],
+  [
+   "Kept Secret",
+   "moon:gold",
+   [
+    "nightglass",
+    "lampwarden"
+   ]
+  ],
+  [
+   "Open Sores",
+   "drop:venom",
+   [
+    "mirewright",
+    "bloodletter"
+   ]
+  ],
+  [
+   "Bad Garden",
+   "leaf:venom",
+   [
+    "mirewright",
+    "greenhand"
+   ]
+  ],
+  [
+   "Many Holes",
+   "spear:blood",
+   [
+    "bloodletter",
+    "needler"
+   ]
+  ],
+  [
+   "Blood Tax",
+   "potion:blood",
+   [
+    "bloodletter",
+    "veinpriest"
+   ]
+  ],
+  [
+   "Extra Shadows",
+   "wolf:dark",
+   [
+    "gloamtwin",
+    "wildkeeper"
+   ]
+  ],
+  [
+   "Warrant",
+   "scroll:bone:blood",
+   [
+    "headsman",
+    "longeye"
+   ]
+  ],
+  [
+   "Low Hanging",
+   "arrows:blood",
+   [
+    "headsman",
+    "rainmaker"
+   ]
+  ],
+  [
+   "Trip Wire",
+   "web:fire",
+   [
+    "powderhand",
+    "snarewright"
+   ]
+  ],
+  [
+   "Chemists",
+   "potion:venom",
+   [
+    "powderhand",
+    "mirewright"
+   ]
+  ],
+  [
+   "Prism",
+   "gem",
+   [
+    "rainmaker",
+    "runeshot"
+   ]
+  ],
+  [
+   "Kennel Garden",
+   "leaf",
+   [
+    "wildkeeper",
+    "greenhand"
+   ]
+  ],
+  [
+   "Hunt as One",
+   "eye:moss",
+   [
+    "wildkeeper",
+    "longeye"
+   ]
+  ],
+  [
+   "Lit Target",
+   "sun:cyan",
+   [
+    "longeye",
+    "dawnbringer"
+   ]
+  ],
+  [
+   "Warm Rain",
+   "wave:moss",
+   [
+    "lampwarden",
+    "greenhand"
+   ]
+  ],
+  [
+   "Soft Landing",
+   "shield:arcane",
+   [
+    "shellbinder",
+    "fateseer"
+   ]
+  ],
+  [
+   "Scoured",
+   "sun:rust",
+   [
+    "dawnbringer",
+    "rustbreaker"
+   ]
+  ],
+  [
+   "Old Stones",
+   "totem:stone",
+   [
+    "stonespeaker",
+    "gatewarden"
+   ]
+  ],
+  [
+   "Burning Idol",
+   "totem:fire",
+   [
+    "stonespeaker",
+    "cinderwright"
+   ]
+  ]
+ ],
+ "keep": [
+  [
+   "biscuit",
+   "Tin of Biscuits",
+   "bag:straw",
+   "+8% Max HP."
+  ],
+  [
+   "redthread",
+   "Scarlet Ribbon",
+   "drop",
+   "+4% Lifesteal."
+  ],
+  [
+   "whistle",
+   "Tin Whistle",
+   "bone",
+   "+14% Attack Speed."
+  ],
+  [
+   "almanac",
+   "Old Almanac",
+   "book",
+   "+7% Haste."
+  ],
+  [
+   "nails",
+   "Pocket of Nails",
+   "thorn:iron:iron",
+   "Gain Thorns equal to 15% of your Armor."
+  ],
+  [
+   "thimble",
+   "Silver Thimble",
+   "thimble",
+   "+8 Armor."
+  ],
+  [
+   "bluebead",
+   "Blue Bead",
+   "gem",
+   "+8 Magic Resist."
+  ],
+  [
+   "dice",
+   "Loaded Die",
+   "die",
+   "+5% Crit Chance."
+  ],
+  [
+   "clover",
+   "Black Clover",
+   "leaf",
+   "+4% Dodge."
+  ],
+  [
+   "pipe",
+   "Father's Pipe",
+   "pipe",
+   "+8% HP recovered after combat."
+  ],
+  [
+   "purse",
+   "Bottomless Purse",
+   "coins",
+   "+30% gold from combat."
+  ],
+  [
+   "stormlantern",
+   "Storm Lantern",
+   "lantern",
+   "Combat start: all allies gain a shield worth 8% Max HP."
+  ],
+  [
+   "frogjar",
+   "Jar of Frogs",
+   "vial",
+   "+20% Poison damage."
+  ],
+  [
+   "matches",
+   "Box of Matches",
+   "flame",
+   "+20% Burn damage."
+  ],
+  [
+   "icicle",
+   "Unmelting Icicle",
+   "shard",
+   "Attacks have a 12% chance to apply 1 Chill."
+  ],
+  [
+   "rustyknife",
+   "Rusty Knife",
+   "dagger:rust",
+   "+20% Bleed damage."
+  ],
+  [
+   "whetstone",
+   "Good Whetstone",
+   "sword",
+   "+5% Power."
+  ],
+  [
+   "diary",
+   "Unfinished Diary",
+   "scroll",
+   "+12% XP."
+  ],
+  [
+   "locket",
+   "Shared Locket",
+   "amulet",
+   "When an ally dies, heal all other allies for 15% Max HP."
+  ],
+  [
+   "hammer",
+   "Small Hammer",
+   "mace",
+   "Upgrades cost 50% less."
+  ],
+  [
+   "weights",
+   "False Weights",
+   "scales",
+   "Shop prices -25%."
+  ],
+  [
+   "wolfpelt",
+   "Wolf Pelt",
+   "wolf",
+   "+12% Execute Damage."
+  ],
+  [
+   "bread",
+   "Blessed Bread",
+   "candle",
+   "+14% healing."
+  ],
+  [
+   "marble",
+   "Cloudy Marble",
+   "orb:cyan",
+   "Abilities have an 8% chance to cast twice."
+  ],
+  [
+   "doll",
+   "Rag Doll",
+   "person",
+   "+15% Summon Strength."
+  ],
+  [
+   "tuningrod",
+   "Copper Rod",
+   "bolt:gold",
+   "+25% Shock damage."
+  ],
+  [
+   "snowglobe",
+   "Snow Globe",
+   "snow",
+   "+12% damage to chilled enemies."
+  ],
+  [
+   "prismshard",
+   "Window Shard",
+   "spark:gold",
+   "+35% reaction damage."
+  ],
+  [
+   "bellrope",
+   "Bell Rope",
+   "bell",
+   "+18% damage to stunned enemies."
+  ],
+  [
+   "canlid",
+   "Can Lid",
+   "armour:rust",
+   "+12% damage to sundered enemies."
+  ],
+  [
+   "gatepin",
+   "Hinge Pin",
+   "banner",
+   "+10% damage while an ally taunts."
+  ],
+  [
+   "blackglove",
+   "Black Glove",
+   "glove:dark",
+   "On dodge: reduce cooldowns by 0.4s."
+  ],
+  [
+   "mothwing",
+   "Moth Wing",
+   "wing",
+   "Combat start: all allies gain Stealth for 1s and +25% Power for 6s."
+  ],
+  [
+   "tally",
+   "Tally Stick",
+   "skull:bone",
+   "On kill: +6% Power for the rest of combat (max 3 stacks)."
+  ],
+  [
+   "chalk",
+   "Blue Chalk",
+   "target:cyan",
+   "+10% damage to marked enemies."
+  ],
+  [
+   "dogbiscuit",
+   "Dog Biscuit",
+   "bone",
+   "Summons gain +15% Attack Speed."
+  ],
+  [
+   "spring",
+   "Spare Spring",
+   "gear",
+   "+30% trap damage."
+  ],
+  [
+   "seedpacket",
+   "Seed Packet",
+   "leaf:venom",
+   "+20% Regrowth."
+  ],
+  [
+   "sunflower",
+   "Dried Sunflower",
+   "sun",
+   "+15% Holy damage."
+  ],
+  [
+   "pebble",
+   "Carved Pebble",
+   "totem:stone",
+   "+20% Totem Strength."
+  ],
+  [
+   "eggshell",
+   "Eggshell",
+   "shield:bone:gold",
+   "Allies deal +8% damage while shielded."
+  ]
+ ],
+ "items": [
+  [
+   "Nicked Sword",
+   "weapon",
+   "sword",
+   0
+  ],
+  [
+   "Miller's Falchion",
+   "weapon",
+   "sword:rust",
+   0
+  ],
+  [
+   "Long Claymore",
+   "weapon",
+   "greatsword",
+   0
+  ],
+  [
+   "Tithe Cleaver",
+   "weapon",
+   "axe",
+   0
+  ],
+  [
+   "Splitting Axe",
+   "weapon",
+   "axe:rust",
+   0
+  ],
+  [
+   "Hooked Axe",
+   "weapon",
+   "axe:bone",
+   0
+  ],
+  [
+   "Grave Maul",
+   "weapon",
+   "mace",
+   0
+  ],
+  [
+   "Bell Clapper",
+   "weapon",
+   "mace:gold",
+   0
+  ],
+  [
+   "Toll Flail",
+   "weapon",
+   "mace:rust",
+   0
+  ],
+  [
+   "Oak Board",
+   "weapon",
+   "shield:wood:iron",
+   0
+  ],
+  [
+   "Toll Shield",
+   "weapon",
+   "shield",
+   0
+  ],
+  [
+   "Spiked Board",
+   "weapon",
+   "shield:iron:moss",
+   0
+  ],
+  [
+   "Gate Door",
+   "weapon",
+   "shield:stone:wood",
+   0
+  ],
+  [
+   "Bone Shiv",
+   "weapon",
+   "dagger:bone",
+   0
+  ],
+  [
+   "Paired Knives",
+   "weapon",
+   "daggers",
+   0
+  ],
+  [
+   "Fen Knife",
+   "weapon",
+   "dagger:venom",
+   0
+  ],
+  [
+   "Rat Claws",
+   "weapon",
+   "claw:iron",
+   0
+  ],
+  [
+   "Roof Claws",
+   "weapon",
+   "claw:bone",
+   0
+  ],
+  [
+   "Meat Hooks",
+   "weapon",
+   "claw:rust",
+   0
+  ],
+  [
+   "Ashwood Staff",
+   "weapon",
+   "staff:ash",
+   0
+  ],
+  [
+   "Coldstone Staff",
+   "weapon",
+   "staff:ice",
+   0
+  ],
+  [
+   "Lamp Staff",
+   "weapon",
+   "staff:gold",
+   0
+  ],
+  [
+   "Gravecrook",
+   "weapon",
+   "sickle:bone:bone",
+   0
+  ],
+  [
+   "Glass Orb",
+   "weapon",
+   "orb:cyan",
+   0
+  ],
+  [
+   "Ember Orb",
+   "weapon",
+   "orb:fire",
+   0
+  ],
+  [
+   "Storm Jar",
+   "weapon",
+   "orb:ice",
+   0
+  ],
+  [
+   "Yew Bow",
+   "weapon",
+   "bow",
+   0
+  ],
+  [
+   "Longbow",
+   "weapon",
+   "bow:leather",
+   0
+  ],
+  [
+   "Horn Bow",
+   "weapon",
+   "bow:bone",
+   0
+  ],
+  [
+   "Latch Bow",
+   "weapon",
+   "crossbow",
+   0
+  ],
+  [
+   "Repeater",
+   "weapon",
+   "crossbow:iron",
+   0
+  ],
+  [
+   "Warden's Crossbow",
+   "weapon",
+   "crossbow:moss",
+   0
+  ],
+  [
+   "Hand Gonne",
+   "weapon",
+   "cannon",
+   0
+  ],
+  [
+   "Bellmouth",
+   "weapon",
+   "cannon:gold",
+   0
+  ],
+  [
+   "Soot Gun",
+   "weapon",
+   "cannon:rust",
+   0
+  ],
+  [
+   "Tin Censer",
+   "weapon",
+   "censer",
+   0
+  ],
+  [
+   "Shell Censer",
+   "weapon",
+   "censer:bone",
+   0
+  ],
+  [
+   "Sun Censer",
+   "weapon",
+   "censer:gold",
+   0
+  ],
+  [
+   "Carved Rod",
+   "weapon",
+   "totemrod",
+   0
+  ],
+  [
+   "Green Rod",
+   "weapon",
+   "totemrod:moss",
+   0
+  ],
+  [
+   "Bone Rod",
+   "weapon",
+   "totemrod:bone",
+   0
+  ],
+  [
+   "Quilted Coat",
+   "armour",
+   "armour:linen:leather",
+   0
+  ],
+  [
+   "Boiled Hide",
+   "armour",
+   "armour:leather",
+   0
+  ],
+  [
+   "Rust Scale",
+   "armour",
+   "armour:rust",
+   0
+  ],
+  [
+   "Toll Plate",
+   "armour",
+   "armour",
+   0
+  ],
+  [
+   "Spiked Plate",
+   "armour",
+   "armour:iron:rust",
+   0
+  ],
+  [
+   "Moss Cloak",
+   "armour",
+   "cloak",
+   0
+  ],
+  [
+   "Shade Cloak",
+   "armour",
+   "cloak:indigo",
+   0
+  ],
+  [
+   "Pale Vestment",
+   "armour",
+   "robe:bone",
+   0
+  ],
+  [
+   "Scholar's Robe",
+   "armour",
+   "robe",
+   0
+  ],
+  [
+   "Singed Robe",
+   "armour",
+   "robe:rust:fire",
+   0
+  ],
+  [
+   "Tideskin",
+   "armour",
+   "armour:eel",
+   0
+  ],
+  [
+   "Old Wall Helm",
+   "armour",
+   "helm",
+   0
+  ],
+  [
+   "Quiet Cowl",
+   "armour",
+   "hood",
+   0
+  ],
+  [
+   "Trapper's Coat",
+   "armour",
+   "armour:moss",
+   0
+  ],
+  [
+   "Rib Vest",
+   "armour",
+   "armour:bone",
+   0
+  ],
+  [
+   "Copper Ring",
+   "trinket",
+   "ring:rust:bone",
+   0
+  ],
+  [
+   "Brawler's Glove",
+   "trinket",
+   "glove",
+   0
+  ],
+  [
+   "Hare Loop",
+   "trinket",
+   "ring:gold:moss",
+   0
+  ],
+  [
+   "Glass Eye",
+   "trinket",
+   "eye",
+   0
+  ],
+  [
+   "Wolf Tooth",
+   "trinket",
+   "tooth",
+   0
+  ],
+  [
+   "Leech Stone",
+   "trinket",
+   "gem:blood",
+   0
+  ],
+  [
+   "Hour Charm",
+   "trinket",
+   "hourglass",
+   0
+  ],
+  [
+   "Rook Feather",
+   "trinket",
+   "feather:indigo",
+   0
+  ],
+  [
+   "Saint's Knuckle",
+   "trinket",
+   "bone",
+   0
+  ],
+  [
+   "Shell Charm",
+   "trinket",
+   "gem:gold",
+   0
+  ],
+  [
+   "Venom Sac",
+   "trinket",
+   "vial",
+   0
+  ],
+  [
+   "Live Coal",
+   "trinket",
+   "ember",
+   0
+  ],
+  [
+   "Copper Wire",
+   "trinket",
+   "bolt:gold",
+   0
+  ],
+  [
+   "Ice Tear",
+   "trinket",
+   "shard",
+   0
+  ],
+  [
+   "Sun Pin",
+   "trinket",
+   "sun",
+   0
+  ],
+  [
+   "Tin Buckler",
+   "off",
+   "shield:iron:gold",
+   0
+  ],
+  [
+   "Nail Board",
+   "off",
+   "thorn:iron:iron",
+   0
+  ],
+  [
+   "Parrying Knife",
+   "off",
+   "dagger:iron",
+   0
+  ],
+  [
+   "Goose Quiver",
+   "off",
+   "arrows",
+   0
+  ],
+  [
+   "Water-stained Book",
+   "off",
+   "book:indigo",
+   0
+  ],
+  [
+   "Hand Lamp",
+   "off",
+   "lantern",
+   0
+  ],
+  [
+   "Talking Skull",
+   "off",
+   "skull",
+   0
+  ],
+  [
+   "Belt of Vials",
+   "off",
+   "potion:venom",
+   0
+  ],
+  [
+   "Coal Scuttle",
+   "off",
+   "ember",
+   0
+  ],
+  [
+   "Toll Bell",
+   "off",
+   "bell:iron",
+   0
+  ],
+  [
+   "Spare Hammer",
+   "off",
+   "mace:stone",
+   0
+  ],
+  [
+   "Torn Standard",
+   "relic",
+   "banner",
+   0
+  ],
+  [
+   "Endless Loaf",
+   "relic",
+   "bag:straw",
+   0
+  ],
+  [
+   "War Drum Skin",
+   "relic",
+   "coin:leather",
+   0
+  ],
+  [
+   "Cracked Handbell",
+   "relic",
+   "bell",
+   0
+  ],
+  [
+   "Iron Prayer",
+   "relic",
+   "scroll",
+   0
+  ],
+  [
+   "Tally Book",
+   "relic",
+   "book",
+   0
+  ],
+  [
+   "Lodestar",
+   "relic",
+   "star",
+   0
+  ],
+  [
+   "Poacher's Map",
+   "relic",
+   "scroll:linen:moss",
+   0
+  ],
+  [
+   "Gatewall",
+   "weapon",
+   "shield:gold:iron",
+   2
+  ],
+  [
+   "Gatekeeper's Plate",
+   "armour",
+   "armour:gold",
+   2
+  ],
+  [
+   "Gate Key",
+   "trinket",
+   "key",
+   2
+  ],
+  [
+   "Leech-catcher's Knife",
+   "weapon",
+   "dagger:moss",
+   2
+  ],
+  [
+   "Waders",
+   "armour",
+   "boot:moss",
+   2
+  ],
+  [
+   "Jar of Fenwater",
+   "trinket",
+   "potion:venom",
+   2
+  ],
+  [
+   "Kiln Heart",
+   "weapon",
+   "orb:rust",
+   2
+  ],
+  [
+   "Kiln Apron",
+   "armour",
+   "robe:coal:fire",
+   2
+  ],
+  [
+   "Kiln Tongs",
+   "trinket",
+   "sickle:rust",
+   2
+  ],
+  [
+   "Long Icicle",
+   "weapon",
+   "staff:ice:bone",
+   2
+  ],
+  [
+   "Snowfield Furs",
+   "armour",
+   "cloak:ice",
+   2
+  ],
+  [
+   "Frozen Bell",
+   "trinket",
+   "bell:ice",
+   2
+  ],
+  [
+   "Red Room Claws",
+   "weapon",
+   "claw:blood",
+   2
+  ],
+  [
+   "Butcher's Apron",
+   "armour",
+   "robe:blood:iron",
+   2
+  ],
+  [
+   "Red Thread",
+   "trinket",
+   "drop",
+   2
+  ],
+  [
+   "Choir Censer",
+   "weapon",
+   "censer:plum",
+   2
+  ],
+  [
+   "Choir Robe",
+   "armour",
+   "robe:bone:gold",
+   2
+  ],
+  [
+   "Tuning Fork",
+   "trinket",
+   "key:iron",
+   2
+  ],
+  [
+   "Houndsman's Coat",
+   "armour",
+   "cloak:leather",
+   2
+  ],
+  [
+   "Bone Whistle",
+   "trinket",
+   "bone:gold",
+   2
+  ],
+  [
+   "Glass Stiletto",
+   "weapon",
+   "dagger:cyan",
+   2
+  ],
+  [
+   "Glass Marble",
+   "trinket",
+   "orb:bone",
+   2
+  ],
+  [
+   "Kitestring Bow",
+   "weapon",
+   "bow:indigo",
+   2
+  ],
+  [
+   "Lightning Key",
+   "trinket",
+   "key:cyan",
+   2
+  ],
+  [
+   "Powder King",
+   "weapon",
+   "cannon:dark",
+   2
+  ],
+  [
+   "Gunner's Leathers",
+   "armour",
+   "armour:dark:rust",
+   2
+  ],
+  [
+   "Coat of Briars",
+   "armour",
+   "armour:moss:rust",
+   2
+  ],
+  [
+   "Briar Ring",
+   "trinket",
+   "ring:moss:rust",
+   2
+  ],
+  [
+   "Duelist's Word",
+   "weapon",
+   "sword:gold",
+   2
+  ],
+  [
+   "Fencer's Jacket",
+   "armour",
+   "armour:plum",
+   2
+  ],
+  [
+   "Wake the Yard",
+   "weapon",
+   "sword:moss",
+   3
+  ],
+  [
+   "Long Tooth",
+   "weapon",
+   "axe:blood",
+   3
+  ],
+  [
+   "Thunderclap",
+   "weapon",
+   "mace:cyan",
+   3
+  ],
+  [
+   "Coffin Lid",
+   "weapon",
+   "shield:wood:bone",
+   3
+  ],
+  [
+   "Mirror Shield",
+   "weapon",
+   "shield:cyan:bone",
+   3
+  ],
+  [
+   "Second Sting",
+   "weapon",
+   "daggers:venom",
+   3
+  ],
+  [
+   "Hush",
+   "weapon",
+   "dagger:dark",
+   3
+  ],
+  [
+   "Gill Claws",
+   "weapon",
+   "claw:eel",
+   3
+  ],
+  [
+   "Cinder Staff",
+   "weapon",
+   "staff:fire",
+   3
+  ],
+  [
+   "Rime Branch",
+   "weapon",
+   "staff:cyan:bone",
+   3
+  ],
+  [
+   "Knucklebone Staff",
+   "weapon",
+   "staff:bone:dark",
+   3
+  ],
+  [
+   "Still Water",
+   "weapon",
+   "orb:indigo",
+   3
+  ],
+  [
+   "Bottled Storm",
+   "weapon",
+   "potion:cyan",
+   3
+  ],
+  [
+   "Whippoorwill",
+   "weapon",
+   "bow:moss",
+   3
+  ],
+  [
+   "Third Eye",
+   "weapon",
+   "bow:cyan",
+   3
+  ],
+  [
+   "Ratchet",
+   "weapon",
+   "crossbow:gold",
+   3
+  ],
+  [
+   "Hair Trigger",
+   "weapon",
+   "crossbow:blood",
+   3
+  ],
+  [
+   "Churchyard Mortar",
+   "weapon",
+   "cannon:stone",
+   3
+  ],
+  [
+   "Censer of Tears",
+   "weapon",
+   "censer:ice",
+   3
+  ],
+  [
+   "Noon Censer",
+   "weapon",
+   "censer:fire",
+   3
+  ],
+  [
+   "Oldest Twig",
+   "weapon",
+   "totemrod:venom",
+   3
+  ],
+  [
+   "Small Idol",
+   "weapon",
+   "totemrod:gold",
+   3
+  ],
+  [
+   "Door of the Last Inn",
+   "off",
+   "shield:wood:gold",
+   3
+  ],
+  [
+   "Swordbreaker",
+   "off",
+   "dagger:cyan",
+   3
+  ],
+  [
+   "Bottomless Quiver",
+   "off",
+   "arrows:gold",
+   3
+  ],
+  [
+   "Forbidden Folio",
+   "off",
+   "book:dark",
+   3
+  ],
+  [
+   "Lamp of the Drowned",
+   "off",
+   "lantern:ice",
+   3
+  ],
+  [
+   "Wolf in Wool",
+   "armour",
+   "cloak:linen",
+   3
+  ],
+  [
+   "Warden's Mantle",
+   "armour",
+   "cloak:rust",
+   3
+  ],
+  [
+   "Millstone Plate",
+   "armour",
+   "armour:stone",
+   3
+  ],
+  [
+   "Glass Robe",
+   "armour",
+   "robe:cyan",
+   3
+  ],
+  [
+   "Emberproof Coat",
+   "armour",
+   "armour:fire",
+   3
+  ],
+  [
+   "Widow's Veil",
+   "armour",
+   "hood:indigo",
+   3
+  ],
+  [
+   "Rootweave",
+   "armour",
+   "robe:moss",
+   3
+  ],
+  [
+   "Tar-Sealed Vest",
+   "armour",
+   "armour:coal",
+   3
+  ],
+  [
+   "Debtor's Ring",
+   "trinket",
+   "ring:iron:blood",
+   3
+  ],
+  [
+   "Echo Shell",
+   "trinket",
+   "spiral:bone",
+   3
+  ],
+  [
+   "Spare Fuse",
+   "trinket",
+   "flame:gold",
+   3
+  ],
+  [
+   "Spiked Collar",
+   "trinket",
+   "ring:leather:iron",
+   3
+  ],
+  [
+   "Pocket Lamp",
+   "trinket",
+   "lantern",
+   3
+  ],
+  [
+   "Chipped Prism",
+   "trinket",
+   "gem:arcane",
+   3
+  ],
+  [
+   "Coffin Nail",
+   "trinket",
+   "spear:iron",
+   3
+  ],
+  [
+   "Fat Tick",
+   "trinket",
+   "drop:plum",
+   3
+  ],
+  [
+   "Regimental Colours",
+   "relic",
+   "banner:indigo",
+   3
+  ],
+  [
+   "Burnt Almanac",
+   "relic",
+   "book:fire",
+   3
+  ],
+  [
+   "Salt Circle",
+   "relic",
+   "ring:bone:bone",
+   3
+  ],
+  [
+   "Nettle Wreath",
+   "relic",
+   "thorn:venom",
+   3
+  ],
+  [
+   "Widowmaker's Noon",
+   "weapon",
+   "greatsword:gold",
+   4
+  ],
+  [
+   "Heart of the Mill",
+   "weapon",
+   "mace:stone:gold",
+   4
+  ],
+  [
+   "Thirsting Axe",
+   "weapon",
+   "axe:blood:dark",
+   4
+  ],
+  [
+   "The Last Gate",
+   "weapon",
+   "shield:gold:blood",
+   4
+  ],
+  [
+   "The Black Vial",
+   "weapon",
+   "vial:coal",
+   4
+  ],
+  [
+   "Twinned Fate",
+   "weapon",
+   "daggers:cyan:bone",
+   4
+  ],
+  [
+   "Open Hand",
+   "weapon",
+   "hand:blood",
+   4
+  ],
+  [
+   "A Piece of the Sun",
+   "weapon",
+   "sun:fire",
+   4
+  ],
+  [
+   "Winter's Crown",
+   "weapon",
+   "crown:ice:cyan",
+   4
+  ],
+  [
+   "The Long Wire",
+   "weapon",
+   "bolt:arcane",
+   4
+  ],
+  [
+   "Hollow Reed",
+   "weapon",
+   "bow:bone:cyan",
+   4
+  ],
+  [
+   "God's Needle",
+   "weapon",
+   "spear:gold",
+   4
+  ],
+  [
+   "The Maw",
+   "weapon",
+   "cannon:blood",
+   4
+  ],
+  [
+   "Key of the Abbess",
+   "weapon",
+   "key:gold",
+   4
+  ],
+  [
+   "The First Totem",
+   "weapon",
+   "totem:gold",
+   4
+  ],
+  [
+   "The Hungry Hedge",
+   "armour",
+   "thorn:blood",
+   4
+  ],
+  [
+   "Mother of Pearl",
+   "armour",
+   "shield:bone:arcane",
+   4
+  ],
+  [
+   "Borrowed Skin",
+   "armour",
+   "cloak:cyan",
+   4
+  ],
+  [
+   "Root Crown",
+   "armour",
+   "crown:wood",
+   4
+  ],
+  [
+   "The Stopped Watch",
+   "trinket",
+   "hourglass:gold",
+   4
+  ],
+  [
+   "Ferryman's Coin",
+   "trinket",
+   "coin:iron",
+   4
+  ],
+  [
+   "The Wrong Face",
+   "trinket",
+   "mask:dark:arcane",
+   4
+  ],
+  [
+   "Three-Coloured Stone",
+   "trinket",
+   "gem:gold",
+   4
+  ],
+  [
+   "Old Man Trap",
+   "trinket",
+   "claw:gold",
+   4
+  ],
+  [
+   "The Other Hand",
+   "off",
+   "hand:gold",
+   4
+  ],
+  [
+   "Book of Names",
+   "off",
+   "book:gold",
+   4
+  ],
+  [
+   "The Last Candle",
+   "relic",
+   "candle:gold",
+   4
+  ],
+  [
+   "The Hollow Crown",
+   "relic",
+   "crown",
+   4
+  ],
+  [
+   "Heart of the Moor",
+   "relic",
+   "heart:rust",
+   4
+  ]
+ ],
+ "sets": [
+  "The Gatekeeper",
+  "Fen Walker",
+  "The Kiln",
+  "Frostwalker",
+  "The Red Room",
+  "Full Choir",
+  "Houndsman",
+  "Glassworks",
+  "Kite and Key",
+  "Loud and Clear",
+  "The Hedge",
+  "The Long Lunge"
+ ]
+}

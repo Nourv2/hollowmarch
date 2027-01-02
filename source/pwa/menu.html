@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hollowmarch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d080f">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hollowmarch">
+<style>
+__FONTS__
+html, body { margin: 0; height: 100%; background: #0d080f; }
+#curtain { position: fixed; inset: 0; z-index: 3000; background: #0d080f; opacity: 1; transition: opacity .38s; pointer-events: none; } #curtain.up { opacity: 0; } #curtain.hold { pointer-events: auto; }
+#first { position: fixed; inset: 0; z-index: 2000; overflow: hidden; background: #0d080f; color: #f0e4cb; font: 500 17px/1.3 'Alegreya Sans', sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#first .in { box-sizing: border-box; max-width: 460px; height: 100%; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+#first button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#first .game { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #160d14; box-shadow: 0 0 0 3px #0d080f, 0 0 0 6px #6d4a44, 0 0 0 9px #0d080f; transition: transform .12s, filter .12s; }
+#first .game canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#first .game:active, #first .game.on { transform: scale(.985); filter: brightness(1.15); } #first button:focus-visible { outline: 3px solid #eeb549; outline-offset: 8px; }
+#first .game .play { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(270px, 78%); box-sizing: border-box; text-align: center; padding: 13px 8px 12px; font: 400 26px/1 'Jersey 10', monospace; color: #fff3dc; background: #b04524; box-shadow: 0 0 0 3px #0d080f, inset 0 3px 0 #e0784a, inset 0 -4px 0 #7a2a16; }
+#first .game.lm .play { background: #2c4f8c; box-shadow: 0 0 0 3px #0d080f, inset 0 3px 0 #6a9ae0, inset 0 -4px 0 #1a3060; }
+#first .exit { flex: none; align-self: center; text-align: center; width: min(270px, 78%); padding: 12px; font: 400 23px/1 'Jersey 10', monospace; color: #cdbba4; background: #2b1d26; box-shadow: 0 0 0 3px #0d080f, inset 0 2px 0 #ffffff18, inset 0 -3px 0 #0006; } #first .exit:active { filter: brightness(1.3); }
+#bye { position: fixed; inset: 0; z-index: 3100; background: #0d080f; color: #cdbba4; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; font: 500 19px/1.4 'Alegreya Sans', sans-serif; padding: 30px; } #bye b { font: 400 34px/1 'Jersey 10', monospace; color: #f0e4cb; } #bye[hidden], #first[hidden] { display: none; }
+#first .say { position: absolute; left: 12px; right: 12px; bottom: 84px; text-align: center; background: #0d080fe0; padding: 8px; }
+</style>
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<main id="app" aria-live="off"></main>
+<div id="first" hidden><div class="in">
+<button class="game hm" data-g="hm" aria-label="Play Hollowmarch"><canvas></canvas><span class="play">Play Hollowmarch</span></button>
+<button class="game lm" data-g="lm" aria-label="Play The Long March"><canvas></canvas><span class="play">Play The Long March</span></button>
+<button class="exit">Exit</button>
+</div></div>
+<div id="bye" hidden><b>Good night</b><span>Everything is saved.<br>Swipe up to close the game, or tap to come back.</span></div>
+<div id="curtain" class="hold"></div>
+<script>
+/* THE FIRST SCREEN. It picks a game and loads it into this same page behind a curtain, so nothing seems to open or close.
+   The choice is remembered until the app is closed: a game that reloads itself comes straight back. */
+globalThis.HM = { BUILD: '__B__' };
+(() => {
+  const $ = s => document.querySelector(s), first = $('#first'), cur = $('#curtain'), KEY = 'hollowmarch.game', wait = ms => new Promise(r => setTimeout(r, ms));
+  const GAMES = { hm: { title: 'Hollowmarch', css: 'hollowmarch.css', js: 'hollowmarch.js', ready: () => HM.UI && HM.UI.screen === 'title' }, lm: { title: 'The Long March', css: 'march.css', js: 'march.js', ready: () => globalThis.LM && LM.view && LM.S && !$('#app .load') } };
+  const get = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }, put = v => { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) { /* only a reload will ask again */ } };
+  let busy = false, raf = 0;
+  const add = (tag, o) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), o); e.onload = ok; e.onerror = () => { e.remove(); no(new Error('load')); }; document.head.append(e); });
+  const open = async (g, quick) => {
+    if (busy) return; busy = true; const G = GAMES[g]; put(g); cur.classList.add('hold'); cur.classList.remove('up'); if (!quick) await wait(390);
+    try { await add('link', { rel: 'stylesheet', href: G.css }); await add('script', { src: G.js }); } catch (e) { put(null); busy = false; menu('That did not load. Check your connection and try again.'); return; }
+    first.hidden = true; cancelAnimationFrame(raf); document.title = G.title; HM.playing = g; for (let i = 0; i < 100 && !G.ready(); i++) await wait(50); await wait(160); cur.classList.remove('hold'); cur.classList.add('up');
+  };
+  /** the way back: the game writes its save when the page goes, then this screen stands here again */
+  globalThis.exitGame = async () => { if (HM.leaving) return; HM.leaving = 1; put(null); cur.classList.add('hold'); cur.classList.remove('up'); await wait(390); location.reload(); };
+  const pics = {}; const pic = n => pics[n] || (pics[n] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'menu/' + n + '.png'; }));
+  const SPOT = [[-74, 2], [-40, 14], [-6, 0], [30, 15], [66, 3]];
+  const menu = async say => {
+    document.title = 'Hollowmarch'; first.hidden = false; const C = []; for (const el of first.querySelectorAll('.game')) { const n = el.dataset.g, c = el.querySelector('canvas'), [s, b, l] = await Promise.all([pic(n + '-scene'), pic(n + '-band'), pic(n + '-logo')]); C.push({ n, el, c, s, b, l, m: Array.from({ length: 26 }, () => [Math.random(), Math.random(), .3 + Math.random()]) }); }
+    const old = first.querySelector('.say'); if (old) old.remove(); if (say) first.querySelector('.in').append(Object.assign(document.createElement('div'), { className: 'say', textContent: say }));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let lastT = 0;
+    const draw = now => { raf = requestAnimationFrame(draw); if (now - lastT < 40 || document.hidden) return; lastT = now; const t = still ? 1 : now / 1000;
+      for (const q of C) { const r = q.el.getBoundingClientRect(), k = Math.min(2, r.width / 200), W = Math.round(r.width / k), H = Math.round(r.height / k); if (!W || !H) continue; if (q.c.width !== W || q.c.height !== H) { q.c.width = W; q.c.height = H; } const g = q.c.getContext('2d'); g.imageSmoothingEnabled = false; const lm = q.n === 'lm';
+        // the scene keeps its horizon; what is left above is sky, what is left below is ground
+        if (q.s) { const z = Math.max(1, W / q.s.width, H / q.s.height), w = Math.round(q.s.width * z), h = Math.round(q.s.height * z), y = Math.max(H - h, Math.min(0, Math.round(H * .58 - h * 128 / 232))); g.drawImage(q.s, Math.round((W - w) * .5), y, w, h); } g.fillStyle = 'rgba(13,8,15,.35)'; g.fillRect(0, 0, W, 2);
+        const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(8,5,12,.72)'); gr.addColorStop(.3, 'rgba(8,5,12,0)'); gr.addColorStop(.72, 'rgba(8,5,12,0)'); gr.addColorStop(1, 'rgba(8,5,12,.7)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        for (const p of q.m) { const y = ((p[1] + (lm ? t * .012 : -t * .03) * p[2]) % 1 + 1) % 1, x = (p[0] + Math.sin(t * p[2] + p[1] * 9) * .02 + 1) % 1; g.fillStyle = lm ? '#9fe8ff' : '#ffb060'; g.globalAlpha = .25 + .5 * Math.abs(Math.sin(t * p[2] * 1.3 + p[0] * 20)); g.fillRect(Math.round(x * W), Math.round(y * H), 1, 1); } g.globalAlpha = 1;
+        if (q.b) { const y0 = H - Math.round(66 / k) - 16; SPOT.map((p, i) => [p, i]).sort((a, b) => a[0][1] - b[0][1]).forEach(([p, i]) => { const f = Math.floor(t * 5 + i * 1.7) % 6, x = Math.round(W / 2 + p[0]), hop = lm && !still ? Math.round(Math.abs(Math.sin(t * 5 + i * 1.3)) * 2) : 0, y = y0 + p[1] - 8; g.globalAlpha = .45; g.fillStyle = '#05030a'; g.fillRect(x - 10, y - 1, 20, 3); g.globalAlpha = 1; g.drawImage(q.b, f * 64, i * 64, 64, 64, x - 32, y - 60 - hop, 64, 64); }); }
+        if (q.l) { const w = Math.min(q.l.width, W - 8); g.drawImage(q.l, Math.round((W - w) / 2), 8, w, Math.round(q.l.height * w / q.l.width)); } } };
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); await wait(60); cur.classList.remove('hold'); cur.classList.add('up');
+  };
+  for (const el of first.querySelectorAll('.game')) el.addEventListener('click', () => { el.classList.add('on'); open(el.dataset.g).then(() => el.classList.remove('on')); });
+  // a web page may not close an app on an iPhone: where closing works it closes, everywhere else it says good night
+  first.querySelector('.exit').addEventListener('click', async () => { cur.classList.remove('up'); await wait(390); window.close(); await wait(150); $('#bye').hidden = false; cur.classList.add('up'); }); $('#bye').addEventListener('click', () => { $('#bye').hidden = true; });
+  for (const k of ['gesturestart', 'dblclick']) addEventListener(k, e => e.preventDefault(), { passive: false }); first.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  HM.atMenu = () => !first.hidden && !busy;
+  const g = get(); if (GAMES[g]) open(g, true); else menu();
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
