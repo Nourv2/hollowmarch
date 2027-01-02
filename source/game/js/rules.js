@@ -10,7 +10,7 @@
   const B = HM.BALANCE, addMods = HM.addMods = (to, m, k = 1) => { for (const s in m || {}) to[s] = (to[s] || 0) + m[s] * k; return to; };
 
   // ---- abilities ------------------------------------------------------------------------
-  const num = (x, a) => x === 'a' ? a : x, NUMS = ['pct', 'n', 't', 'amt', 'times', 'crit', 'cap', 'chance', 'exec', 'pierce'];
+  const num = (x, a) => x === 'a' ? a : typeof x === 'string' && x[0] === 'a' && x[1] === '*' ? a * +x.slice(2) : x, NUMS = ['pct', 'n', 't', 'amt', 'times', 'crit', 'cap', 'chance', 'exec', 'pierce'];
   const resFx = (f, a) => { const o = { ...f }; for (const k of NUMS) if (o[k] !== undefined) o[k] = num(o[k], a); if (o.neg) o.amt = -Math.abs(o.amt); if (o.with) o.with = o.with.map(w => resFx(w, a)); if (Array.isArray(o.fx)) o.fx = o.fx.map(w => resFx(w, a)); return o; };
   const resMods = (m, a) => { const o = {}; for (const k in m || {}) o[k] = num(m[k], a); return o; }, resOn = (t, a) => ({ ...t, chance: num(t.chance, a), fx: t.fx.map(f => resFx(f, a)) });
   /** turn any data entry into a source with plain numbers */

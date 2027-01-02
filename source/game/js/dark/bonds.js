@@ -14,7 +14,7 @@
   b('d7', 'Signed in Blood', 'scroll:blood', ['hellbinder', 'leechmother'], 0, 'On spending HP: the Leechmother shields the Hellbinder for 110% Power.', ons(on('pay', shield('self', 110))));
   b('d8', 'Storm Season', 'bolt', ['stormhag', 'harpy'], 1, 'Harpy attacks have a 25% chance to apply 2 Shock.', ons(on('hit', ap('shock', 2, 'tgt'), { chance: 25 })));
   b('d9', 'Full Moon Rising', 'moon', ['werewolf', 'dreadseer'], 0, 'At 50% HP, the Werewolf also applies 3 Fear to all enemies and heals 10% Max HP.', ons(on('half', [ap('chill', 3, 'all'), heal('self', 10, { pow: 'hp' })])));
-  b('d10', 'Night Flight', 'wing:dark', ['vampire', 'harpy'], 'both', 'Both gain +9% Dodge and +9% Attack Speed.', mods({ dodge: 9, as: 9 }));
+  b('d10', 'Night Flight', 'wing:dark', ['vampire', 'harpy'], 'both', 'Both gain +12% Attack Speed and +5% Lifesteal.', mods({ as: 12, ls: 5 }));
   b('d11', 'Spiders and Rats', 'web', ['broodmother', 'ratking'], 'both', 'Both have summons with +25% damage.', mods({ summonP: 25 }));
   b('d12', 'Two Eyes, One Eye', 'eye', ['gazer', 'bonebow'], 'both', 'Both gain +9% Crit Chance and +15% Crit Damage.', mods({ crit: 9, critD: 15 }));
   b('d13', 'Graveyard', 'skull:bone', ['gravelord', 'necromancer'], 'both', 'Both have summons with +30% Max HP and +15% damage.', mods({ summonTough: 30, summonP: 15 }));
